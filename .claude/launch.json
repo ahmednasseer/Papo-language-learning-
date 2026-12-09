@@ -1,1 +1,1 @@
-{"version":"0.0.1","configurations":[{"name":"papo-static","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8731","--directory","Papo — App Design-project"],"port":8731}]}
+{"version":"0.0.1","configurations":[{"name":"papo-static","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8731","--directory","Papo — App Design-project"],"port":8731},{"name":"papo-atlas","runtimeExecutable":"python","runtimeArgs":["-m","http.server","8732","--directory","artifacts/papo-atlas"],"port":8732}]}

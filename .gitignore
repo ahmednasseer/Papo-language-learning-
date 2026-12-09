@@ -32,3 +32,7 @@ desktop.ini
 
 # Third-party Rive editor binaries (50+ MB each); reinstall, do not version
 tools/rive/
+
+# Frames from the Duolingo screen recordings: internal reference only, never pushed
+replica/video-frames/
+artifacts/papo-atlas/duo/
