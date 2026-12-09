@@ -9,6 +9,7 @@ import 'package:papo/app/router.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/settings_controller.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
+import 'package:papo/ui/core/widgets/launch_peek.dart';
 
 class PapoApp extends ConsumerStatefulWidget {
   const new({this.router, super.key});
@@ -95,6 +96,8 @@ class _PapoAppState extends ConsumerState<PapoApp> {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      // The app-open hello: Papo peeks up once per cold start.
+      builder: (context, child) => LaunchPeek(child: child!),
       routerConfig: _router,
     );
   }
