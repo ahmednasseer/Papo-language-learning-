@@ -41,6 +41,7 @@ Future<TestApp> pumpPapo(
   ContentFiles? content,
   BillingService? billing,
   bool signedIn = true,
+  LessonRepository? lessons,
 }) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   tester.view
@@ -71,16 +72,19 @@ Future<TestApp> pumpPapo(
         billingServiceProvider.overrideWithValue(
           billing ?? FakeBillingService(),
         ),
-        lessonRepositoryProvider.overrideWith(
-          (ref) => PackLessonRepository(
-            source: content == null
-                ? const FilePackSource()
-                : DownloadedPackSource(content),
-            showDrafts: true,
-            logger: ref.watch(loggerProvider),
-            decodeOffMainIsolate: false,
+        if (lessons != null)
+          lessonRepositoryProvider.overrideWithValue(lessons)
+        else
+          lessonRepositoryProvider.overrideWith(
+            (ref) => PackLessonRepository(
+              source: content == null
+                  ? const FilePackSource()
+                  : DownloadedPackSource(content),
+              showDrafts: true,
+              logger: ref.watch(loggerProvider),
+              decodeOffMainIsolate: false,
+            ),
           ),
-        ),
         ...overrides,
       ],
       child: PapoApp(
