@@ -91,6 +91,7 @@ th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;ver
 </header>
 <nav class="tabs" aria-label="أقسام المرجع">
   <a href="#compare" data-v="compare">قصاد Duolingo</a>
+  <a href="#paths" data-v="paths">المسارات</a>
   <a href="#screens" data-v="screens">كل الشاشات</a>
   <a href="#designs" data-v="designs">التصميمات HTML</a>
   <a href="#project" data-v="project">المشروع والروابط</a>
@@ -101,6 +102,16 @@ th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;ver
   <p class="note">لقطات Duolingo طالعة من الفيديوهات الأربعة اللي صوّرتها (7 و8 ديسمبر)، للمقارنة الداخلية بس، والـ artifact ده خاص بيك. كل مقارنة تحتها «عندنا» و«ناقصنا»، والناقص هو شغل إعادة البناء.</p>
   <div class="tools" id="cchips"></div>
   <div id="pairs"></div>
+</section>
+
+<section class="band view" id="v-paths" hidden>
+  <p class="note">قاعدة «مفيش مسار مقطوع» (ADR-0034): كل رحلة لكل دور لازم تكمّل لآخرها، وكل رسم Rive ليه مكان بيظهر فيه. ده الجدول اللي بنكمّل منه، ونسخته في <span class="mono">papo-brain/AUDIT.md</span>.</p>
+    <table class="stack"><thead><tr><th>الدور</th><th>الرحلة</th><th>الخطوات</th><th>الحالة</th><th>الناقص</th></tr></thead><tbody id="jrows"></tbody></table>
+  <h2 style="margin-top:34px">مشاهد Rive وأماكنها</h2>
+  <div class="grid" id="rv"></div>
+  <h2 style="margin-top:34px">التصميمات اللي اتعملت بعد Duolingo</h2>
+  <p>في <a href="https://claude.ai/artifact/94o8zib6kLFp8bCKvDUr2h">«Papo · اللي ناقص بعد مراجعة Duolingo»</a>. كل لوحة وهل اتبنت:</p>
+  <table class="stack"><thead><tr><th>اللوحة</th><th>فيها إيه</th><th>في التطبيق</th><th>بتسد أنهي فجوة</th></tr></thead><tbody id="cv"></tbody></table>
 </section>
 
 <section class="band view" id="v-screens" hidden>
@@ -251,6 +262,26 @@ const P=[
  [],
  ["محتاجة تنضيف: نشيل الحاجات اللي مالهاش لازمة (مستنيين قايمتك)"]]];
 const PG=[["all","الكل"],["lesson","جوه الدرس"],["end","نهاية الدرس"],["return","الرجوع"],["home","الخريطة"],["tabs","التبويبات"],["papo","AI ولايف"]];
+const J=[
+["متعلم","أول فتحة","شاشة فتح ← أسئلة البداية ← الدخول ← تنزيل الدروس ← أول درس","🟡","مفيش شاشة فتح بـ Papo طالع من تحت (peek معمول ومش معروض)؛ Papo مش ظاهر فوق أزرار الدخول؛ التنزيل محتاج CDN"],
+["متعلم","درس يومي","الخريطة ← الدرس ← سلسلة النهاية ← الخريطة","🟡","شخصية في فقاعة، «كلمة جديدة»، قايمة المعاني، برق الكومبو، «قول الكلمات»، «املأ الفراغ»، شاشتي السلسلة والدوري في النهاية، سماع حقيقي في الكلام"],
+["متعلم","الخريطة","الوحدات ← العقد ← كارت الدرس ← الصندوق","🟡","تصميم Map مش في الكود: لون لكل وحدة، شخصيات جنب الطريق، صندوق وكأس"],
+["متعلم","الصندوق","عقدة الصندوق ← فتحه ← اللي جواه","❌","ChestPlay متصمم ومش مبني؛ مفيش مشهد Rive للصندوق"],
+["متعلم","السلسلة","أول درس في اليوم ← الشعلة تولّع ← صفحة السلسلة","🟡","لحظة «ولّع الشعلة» مش موجودة؛ مفيش مشهد Rive للشعلة"],
+["متعلم","الرجوع بعد غياب","رجعت! ← 7 خطوات ← الخريطة","🟡","اسم المتعلم، مكافأة الرجوع، الويدجت"],
+["متعلم","Papo AI","المكالمة ← الرد ← الترجمة ← الغلطة","🟡","محتاج الباك إند يترفع (Groq)"],
+["متعلم","لايف","القايمة ← الحجز ← الغرفة (كرسي والمدرّسة بتشرح) ← نهاية الحصة","❌","الغرفة محتاجة الباك إند وZego، ومن غيرهم مفيش حالة مفهومة؛ مفيش نهاية حصة"],
+["مدرّس","التقديم","«إنت مدرّس؟» ← التقديم ← مستني موافقة","❌","مفيش endpoint للتقديم؛ مفيش شاشة «مستني الموافقة»"],
+["مدرّس","حصة","لوحة المدرّس ← اعمل حصة ← ادخل الغرفة كمدرّس ← نهاية الحصة","❌","مش موجودة خالص"],
+["أدمن","الموافقة على المدرسين","قايمة الطلبات ← موافقة أو رفض","❌","مش موجودة (لا شاشة ولا endpoint)"],
+["متعلم","Goethe","اعرف مستواك ← الخطة ← الامتحان التجريبي","✅","—"],
+["متعلم","الأصحاب والشات","الأصحاب ← إضافة بلينك ← الشات (18+)","🟡","محتاج الباك إند"],
+["متعلم","المتجر والجواهر","المتجر ← شراء جواهر","🟡","محتاج إعداد Google Play Billing"],
+["متعلم","حسابي","حسابي ← الإعدادات ← التسجيلات","🟡","تنضيف: مستنيين قايمة صاحب المشروع"],
+["متعلم","الويدجت","إضافة الويدجت ← الرقم على الشاشة الرئيسية","❌","التطبيق مفيهوش home widget"]];
+const RV=[["core_idle","core · وقفة","في أماكن كتير","فوق أزرار الدخول"],["core_talk","core · كلام","Papo AI وتمرين الكلام","الشخصيات اللي بتقول الجمل في الدرس"],["core_listen","core · سمع","Papo AI","—"],["hug","hug · رجعت!","«رجعت!»","—"],["peek","peek · طالع من تحت","الإجابة الصح","شاشة الفتح (زي Duo طالع من تحت)"],["celebrate","celebrate","نهاية الدرس","—"]];
+const MISSRV=["صندوق بيفتح (رحلة الصندوق)","شعلة بتولّع (رحلة السلسلة)","شخصيات الدرس بتتكلم في فقاعة"];
+const CV=[["Lesson","6 شاشات جوه الدرس: قرّبت، صح ورا بعض، اسمع ووصّل، قل الكلمة، كلمة جديدة، املأ الفراغ","جزء: «قرّبت» والعداد الصغير بس","جوه الدرس"],["End / EndPlay","سلسلة احتفال نهاية الدرس (6 شاشات)","✅ 4 من 6 (السلسلة والدوري لسه)","نهاية الدرس"],["Return / WelcomeBack","رحلة الالتزام (8 شاشات)","✅","الرجوع بعد غياب"],["ChestPlay","صندوق محتواه معروف بيفتح","❌","الصندوق"],["Map","الخريطة بكارت الدرس والصندوق والشخصيات","❌","الخريطة"],["Widgets","ويدجت الشاشة الرئيسية","❌","الويدجت"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gname=Object.fromEntries(G.map(g=>[g[0],g[1]]));
 let group="all";
@@ -292,8 +323,11 @@ cc.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;p
 const zd=document.getElementById("zdlg");
 document.addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(!z)return;document.getElementById("zimg").src=z.dataset.z;document.getElementById("zimg").alt=z.dataset.c;document.getElementById("zcap").textContent=z.dataset.c;zd.showModal()});
 document.getElementById("zclose").onclick=()=>zd.close();
+document.getElementById("jrows").innerHTML=J.map(j=>`<tr><td>${esc(j[0])}</td><td><b>${esc(j[1])}</b></td><td>${esc(j[2])}</td><td style="font-size:20px">${j[3]}</td><td>${esc(j[4])}</td></tr>`).join("");
+document.getElementById("rv").innerHTML=RV.map(r=>`<div class="card" style="cursor:default"><img src="rive/${r[0]}.gif" alt="مشهد ${esc(r[1])}" loading="lazy" style="aspect-ratio:1;object-fit:contain;background:#fff"><b>${esc(r[1])}</b><span class="small">بيظهر: ${esc(r[2])}</span><span class="small">المفروض كمان: ${esc(r[3])}</span></div>`).join("")+MISSRV.map(m=>`<div class="card" style="cursor:default"><div class="none" style="width:100%;aspect-ratio:1;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--mute)">مش معمول لسه</div><b>${esc(m)}</b></div>`).join("");
+document.getElementById("cv").innerHTML=CV.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td></tr>`).join("");
 rpairs();
-function show(){const v=(location.hash||"#compare").slice(1);const ok=["compare","screens","designs","project"].includes(v)?v:"compare";
+function show(){const v=(location.hash||"#compare").slice(1);const ok=["compare","paths","screens","designs","project"].includes(v)?v:"compare";
   document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!=="v-"+ok);
   document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 }
