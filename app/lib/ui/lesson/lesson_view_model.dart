@@ -49,7 +49,10 @@ final class LessonUiState {
     TypeAnswerExercise() ||
     ListenTypeExercise() => draft.typed.trim().isNotEmpty,
     // Speaking and matching submit themselves.
-    SpeakExercise() || MatchPairsExercise() || TeachingStep() => false,
+    SpeakExercise() ||
+    MatchPairsExercise() ||
+    SayWordsExercise() ||
+    TeachingStep() => false,
   };
 
   LessonUiState copyWith({
@@ -349,6 +352,9 @@ class LessonViewModel extends AsyncNotifier<LessonUiState> {
 
   void saidSilently() => _submit(const SpokeSentence(recorded: false));
 
+  /// «قول الكلمات»: the last card was said.
+  void saidAllWords() => _submit(const SaidAllWords());
+
   // ---- Checking --------------------------------------------------------
 
   void check() {
@@ -365,6 +371,7 @@ class LessonViewModel extends AsyncNotifier<LessonUiState> {
       TypeAnswerExercise() || ListenTypeExercise() => TypedText(d.typed),
       SpeakExercise() => const SpokeSentence(recorded: false),
       MatchPairsExercise() => MatchedAllPairs(wrongTaps: d.wrongTaps),
+      SayWordsExercise() => const SaidAllWords(),
     };
     _submit(answer);
   }

@@ -34,6 +34,11 @@ final class SpokeSentence extends Answer {
 }
 
 /// All pairs matched. Wrong taps on the way are only a short shake.
+/// «قول الكلمات»: every card was said (or turned with «اسمع»).
+final class SaidAllWords extends Answer {
+  const new();
+}
+
 final class MatchedAllPairs extends Answer {
   const new({required this.wrongTaps});
   final int wrongTaps;
@@ -77,6 +82,7 @@ class Grader {
         normalizeGerman(text) == normalizeGerman(e.expected),
       (SpeakExercise(), SpokeSentence()) => true,
       (MatchPairsExercise(), MatchedAllPairs()) => true,
+      (SayWordsExercise(), SaidAllWords()) => true,
       _ => false,
     };
     return Grade(
@@ -129,7 +135,7 @@ class Grader {
   /// Speaking and matching never show a hint or a red X («الكلام من غير X
   /// أحمر»).
   static bool isAlwaysPractice(Exercise e) =>
-      e is SpeakExercise || e is MatchPairsExercise;
+      e is SpeakExercise || e is MatchPairsExercise || e is SayWordsExercise;
 
   static bool _sameWords(List<String> a, List<String> b) {
     if (a.length != b.length) return false;

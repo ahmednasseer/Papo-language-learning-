@@ -4611,6 +4611,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'دوس تعرف معناها'**
   String get exWordMeaningHint;
+
+  /// Say-the-words exercise title.
+  ///
+  /// In ar, this message translates to:
+  /// **'قل الكلمات بالألماني'**
+  String get exSayWordsTitle;
+
+  /// Cards left in say-the-words.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاضل {count}'**
+  String exSayWordsLeft(int count);
+
+  /// Move this word card to the end of the stack.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش دلوقتي'**
+  String get exSayWordsLater;
 }
 
 class _AppLocalizationsDelegate

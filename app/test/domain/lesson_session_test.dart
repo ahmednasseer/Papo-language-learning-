@@ -15,6 +15,7 @@ Answer rightFor(Exercise e) => switch (e) {
   ListenTypeExercise(:final expected) => TypedText(expected),
   SpeakExercise() => const SpokeSentence(recorded: false),
   MatchPairsExercise() => const MatchedAllPairs(wrongTaps: 0),
+  SayWordsExercise() => const SaidAllWords(),
 };
 
 LessonSession runAllRight(LessonSession s) {

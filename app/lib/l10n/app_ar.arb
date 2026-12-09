@@ -4151,5 +4151,23 @@
   "exWordMeaningHint": "دوس تعرف معناها",
   "@exWordMeaningHint": {
     "description": "Screen-reader hint on a dotted German word."
+  },
+  "exSayWordsTitle": "قل الكلمات بالألماني",
+  "@exSayWordsTitle": {
+    "description": "Say-the-words exercise title."
+  },
+  "exSayWordsLeft": "فاضل {count}",
+  "@exSayWordsLeft": {
+    "description": "Cards left in say-the-words.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "exSayWordsLater": "مش دلوقتي",
+  "@exSayWordsLater": {
+    "description": "Move this word card to the end of the stack."
   }
 }

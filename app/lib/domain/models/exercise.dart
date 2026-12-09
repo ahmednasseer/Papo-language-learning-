@@ -257,6 +257,30 @@ final class SpeakExercise extends Exercise {
   final String targetAudioId;
 }
 
+/// One card of «قول الكلمات»: the Arabic shows, the learner says the German,
+/// the card turns to show it.
+final class SayWord {
+  const new({required this.ar, required this.de, required this.audioId});
+  final String ar;
+  final String de;
+  final String audioId;
+}
+
+/// «قول الكلمات بالألماني»: a short stack of word cards to say aloud, then
+/// all of them together at the end. Practice, never a mark («الكلام من غير
+/// صوت غلط»).
+final class SayWordsExercise extends Exercise {
+  const new({
+    required super.id,
+    required super.feedback,
+    required this.words,
+    super.kcIds,
+    super.rung = LadderRung.produce,
+  });
+
+  final List<SayWord> words;
+}
+
 final class MatchPair {
   const new({required this.ar, required this.de, required this.audioId});
   final String ar;

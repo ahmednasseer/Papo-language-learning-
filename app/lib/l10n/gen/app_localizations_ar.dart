@@ -2899,4 +2899,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exWordMeaningHint => 'دوس تعرف معناها';
+
+  @override
+  String get exSayWordsTitle => 'قل الكلمات بالألماني';
+
+  @override
+  String exSayWordsLeft(int count) {
+    return 'فاضل $count';
+  }
+
+  @override
+  String get exSayWordsLater => 'مش دلوقتي';
 }

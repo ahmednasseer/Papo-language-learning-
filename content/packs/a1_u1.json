@@ -932,6 +932,34 @@
           "nextTime": "في السؤال الفعل بييجي بعد كلمة السؤال على طول."
         },
         {
+          "id": "a1-u1-l2-e7",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "kommen.V.1SG"
+          ],
+          "labelAr": "املأ الفراغ",
+          "rung": "choose",
+          "questionAr": "كمّل الجملة:",
+          "questionDe": "Ich ___ aus Ägypten.",
+          "options": [
+            "komme",
+            "kommst",
+            "kommt"
+          ],
+          "correct": 0,
+          "optionsDe": true,
+          "why": [
+            "",
+            "kommst مع du: Woher kommst du?",
+            "kommt مع er/sie: Er kommt aus Berlin."
+          ],
+          "hint": "مع ich الفعل بيخلص بـ e.",
+          "answer": "Ich komme aus Ägypten.",
+          "reason": "ich komme، du kommst، er kommt.",
+          "nextTime": "بص على الفاعل الأول: ich ← -e."
+        },
+        {
           "id": "a1-u1-l2-e5",
           "type": "speak",
           "version": 1,
@@ -946,6 +974,36 @@
           "answer": "Ich komme aus Ägypten.",
           "reason": "ich komme aus … = أنا من …",
           "nextTime": "قول بلدك إنت أو مدينتك."
+        },
+        {
+          "id": "a1-u1-l2-e8",
+          "type": "sayWords",
+          "version": 1,
+          "kc": [
+            "L2.VOC"
+          ],
+          "words": [
+            {
+              "ar": "اسم",
+              "de": "der Name"
+            },
+            {
+              "ar": "منين",
+              "de": "woher"
+            },
+            {
+              "ar": "مصر",
+              "de": "Ägypten"
+            },
+            {
+              "ar": "ألمانيا",
+              "de": "Deutschland"
+            }
+          ],
+          "hint": "",
+          "answer": "der Name · woher · Ägypten · Deutschland",
+          "reason": "",
+          "nextTime": ""
         },
         {
           "id": "a1-u1-l2-e6",

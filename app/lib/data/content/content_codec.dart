@@ -237,6 +237,24 @@ abstract final class ContentCodec {
           targetDe: target,
           targetAudioId: AudioId.forGerman(target),
         );
+      case 'sayWords':
+        return SayWordsExercise(
+          id: id,
+          feedback: _feedback(r),
+          kcIds: r.stringsOrEmpty('kc'),
+          words: [
+            for (final w in r.list('words'))
+              () {
+                final x = _Reader(w, 'word');
+                final de = x.string('de');
+                return SayWord(
+                  ar: x.string('ar'),
+                  de: de,
+                  audioId: AudioId.forGerman(de),
+                );
+              }(),
+          ],
+        );
       case 'match':
         final pairs = [
           for (final p in r.list('pairs'))

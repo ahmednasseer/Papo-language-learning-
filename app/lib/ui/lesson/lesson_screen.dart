@@ -20,6 +20,7 @@ import 'package:papo/ui/lesson/widgets/listen_type_view.dart';
 import 'package:papo/ui/lesson/widgets/match_view.dart';
 import 'package:papo/ui/lesson/widgets/papo_says.dart';
 import 'package:papo/ui/lesson/widgets/pick_image_view.dart';
+import 'package:papo/ui/lesson/widgets/say_words_view.dart';
 import 'package:papo/ui/lesson/widgets/speak_view.dart';
 import 'package:papo/ui/lesson/widgets/teaching_views.dart';
 import 'package:papo/ui/lesson/widgets/word_bank_view.dart';
@@ -114,7 +115,8 @@ class _LessonBody extends ConsumerWidget {
       ),
       // Speaking and matching finish by themselves: no check button.
       SpeakExercise() ||
-      MatchPairsExercise() when step is Answering => const SizedBox.shrink(),
+      MatchPairsExercise() ||
+      SayWordsExercise() when step is Answering => const SizedBox.shrink(),
       _ when step is Answering => _Footer(
         child: PapoButton(
           label: l10n.check,
@@ -270,6 +272,12 @@ class _ItemView extends ConsumerWidget {
         onLater: vm.micLater,
         onToggleRecord: vm.toggleRecording,
         onSaidSilently: vm.saidSilently,
+      ),
+      final SayWordsExercise e => SayWordsView(
+        exercise: e,
+        enabled: open,
+        onPlay: vm.play,
+        onDone: vm.saidAllWords,
       ),
       final MatchPairsExercise e => MatchView(
         exercise: e,
