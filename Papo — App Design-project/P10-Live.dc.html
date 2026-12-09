@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Papo · حصص لايف</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:14px;border:0;background:none;color:#3F3B52;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;text-decoration:none;padding:0}
+.ib:hover{background:#EFEBF5}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;font:600 16px Rubik,sans-serif;border:0;padding:0 18px;box-sizing:border-box;width:100%;cursor:pointer;text-decoration:none;transition:transform .08s}
+.b:active{transform:translateY(3px)}
+.bp{background:#4B3FD8;color:#fff;box-shadow:0 4px 0 #2E2690}
+.bs{background:#fff;color:#3A30B0;border:2px solid #E3DEF0;box-shadow:0 4px 0 #E3DEF0}
+.bx{background:#E9E6EF;color:#77738A;box-shadow:none;cursor:default}
+.bx:active{transform:none}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:2px solid #E3DEF0;background:#fff;font:500 14px Rubik,sans-serif;color:#3F3B52;cursor:pointer;white-space:nowrap;flex:none}
+.chip.on{background:#1E1B2E;border-color:#1E1B2E;color:#fff}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none;font-family:Rubik,sans-serif}
+.live{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;background:#C2410C;color:#fff;font:700 11px Rubik,sans-serif;letter-spacing:.04em}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.cls{display:flex;gap:12px;padding:14px;border-radius:18px;background:#fff;border:2px solid #ECE7F3}
+.when{width:56px;flex:none;text-align:center;border-left:2px solid #F1EEF6;padding-left:10px;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font:600 11px Rubik,sans-serif}
+.seats{height:6px;border-radius:3px;background:#E9E6EF;overflow:hidden;margin-top:8px}
+.seats span{display:block;height:100%;border-radius:3px}
+.book{height:36px;padding:0 14px;border-radius:12px;border:0;font:600 14px Rubik,sans-serif;cursor:pointer;background:#4B3FD8;color:#fff;box-shadow:0 3px 0 #2E2690;white-space:nowrap}
+.book.done{background:#D5F2E8;color:#0B5A45;box-shadow:none}
+.tlink{border:0;background:none;padding:0;font:500 14px Rubik,sans-serif;color:#3A30B0;cursor:pointer}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:20px 20px 28px;display:flex;flex-direction:column;gap:12px;z-index:21;animation:up .28s cubic-bezier(.2,1.2,.4,1)}
+.scrim{position:absolute;inset:0;background:rgba(30,27,46,.45);z-index:20}
+.grab{width:40px;height:5px;border-radius:3px;background:#E3DEF0;align-self:center;margin:-8px 0 4px}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:#1E1B2E;color:#fff;border-radius:14px;padding:13px 16px;font:500 14px Rubik,sans-serif;z-index:30;animation:up .25s ease-out}
+.fade{animation:up .3s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* room */
+.stage{position:relative;margin:0 12px;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#3A30B0 0%,#4B3FD8 55%,#6C5CE7 100%);height:236px;flex:none}
+.stage .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.35);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.cap{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(30,27,46,.72);border-radius:12px;padding:8px 12px;color:#fff;text-align:center}
+.seat{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer;font-family:Rubik,sans-serif;width:64px}
+.seat .ph{width:52px;height:52px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center}
+.seat .ph.empty{border:2px dashed #C9C2EE;color:#8B80F0;background:#F7F5FF}
+.seat .ph.me{box-shadow:0 0 0 3px #F28C28}
+.seat .ph.talk::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid #34D399;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{inset:-8px;opacity:.4}}
+.seat .mute{position:absolute;bottom:-2px;left:-2px;width:20px;height:20px;border-radius:50%;background:#1E1B2E;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #FFFBF5}
+.seat .mute svg{width:11px;height:11px}
+.seat small{font:500 12px Rubik,sans-serif;color:#3F3B52;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board{display:flex;align-items:center;gap:8px;margin:10px 12px 0;padding:10px 10px 10px 8px;border-radius:16px;background:#fff;border:2px solid #ECE7F3;flex:none}
+.pk{margin:10px 12px 0;padding:12px;border-radius:18px;background:#fff;border:2px solid #E3DEF0;flex:none;animation:up .3s ease-out}
+.pkbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#E9E6EF;margin:8px 0}
+.pkbar span{display:block;height:100%;transition:width .4s}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;padding:0 12px;border-radius:12px;border:2px solid #E3DEF0;background:#fff;font:500 15px Rubik,sans-serif;color:#1E1B2E;cursor:pointer;direction:ltr;text-align:left;margin-top:6px}
+.opt.ok{border-color:#0F7B5F;background:#E6F6EF}
+.opt.bad{border-color:#C2410C;background:#FFF1EA}
+.opt.dim{opacity:.55;cursor:default}
+.msg{display:flex;gap:8px;align-items:flex-start;font:400 14px/1.5 Rubik,sans-serif}
+.msg .who{font-weight:600;margin-left:4px}
+.sys{align-self:center;font:500 14px Rubik,sans-serif;color:#5E5A6E;background:#F1EEFA;border-radius:999px;padding:4px 12px;text-align:center}
+.tchr{display:inline-flex;height:18px;align-items:center;padding:0 6px;border-radius:5px;background:#4B3FD8;color:#fff;font:600 10px Rubik,sans-serif;margin-left:4px;vertical-align:1px}
+.ctl{display:flex;align-items:center;gap:8px;padding:10px 12px 18px;border-top:1px solid #ECE7F3;background:#FFFBF5;position:relative;z-index:5}
+.cin{flex:1;min-width:0;height:44px;border-radius:22px;border:2px solid #E3DEF0;background:#fff;padding:0 14px;font:400 15px Rubik,sans-serif;color:#1E1B2E;outline-color:#4B3FD8;box-sizing:border-box}
+.rb{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;background:#F1EEFA;color:#3A30B0;font-size:20px;transition:transform .1s}
+.rb:active{transform:scale(.9)}
+.rb.hand{background:#FFF4E8;color:#8A4508}
+.rb.wait{background:#F28C28;color:#1E1B2E;animation:wob 1s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.rb.on{background:#0F7B5F;color:#fff}
+.rb.off{background:#1E1B2E;color:#fff}
+.heart{position:absolute;bottom:80px;font-size:26px;z-index:8;pointer-events:none;animation:fly 1.8s ease-out forwards}
+@keyframes fly{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-20px) scale(1.1)}100%{transform:translateY(-260px) scale(.9);opacity:0}}
+.gift{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:16px;border:2px solid #ECE7F3;background:#fff;cursor:pointer;font-family:Rubik,sans-serif;flex:1}
+.gift.on{border-color:#4B3FD8;background:#F7F5FF}
+.gift.no{opacity:.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border:0;border-bottom:2px solid #F4F2F8;background:none;width:100%;font:500 16px Rubik,sans-serif;color:#1E1B2E;cursor:pointer;padding:0 4px;text-align:right}
+.sw{width:46px;height:28px;border-radius:14px;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:all .2s}
+.sw.on{background:#4B3FD8}.sw.on::after{left:3px}
+.sw.off{background:#D9D5E3}.sw.off::after{left:21px}
+.star{border:0;background:none;padding:2px;cursor:pointer;font-size:30px;line-height:1;color:#E3DEF0}
+.star.on{color:#F5B83D}
+.tile{flex:1;border:2px solid #ECE7F3;border-radius:16px;padding:12px 8px;text-align:center;background:#fff}
+.tile b{display:block;font:800 22px Rubik,sans-serif}
+.tile small{font:500 12px Rubik,sans-serif;color:#5E5A6E}
+/* tab bar (shared look) */
+.tbar{display:flex;align-items:flex-end;border-top:2px solid #ECE7F3;background:#fff;padding:6px 4px 14px;flex:none;position:relative;z-index:3}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 14px Rubik,sans-serif;color:#5E5A6E;text-decoration:none;min-height:48px;border:0;background:none;cursor:pointer;padding:0}
+.tbi .pl{width:52px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .12s}
+.tbi .pl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbi:active .pl{transform:scale(.92)}
+.tbi.on{color:#3A30B0;font-weight:600}
+.tbi.on .pl{background:#F1EEFA}
+.tbi.ai{color:#3A30B0;font-weight:600}
+.tbi.ai .pl{width:50px;height:50px;border-radius:17px;background:#4B3FD8;color:#fff;margin-top:-22px;box-shadow:0 4px 0 #2E2690}
+.tbi.ai .pl svg{width:26px;height:26px}
+.lscroll>*{flex-shrink:0}
+
+/* ===== mini live (C-LiveMini), linked to your state in the room ===== */
+.lmw{position:absolute;left:12px;right:12px;z-index:60}
+.lm{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 8px 8px 10px;border-radius:20px;background:#fff;border:2px solid #ECE7F3;box-shadow:0 4px 0 #E3DEF0,0 12px 26px rgba(30,27,46,.16);animation:lmIn .35s cubic-bezier(.2,1.3,.4,1);font-family:Rubik,sans-serif}
+@keyframes lmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.lm-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:#1E1B2E}
+.lm-av{position:relative;width:46px;height:46px;flex:none}
+.lm-av img{width:46px;height:46px;border-radius:50%;display:block;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #E8590C}
+.lm-av.talk:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2.5px solid #34D399;animation:lmRing 1.4s ease-out infinite}
+@keyframes lmRing{from{transform:scale(.92);opacity:1}to{transform:scale(1.18);opacity:0}}
+.lm-eq{position:absolute;bottom:-3px;left:-3px;display:flex;align-items:flex-end;gap:1.5px;height:16px;padding:2px 4px;border-radius:8px;background:#0B8A63;border:2px solid #fff;box-sizing:border-box}
+.lm-eq b{width:2.5px;border-radius:2px;background:#fff;animation:lmEq .7s ease-in-out infinite}
+.lm-eq b:nth-child(1){height:5px;animation-delay:-.2s}.lm-eq b:nth-child(2){height:9px;animation-delay:-.45s}.lm-eq b:nth-child(3){height:6px;animation-delay:-.1s}
+@keyframes lmEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.15)}}
+.lm-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lm-top{display:flex;align-items:center;gap:6px;min-width:0}
+.lm-top b{font:700 14px Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-live{display:inline-flex;align-items:center;gap:4px;height:17px;padding:0 6px;border-radius:6px;background:#C2410C;color:#fff;font:700 10px Rubik,sans-serif;font-style:normal;letter-spacing:.03em;flex:none}
+.lm-live em{width:5px;height:5px;border-radius:50%;background:#fff;animation:lmBl 1.2s ease-in-out infinite}
+@keyframes lmBl{50%{opacity:.25}}
+.lm-txt small{font:500 12px Rubik,sans-serif;color:#5E5A6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-btn{width:38px;height:38px;border-radius:12px;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.lm-btn:active{transform:translateY(2px)}
+.lm-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lm-mic{background:#0B8A63;color:#fff;box-shadow:0 3px 0 #0B6B52}
+.lm-mic.off{background:#1E1B2E;box-shadow:0 3px 0 #000}
+.lm-hand{background:#FFF4E8;color:#8A4508;box-shadow:0 3px 0 #FDE2C4;font-size:18px}
+.lm-x{width:30px;height:30px;border-radius:10px;border:0;background:#F1EEFA;color:#5E5A6E;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.lm-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:150ms !important;animation-iteration-count:1 !important;transition-duration:150ms !important;scroll-behavior:auto !important}}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;background:#FFFBF5;font-family:Rubik,sans-serif;color:#1E1B2E;display:flex;flex-direction:column;position:relative;overflow:hidden">
+
+<!-- ============ BROWSE ============ -->
+<sc-if value="{{isBrowse}}" hint-placeholder-val="{{true}}">
+  <div style="display:flex;align-items:center;gap:8px;padding:18px 16px 6px">
+    <div style="flex:1">
+      <h1 style="margin:0;font:800 26px Rubik,sans-serif">حصص لايف</h1>
+      <div style="font:400 14px Rubik,sans-serif;color:#5E5A6E;margin-top:2px">مدرسين حقيقيين، و6 طلاب بالكتير في الحصة</div>
+    </div>
+    <a href="P6-Shop.dc.html" style="display:flex;align-items:center;gap:4px;font:700 16px Rubik,sans-serif;color:#1D4ED8;text-decoration:none;padding:6px 10px;border-radius:12px;background:#E8F0FF" aria-label="{{gems}} جوهرة"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#3B82F6"></path><path d="M2 9h20L12 21z" fill="#1D4ED8"></path></svg>{{gems}}</a>
+  </div>
+
+  <div class="lscroll" style="flex:1;overflow:auto;padding:8px 16px 16px;display:flex;flex-direction:column;gap:12px">
+    <div style="background:#1E1B2E;border-radius:22px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden">
+      <div style="position:absolute;left:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(108,92,231,.55),transparent 70%)"></div>
+      <div style="display:flex;align-items:center;gap:8px;position:relative"><span class="live"><i></i>LIVE</span><span style="font:500 14px Rubik,sans-serif;color:#C9C2EE">بدأت من {{liveMins}} دقيقة · 5 من 6</span></div>
+      <div style="position:relative">
+        <div style="font:700 20px Rubik,sans-serif">اطلب أكلك في مطعم</div>
+        <div dir="ltr" lang="de" style="font:400 14px Rubik,sans-serif;color:#C9C2EE;text-align:right">Im Restaurant bestellen · A1</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;position:relative">
+        <span class="av" style="width:36px;height:36px;background:#5E3AA8;font-size:15px;box-shadow:0 0 0 2px #1E1B2E,0 0 0 4px #C2410C">س</span>
+        <div style="flex:1"><div style="font:600 14px Rubik,sans-serif">م. سارة علي</div><div style="font:400 14px Rubik,sans-serif;color:#C9C2EE">★ 4.9 · مدرّسة معتمدة</div></div>
+        <div style="display:flex" aria-hidden="true"><span class="av" style="width:26px;height:26px;background:#B4380B;font-size:11px;border:2px solid #1E1B2E">م</span><span class="av" style="width:26px;height:26px;background:#1D4ED8;font-size:11px;border:2px solid #1E1B2E;margin-right:-8px">J</span><span class="av" style="width:26px;height:26px;background:#0B6B52;font-size:11px;border:2px solid #1E1B2E;margin-right:-8px">ن</span></div>
+      </div>
+      <a class="b" href="P11-LiveRoom.dc.html" style="background:#F28C28;color:#1E1B2E;box-shadow:0 4px 0 #A9530A;position:relative">ادخل الحصة</a>
+    </div>
+
+    <a href="P9-AiChat.dc.html" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#F1EEFA;text-decoration:none;color:#1E1B2E">
+      <span style="flex:1"><b style="display:block;font:700 16px Rubik,sans-serif">جهّز نفسك قبل الحصة</b><span style="display:block;font:400 14px Rubik,sans-serif;color:#5E5A6E;margin-top:2px;line-height:1.5">5 دقايق مع Papo AI على كلمات «في المطعم». محدش سامعك غيره.</span></span>
+      <svg class="i" viewBox="0 0 24 24" style="color:#3A30B0"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <a href="P9-AiChat.dc.html" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:2px solid #ECE7F3;text-decoration:none;color:#1E1B2E">
+      <span style="flex:1"><b style="display:block;font:700 16px Rubik,sans-serif">بعد حصة امبارح</b><span style="display:block;font:400 14px Rubik,sans-serif;color:#5E5A6E;margin-top:2px;line-height:1.5">م. سارة علّمت على 3 غلطات. اتمرن عليهم مع Papo AI.</span></span>
+      <svg class="i" viewBox="0 0 24 24" style="color:#3A30B0"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+
+    <div style="display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="6"><button class="{{f.cls}}" onClick="{{f.tap}}">{{f.label}}</button></sc-for>
+    </div>
+
+    <sc-for list="{{classes}}" as="c" hint-placeholder-count="4">
+      <div class="cls fade">
+        <div class="when"><div style="font:600 12px Rubik,sans-serif;color:#5E5A6E">{{c.day}}</div><div style="font:800 17px Rubik,sans-serif;color:#1E1B2E;margin-top:2px">{{c.time}}</div><div style="font:500 11px Rubik,sans-serif;color:#77738A">{{c.ampm}}</div></div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag" style="background:{{c.lvBg}};color:{{c.lvInk}}">{{c.level}}</span><span class="tag" style="background:#F1EEFA;color:#3A30B0">{{c.kind}}</span></div>
+          <div style="font:700 16px Rubik,sans-serif;margin-top:6px">{{c.title}}</div>
+          <button class="tlink" onClick="{{c.openTeacher}}">{{c.teacher}} · ★ {{c.rating}}</button>
+          <div class="seats"><span style="width:{{c.fillW}};background:{{c.fillC}}"></span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px">
+            <span style="font:500 14px Rubik,sans-serif;color:{{c.leftInk}}">{{c.leftTxt}}</span>
+            <button class="{{c.btnCls}}" onClick="{{c.tap}}">{{c.btn}}</button>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+    <sc-if value="{{noClasses}}" hint-placeholder-val="{{false}}">
+      <div style="text-align:center;padding:28px 12px;color:#5E5A6E;font:400 15px/1.6 Rubik,sans-serif">لسه محجزتش أي حصة.<br>اختار حصة من "الكل" واحجزها.</div>
+    </sc-if>
+    <a href="P13-Teacher.html" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;border:2px dashed #E3DEF0;color:#3A30B0;text-decoration:none;font:500 14px Rubik,sans-serif"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg><span style="flex:1">إنت مدرّس ألماني؟ ابدأ حصصك على Papo</span><svg class="i" viewBox="0 0 24 24" style="width:18px"><path d="M15 6l-6 6 6 6"></path></svg></a>
+  </div>
+
+  <nav class="tbar" aria-label="التنقل الرئيسي">
+    <a class="tbi" href="P2-Learn.dc.html"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>الرئيسية</a>
+    <a class="tbi" href="P3-Hub.dc.html" onClick="{{navPractice}}"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5M9 8h6M9 12h4"></path></svg></span>تدريب</a>
+    <a class="tbi ai" href="P9-AiChat.dc.html"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></span>Papo AI</a>
+    <a class="tbi on" href="P10-Live.dc.html" aria-current="page"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg></span>لايف</a>
+    <a class="tbi" href="P4-Account.dc.html"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>حسابي</a>
+  </nav>
+</sc-if>
+
+<!-- ============ SHEETS ============ -->
+<sc-if value="{{anySheet}}" hint-placeholder-val="{{false}}"><div class="scrim" onClick="{{closeSheet}}"></div></sc-if>
+
+<sc-if value="{{shBook}}" hint-placeholder-val="{{false}}">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="تأكيد الحجز"><div class="grab"></div>
+    <div style="font:700 19px Rubik,sans-serif">تحجز "{{bk.title}}"؟</div>
+    <div style="font:400 14px/1.6 Rubik,sans-serif;color:#5E5A6E">{{bk.teacher}} · {{bk.day}} {{bk.time}} {{bk.ampm}} · {{bk.kind}}</div>
+    <div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#F7F5FF;font:500 15px Rubik,sans-serif"><span>السعر</span><span style="color:#1D4ED8;font-weight:700">{{bk.price}} جوهرة</span></div>
+    <div style="display:flex;justify-content:space-between;padding:0 14px;font:400 14px Rubik,sans-serif;color:#5E5A6E"><span>رصيدك بعد الحجز</span><span>{{bkAfter}}</span></div>
+    <button class="{{bkCls}}" onClick="{{confirmBook}}">{{bkLabel}}</button>
+    <button class="b" style="background:none;color:#5E5A6E" onClick="{{closeSheet}}">مش دلوقتي</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{shTeacher}}" hint-placeholder-val="{{false}}">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="بروفايل المدرّس"><div class="grab"></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="av" style="width:60px;height:60px;background:{{tc.color}};font-size:24px">{{tc.initial}}</span>
+      <div style="flex:1"><div style="font:700 19px Rubik,sans-serif">{{tc.name}}</div><div style="font:400 14px Rubik,sans-serif;color:#5E5A6E">{{tc.bio}}</div></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="tile"><b style="color:#A9530A">★ {{tc.rating}}</b><small>التقييم</small></div>
+      <div class="tile"><b>{{tc.students}}</b><small>طالب</small></div>
+      <div class="tile"><b>{{tc.count}}</b><small>حصص جاية</small></div>
+    </div>
+    <button class="{{tcFollowCls}}" onClick="{{tcFollow}}">{{tcFollowLabel}}</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div class="toast" role="status">{{toast}}</div></sc-if>
+  <sc-if value="{{lmOn}}" hint-placeholder-val="{{false}}">
+    <div class="lmw" style="bottom:86px">
+      <div class="lm" role="region" aria-label="الحصة اللايف">
+        <a class="lm-open" href="P11-LiveRoom.dc.html" aria-label="ارجع للحصة">
+          <span class="{{lmAvCls}}"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""><sc-if value="{{lmTalk}}" hint-placeholder-val="{{true}}"><i class="lm-eq" aria-hidden="true"><b></b><b></b><b></b></i></sc-if></span>
+          <span class="lm-txt"><span class="lm-top"><i class="lm-live"><em></em>LIVE</i><b>{{lmTitle}}</b></span><small>{{lmSub}}</small></span>
+        </a>
+        <sc-if value="{{lmShowMic}}" hint-placeholder-val="{{false}}"><button class="{{lmMicCls}}" onClick="{{lmToggleMic}}" aria-label="{{lmMicAria}}"><svg viewBox="0 0 24 24"><path d="{{lmMicPath}}"></path></svg></button></sc-if>
+        <sc-if value="{{lmShowHand}}" hint-placeholder-val="{{false}}"><button class="lm-btn lm-hand" onClick="{{lmLower}}" aria-label="نزّل إيدك">✋</button></sc-if>
+        <button class="lm-x" onClick="{{lmClose}}" aria-label="اقفل اللايف المصغّر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.teachers = {
+      sara: { name: 'م. سارة علي', short: 'سارة', initial: 'س', color: '#5E3AA8', rating: '4.9', students: '2.1k', bio: 'مدرّسة ألماني من 9 سنين · معتمدة من Goethe' },
+      karim: { name: 'أ. كريم حسن', short: 'كريم', initial: 'ك', color: '#0B6B52', rating: '4.8', students: '1.4k', bio: 'خريج ألسن · بيشرح القواعد بالمصري' },
+      weber: { name: 'Frau Weber', short: 'Weber', initial: 'W', color: '#1D4ED8', rating: '5.0', students: '860', bio: 'ألمانية من ميونخ · بتتكلم عربي شوية' }
+    };
+    this.list = [
+      { id: 'c2', title: 'الـAkkusativ ببساطة', level: 'A1', kind: 'حصة جماعية', t: 'karim', day: 'النهارده', time: '8:00', ampm: 'مساءً', taken: 4, seats: 6, price: 0 },
+      { id: 'c3', title: 'دايرة كلام: عرّف نفسك', level: 'A1', kind: 'دايرة كلام', t: 'weber', day: 'بكرة', time: '6:00', ampm: 'مساءً', taken: 4, seats: 6, price: 150 },
+      { id: 'c4', title: 'Goethe A1 · كلام تجريبي', level: 'Goethe', kind: 'دايرة كلام', t: 'sara', day: 'الخميس', time: '7:30', ampm: 'مساءً', taken: 5, seats: 6, price: 200 },
+      { id: 'c5', title: 'الـPerfekt في 45 دقيقة', level: 'A2', kind: 'حصة جماعية', t: 'karim', day: 'الجمعة', time: '5:00', ampm: 'مساءً', taken: 3, seats: 6, price: 0 },
+      { id: 'c6', title: 'كورس B1 · 12 حصة', level: 'B1', kind: 'كورس كامل', t: 'weber', day: '1 ديسمبر', time: '7:00', ampm: 'مساءً', taken: 2, seats: 6, price: 400 }
+    ];
+    this.caps = [
+      ['Guten Abend! Heute bestellen wir im Restaurant.', 'مساء الخير! النهارده هنطلب أكل في مطعم.'],
+      ['Ich hätte gern einen Tee, bitte.', 'عايز شاي لو سمحت.'],
+      ['Was möchten Sie trinken?', 'تحب تشرب إيه؟'],
+      ['Die Rechnung, bitte!', 'الحساب لو سمحت!'],
+      ['Sehr gut! Wer möchte es probieren?', 'برافو! مين عايز يجرّب؟']
+    ];
+    this.words = [['die', 'Speisekarte', 'المنيو'], ['die', 'Rechnung', 'الحساب'], ['der', 'Kellner', 'الجرسون'], ['das', 'Wasser', 'المية'], ['der', 'Tisch', 'الترابيزة']];
+    this.people = [['منى', '#B4380B'], ['Jonas', '#1D4ED8'], ['نور', '#A9530A'], ['يوسف ع.', '#0B6B52'], ['هنا', '#5E3AA8'], ['Lukas', '#7A4A2B']];
+    this.lines = ['Ich möchte einen Kaffee, bitte 😄', 'يعني Rechnung مؤنث؟', 'Danke, Frau Sara!', 'ممكن تعيدي الجملة؟', 'Guten Abend!', 'أنا من إسكندرية 👋', 'Kellner = جرسون صح؟', 'الحصة دي جامدة'];
+    this.n = 0;
+    this.state = { screen: 'browse', filter: 'all', booked: { c2: true }, sheet: null, bookId: null, teacherId: null, follow: {}, toast: '',
+      sh: this.shLoad(), secs: 0, viewers: 128, cap: 0, capOn: true, chat: [], draft: '', hand: 'none', micOk: false, mic: false, talk: 0,
+      word: 0, saved: {}, pk: null, gift: 1, sent: 0, hearts: [], joinedAt: 0, rate: 0, earned: 0 };
+  }
+  shLoad() {
+    const D = { gems: 450, streak: 7, today: false, xp: 1240, freezes: 2, read: {}, notes: ['n1', 'n2', 'n3', 'n4', 'n5'] };
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem('papo.shared.v1') || 'null'); } catch (e) {}
+    if (!v) { try { v = window.top.__papoShared; } catch (e) { v = window.__papoShared; } }
+    return Object.assign({}, D, v || {});
+  }
+  shSave(patch) {
+    const n = Object.assign(this.shLoad(), patch);
+    try { localStorage.setItem('papo.shared.v1', JSON.stringify(n)); } catch (e) {}
+    try { window.top.__papoShared = n; } catch (e) { window.__papoShared = n; }
+    this.setState({ sh: this.shLoad() });
+    let w = window; try { if (window.top && window.top.dispatchEvent) w = window.top; } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('papo-shared')); } catch (e) {}
+  }
+  navIntent(to) {
+    const v = { to, t: Date.now() };
+    try { localStorage.setItem('papo.nav', JSON.stringify(v)); } catch (e) {}
+    try { window.top.__papoNav = v; } catch (e) { window.__papoNav = v; }
+    let w = window; try { if (window.top && window.top.dispatchEvent) w = window.top; } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('papo-nav')); } catch (e) {}
+  }
+    lmRead() {
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem('papo.liveMini') || 'null'); } catch (e) {}
+    if (!v) { try { v = window.top.__papoMini; } catch (e) { v = window.__papoMini; } }
+    return v && v.on ? v : null;
+  }
+  lmClear() { try { localStorage.removeItem('papo.liveMini'); } catch (e) {} try { window.top.__papoMini = null; } catch (e) { window.__papoMini = null; } this.setState({ lmV: null }); }
+  lmSet(patch) { const v = Object.assign({}, this.lmRead() || {}, patch); try { localStorage.setItem('papo.liveMini', JSON.stringify(v)); } catch (e) {} try { window.top.__papoMini = v; } catch (e) { window.__papoMini = v; } this.setState({ lmV: v }); }
+  lmStart() { this.setState({ lmV: this.lmRead() }); this.lmT = setInterval(() => { const m = this.lmRead(); if (JSON.stringify(m) !== JSON.stringify(this.state.lmV)) this.setState({ lmV: m }); }, 800); }
+  lmVals() {
+    const v = this.state.lmV || {}, md = v.mode || 'speak';
+    const MIC = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3';
+    const OFF = 'M3 3l18 18M9 9v3a3 3 0 0 0 5 2M15 9.3V6a3 3 0 0 0-6-.6M5 11a7 7 0 0 0 11 5.5M12 18v3';
+    const SUB = { speak: 'م. سارة بتتكلم…', mine: 'إنت على المنصة · المايك مفتوح', muted: 'إنت على المنصة · المايك مقفول', hand: 'إيدك مرفوعة · مستني دورك' };
+    return {
+      lmOn: !!this.state.lmV, lmTitle: v.title || 'حصة لايف', lmSub: SUB[md] || SUB.speak,
+      lmTalk: md === 'speak', lmAvCls: 'lm-av' + (md === 'speak' ? ' talk' : ''),
+      lmShowMic: md === 'mine' || md === 'muted', lmMicCls: 'lm-btn lm-mic' + (md === 'muted' ? ' off' : ''),
+      lmMicAria: md === 'muted' ? 'افتح المايك' : 'اقفل المايك', lmMicPath: md === 'muted' ? OFF : MIC,
+      lmToggleMic: () => this.lmSet({ mode: md === 'muted' ? 'mine' : 'muted' }),
+      lmShowHand: md === 'hand', lmLower: () => this.lmSet({ mode: 'speak' }),
+      lmClose: () => this.lmClear()
+    };
+  }
+  componentDidMount() { this.lmStart();
+    this.shOn = () => this.setState({ sh: this.shLoad() });
+    window.addEventListener('storage', this.shOn); window.addEventListener('papo-shared', this.shOn);
+    try { if (window.top !== window) window.top.addEventListener('papo-shared', this.shOn); } catch (e) {}
+  }
+  componentWillUnmount() { clearInterval(this.lmT);
+    this.stopRoom(); clearTimeout(this.tt);
+    window.removeEventListener('storage', this.shOn); window.removeEventListener('papo-shared', this.shOn);
+    try { if (window.top !== window) window.top.removeEventListener('papo-shared', this.shOn); } catch (e) {}
+  }
+  showToast(m) { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  push(m) { const chat = this.state.chat.concat({ id: ++this.n, ...m }); this.setState({ chat: chat.slice(-30) }); }
+  join() {
+    this.stopRoom();
+    this.setState({ screen: 'room', sheet: null, secs: 0, viewers: 128, cap: 0, chat: [], hand: 'none', mic: false, word: 0, saved: {}, pk: null, sent: 0, hearts: [], joinedAt: Date.now(), rate: 0 });
+    this.push({ sys: true, text: 'دخلت الحصة · الميكروفون مقفول' });
+    this.push({ name: 'م. سارة', color: '#5E3AA8', teacher: true, text: 'أهلاً بيكم! النهارده هنتعلم نطلب أكل وشرب. اكتبوا في الشات من أي مدينة إنتوا 👋' });
+    this.push({ name: 'منى', color: '#B4380B', text: 'Guten Abend! أنا من القاهرة' });
+    this.clockT = setInterval(() => {
+      const s = this.state, v = Math.max(110, s.viewers + Math.round(Math.random() * 4 - 1));
+      this.setState({ secs: s.secs + 1, viewers: v, talk: (s.talk + 1) % 6 });
+      if (s.secs === 11 && !s.pk) this.startPk();
+      if (s.pk && s.pk.left > 0) this.tickPk();
+    }, 1000);
+    this.capT = setInterval(() => this.setState({ cap: (this.state.cap + 1) % this.caps.length }), 4500);
+    this.chatT = setInterval(() => {
+      const p = this.people[Math.floor(Math.random() * this.people.length)];
+      this.push({ name: p[0], color: p[1], text: this.lines[Math.floor(Math.random() * this.lines.length)] });
+    }, 3800);
+  }
+  stopRoom() { clearInterval(this.clockT); clearInterval(this.capT); clearInterval(this.chatT); clearTimeout(this.handT); }
+  startPk() {
+    this.setState({ pk: { a: 40, b: 35, left: 15, pick: -1, done: false } });
+    this.push({ sys: true, text: 'م. سارة بدأت تحدي الفريقين · إنت في فريق Kaffee' });
+  }
+  tickPk() {
+    const p = this.state.pk, left = p.left - 1;
+    const n = { ...p, left, a: p.a + Math.round(Math.random() * 6), b: p.b + Math.round(Math.random() * 6) };
+    if (left <= 0) {
+      n.done = true;
+      const win = n.a >= n.b;
+      this.push({ sys: true, text: win ? 'فريق Kaffee كسب التحدي! 🏆' : 'فريق Tee كسب المرة دي' });
+      if (p.pick === 0) { this.setState({ earned: this.state.earned + 10 }); }
+    }
+    this.setState({ pk: n });
+  }
+  pickPk(i) {
+    const p = this.state.pk; if (!p || p.pick >= 0 || p.done) return;
+    this.setState({ pk: { ...p, pick: i, a: p.a + (i === 0 ? 10 : 0) } });
+    this.showToast(i === 0 ? 'صح! +10 لفريقك' : 'مش هي. الصح: Die Rechnung, bitte.');
+  }
+  handTap() {
+    const s = this.state;
+    if (s.hand === 'wait') { this.lower(); return; }
+    if (!s.micOk) { this.setState({ sheet: 'mic' }); return; }
+    this.raise();
+  }
+  raise() {
+    this.setState({ hand: 'wait', sheet: null });
+    this.push({ sys: true, text: 'إنت رفعت إيدك ✋' });
+    clearTimeout(this.handT);
+    this.handT = setTimeout(() => {
+      if (this.state.hand !== 'wait') return;
+      this.setState({ hand: 'stage', mic: true });
+      this.push({ sys: true, text: 'م. سارة طلّعتك على المنصة 🎤' });
+      this.push({ name: 'م. سارة', color: '#5E3AA8', teacher: true, text: 'يلا يا يوسف، قول: Die Rechnung, bitte!' });
+      this.showToast('إنت على المنصة والميكروفون مفتوح');
+    }, 4000);
+  }
+  lower() { clearTimeout(this.handT); this.setState({ hand: 'none', mic: false }); }
+  sendMsg() {
+    const t = this.state.draft.trim(); if (!t) return;
+    this.push({ name: 'إنت', color: '#F28C28', me: true, text: t });
+    this.setState({ draft: '' });
+  }
+  react() {
+    const id = ++this.n, e = ['❤', '👏', '🔥', '❤'][id % 4];
+    const h = { id, e, st: 'left:' + (24 + Math.round(Math.random() * 60)) + 'px' };
+    this.setState({ hearts: this.state.hearts.concat(h).slice(-8) });
+    setTimeout(() => this.setState({ hearts: this.state.hearts.filter((x) => x.id !== id) }), 1900);
+  }
+  leave() {
+    this.stopRoom();
+    const mins = Math.floor(this.state.secs / 60), xp = 20 + Math.min(10, mins * 2) + this.state.earned;
+    const h = this.shLoad();
+    this.shSave({ xp: h.xp + xp, streak: h.today ? h.streak : h.streak + 1, today: true });
+    this.setState({ screen: 'ended', sheet: null, earned: xp });
+  }
+  renderVals() {
+    const s = this.state, gems = s.sh.gems;
+    const lv = { A1: ['#D5F2E8', '#0B5A45'], A2: ['#DBE7FF', '#1D4ED8'], B1: ['#FFE4D6', '#B4380B'], Goethe: ['#FFF4E8', '#8A4508'] };
+    const fdefs = [['all', 'الكل'], ['mine', 'حصصي (' + Object.keys(s.booked).length + ')'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['Goethe', 'Goethe'], ['talk', 'دواير كلام']];
+    const shown = this.list.filter((c) => s.filter === 'all' || (s.filter === 'mine' ? s.booked[c.id] : s.filter === 'talk' ? c.kind === 'دايرة كلام' : c.level === s.filter));
+    const classes = shown.map((c) => {
+      const t = this.teachers[c.t], booked = !!s.booked[c.id], left = c.seats - c.taken - (booked ? 1 : 0), pct = (c.taken + (booked ? 1 : 0)) / c.seats;
+      return { ...c, teacher: t.name, rating: t.rating, lvBg: lv[c.level][0], lvInk: lv[c.level][1],
+        fillW: Math.round(pct * 100) + '%', fillC: pct > 0.8 ? '#C2410C' : '#4B3FD8',
+        leftTxt: 'فاضل ' + left + ' من ' + c.seats + ' أماكن', leftInk: left <= 2 ? '#B4380B' : '#5E5A6E',
+        btn: booked ? 'محجوزة ✓' : c.price ? 'احجز · ' + c.price + ' 💎' : 'احجز · مع Plus', btnCls: booked ? 'book done' : 'book',
+        openTeacher: () => this.setState({ sheet: 'teacher', teacherId: c.t }),
+        tap: () => {
+          if (booked) { const b = { ...s.booked }; delete b[c.id]; this.setState({ booked: b }); this.showToast('اتلغى الحجز' + (c.price ? ' ورجعتلك ' + c.price + ' جوهرة' : '')); if (c.price) this.shSave({ gems: this.shLoad().gems + c.price }); return; }
+          if (!c.price) { this.setState({ booked: { ...s.booked, [c.id]: true } }); this.showToast('اتحجزت! هنفكرك قبلها بـ15 دقيقة'); return; }
+          this.setState({ sheet: 'book', bookId: c.id });
+        } };
+    });
+    const bkc = this.list.find((c) => c.id === s.bookId) || this.list[1];
+    const bk = { ...bkc, teacher: this.teachers[bkc.t].name }, enough = gems >= bk.price;
+    const tcBase = this.teachers[s.teacherId || 'sara'];
+    const tc = { ...tcBase, count: this.list.filter((c) => c.t === (s.teacherId || 'sara')).length };
+    const tcFollowed = !!s.follow[s.teacherId || 'sara'];
+    const w = this.words[s.word], art = { der: 'padding:1px 8px;border-radius:6px;background:#DBE7FF;color:#1D4ED8', die: 'padding:1px 8px;border-radius:999px;background:#FFE4D6;color:#B4380B', das: 'padding:1px 8px;border-radius:3px 12px;background:#D5F2E8;color:#0B6B52' };
+    const wKey = w[0] + ' ' + w[1], isSaved = !!s.saved[wKey];
+    const onStage = s.hand === 'stage';
+    const occ = [['منى', '#B4380B', false], ['Jonas', '#1D4ED8', true], null, null];
+    if (onStage) occ[2] = ['إنت', '#F28C28', !s.mic, true];
+    const seats = occ.map((o, i) => o ? {
+      filled: true, empty: false, name: o[0], initial: o[0][0], color: o[1], muted: !!o[2],
+      phCls: 'ph' + (o[3] ? ' me' : '') + (!o[2] && (o[3] ? s.mic && s.talk % 2 === 0 : s.talk === i * 2) ? ' talk' : ''),
+      aria: o[0] + (o[2] ? '، الميكروفون مقفول' : ''), tap: () => { if (o[3]) this.setState({ mic: !s.mic }); else this.showToast(o[0] + ' على المنصة'); }
+    } : { filled: false, empty: true, name: 'اطلب', aria: 'مكان فاضي · ارفع إيدك', phCls: 'ph empty', tap: () => this.handTap() });
+    const pk = s.pk, pkTot = pk ? pk.a + pk.b : 1;
+    const pkOpts = ['Die Rechnung, bitte.', 'Der Kellner, bitte.', 'Das Wasser, bitte.'].map((text, i) => ({
+      text, mark: pk && (pk.pick >= 0 || pk.done) ? (i === 0 ? '✓' : pk.pick === i ? '✗' : '') : '',
+      cls: 'opt' + (pk && (pk.pick >= 0 || pk.done) ? (i === 0 ? ' ok' : pk.pick === i ? ' bad' : ' dim') : ''),
+      tap: () => this.pickPk(i) }));
+    const gdefs = [['🌹', 'وردة', 10], ['☕', 'قهوة', 50], ['🏆', 'كأس', 100]];
+    const g = gdefs[s.gift];
+    const chat = s.chat.map((m) => ({ ...m, isSys: !!m.sys, isMsg: !m.sys, isTeacher: !!m.teacher, initial: (m.name || '؟')[0] }));
+    const mm = (x) => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+    return {
+      ...this.lmVals(),
+      gems, isBrowse: s.screen === 'browse', isRoom: s.screen === 'room', isEnded: s.screen === 'ended',
+      liveMins: 12 + Math.floor(s.secs / 60), viewers: s.viewers,
+      filters: fdefs.map(([k, label]) => ({ label, cls: s.filter === k ? 'chip on' : 'chip', tap: () => this.setState({ filter: k }) })),
+      classes, noClasses: classes.length === 0, joinLive: () => this.join(),
+      navPractice: () => this.navIntent('practice'),
+      anySheet: !!s.sheet, closeSheet: () => this.setState({ sheet: null }),
+      shBook: s.sheet === 'book', bk, bkAfter: enough ? (gems - bk.price) + ' جوهرة' : 'مش كفاية',
+      bkCls: enough ? 'b bp' : 'b bx', bkLabel: enough ? 'احجز بـ ' + bk.price + ' جوهرة' : 'محتاج ' + (bk.price - gems) + ' جوهرة كمان',
+      confirmBook: () => { if (!enough) return; this.shSave({ gems: gems - bk.price }); this.setState({ booked: { ...s.booked, [bk.id]: true }, sheet: null }); this.showToast('اتحجزت! هنفكرك قبلها بـ15 دقيقة'); },
+      shTeacher: s.sheet === 'teacher', tc, tcFollowCls: tcFollowed ? 'b bs' : 'b bp', tcFollowLabel: tcFollowed ? 'متابَع ✓' : 'تابع وخليك عارف بحصصه',
+      tcFollow: () => { const k = s.teacherId || 'sara'; this.setState({ follow: { ...s.follow, [k]: !tcFollowed } }); },
+      // room
+      clock: mm(12 * 60 + s.secs), captions: s.capOn, capDe: this.caps[s.cap][0], capAr: this.caps[s.cap][1], teacherTalking: s.talk < 4,
+      followBg: s.follow.sara ? 'rgba(255,255,255,.2)' : '#fff', followInk: s.follow.sara ? '#fff' : '#3A30B0', followLabel: s.follow.sara ? 'متابَعة ✓' : '+ تابع',
+      followTeacher: () => { this.setState({ follow: { ...s.follow, sara: !s.follow.sara } }); if (!s.follow.sara) this.showToast('هيوصلك إشعار بحصص سارة الجاية'); },
+      seats, wordNo: s.word + 1, wordTotal: this.words.length, wArt: w[0], wDe: w[1], wAr: w[2], wArtStyle: art[w[0]],
+      prevWord: () => this.setState({ word: (s.word + this.words.length - 1) % this.words.length }),
+      nextWord: () => this.setState({ word: (s.word + 1) % this.words.length }),
+      saveBg: isSaved ? '#D5F2E8' : '#F1EEFA', saveInk: isSaved ? '#0B5A45' : '#3A30B0', saveLabel: isSaved ? 'اتحفظت ✓' : '+ قاموسي',
+      saveWord: () => { if (isSaved) return; this.setState({ saved: { ...s.saved, [wKey]: true } }); this.showToast(wKey + ' اتحفظت في قاموسي'); },
+      pkOn: !!pk, pkA: pk ? pk.a : 0, pkB: pk ? pk.b : 0, pkAW: pk ? Math.round(pk.a / pkTot * 100) + '%' : '50%', pkBW: pk ? Math.round(pk.b / pkTot * 100) + '%' : '50%',
+      pkHead: pk ? (pk.done ? 'خلص التحدي' : 'تحدي الفريقين · ' + pk.left + 'ث') : '', pkQ: 'إزاي تقول "الحساب لو سمحت"؟', pkOpts,
+      pkResult: !!pk && pk.done, pkResultTxt: pk && pk.done ? (pk.a >= pk.b ? 'فريقك كسب! ' : 'المرة الجاية ') + (pk.pick === 0 ? '· +10 XP ليك' : '') : '',
+      chat, hearts: s.hearts, draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e && e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); this.sendMsg(); } },
+      react: () => this.react(), openThanks: () => this.setState({ sheet: 'thanks' }), openMore: () => this.setState({ sheet: 'more' }), askLeave: () => this.setState({ sheet: 'leave' }),
+      showHand: !onStage, onStage, handWaiting: s.hand === 'wait', handCls: s.hand === 'wait' ? 'rb wait' : 'rb hand', handAria: s.hand === 'wait' ? 'نزّل إيدك' : 'ارفع إيدك علشان تتكلم',
+      handTap: () => this.handTap(), lowerHand: () => this.lower(),
+      micCls: s.mic ? 'rb on' : 'rb off', micAria: s.mic ? 'اقفل الميكروفون' : 'افتح الميكروفون', toggleMic: () => this.setState({ mic: !s.mic }),
+      shMic: s.sheet === 'mic', allowMic: () => { this.setState({ micOk: true }); this.raise(); },
+      shThanks: s.sheet === 'thanks',
+      gifts: gdefs.map(([e, name, price], i) => ({ e, name, price, cls: 'gift' + (s.gift === i ? ' on' : '') + (gems < price ? ' no' : ''), pick: () => this.setState({ gift: i }) })),
+      giftCls: gems >= g[2] ? 'b bp' : 'b bx', giftLabel: gems >= g[2] ? 'ابعت ' + g[0] + ' ' + g[1] + ' · ' + g[2] + ' جوهرة' : 'محتاج ' + (g[2] - gems) + ' جوهرة كمان',
+      sendGift: () => { if (gems < g[2]) return; this.shSave({ gems: gems - g[2] }); this.setState({ sheet: null, sent: s.sent + 1 }); this.push({ sys: true, text: 'إنت بعت ' + g[0] + ' ' + g[1] + ' لـ م. سارة' }); this.react(); },
+      shMore: s.sheet === 'more', capSw: s.capOn ? 'sw on' : 'sw off', toggleCaptions: () => this.setState({ capOn: !s.capOn }),
+      share: () => { this.setState({ sheet: null }); this.showToast('اتنسخ لينك الحصة'); },
+      report: () => { this.setState({ sheet: null }); this.showToast('وصلنا البلاغ، وفريق Papo هيراجعه'); },
+      shLeave: s.sheet === 'leave', leave: () => this.leave(),
+      // ended
+      earnXp: s.earned, savedCount: Object.keys(s.saved).length, stayed: mm(s.secs),
+      stars: [1, 2, 3, 4, 5].map((n) => ({ cls: n <= s.rate ? 'star on' : 'star', aria: n + ' من 5', tap: () => this.setState({ rate: n }) })),
+      rateTxt: s.rate ? (s.rate >= 4 ? 'شكراً! تقييمك بيساعد طلبة تانيين يختاروا.' : 'شكراً. قولنا إيه اللي ممكن يبقى أحسن من البلاغ.') : 'دوس على النجوم',
+      backToList: () => this.setState({ screen: 'browse' }),
+      toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

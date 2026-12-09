@@ -1,0 +1,62 @@
+feature,area,priority,original,clone,notes
+Sign up with email,auth,must,yes,yes,S06
+Sign in with Google,auth,must,yes,yes,S06 S07
+Log in / log out,auth,must,yes,yes,S07 S26
+Forgot password,auth,must,yes,yes,S08
+Try first lesson before account,onboarding,must,yes,partial,F01
+Onboarding: reason + level + daily goal,onboarding,must,yes,partial,S03-S05
+Learning path of units and lessons,path,must,yes,yes,S09
+Exercise: image choice,lesson,must,yes,yes,S11
+Exercise: translate with word bank,lesson,must,yes,yes,S12
+Exercise: listen and type,lesson,must,yes,yes,S13
+Exercise: speak a sentence,lesson,must,yes,yes,S14 needs STT
+Exercise: match pairs,lesson,must,yes,yes,S15
+Instant feedback with correct answer,lesson,must,yes,yes,S16
+Repeat wrong questions at lesson end,lesson,must,yes,yes,instead of locking the user
+Lesson complete with XP and accuracy,lesson,must,yes,yes,S17
+Daily streak,motivation,must,yes,yes,S18
+Audio for every German word and sentence,content,must,yes,partial,native recordings or TTS
+Arabic RTL interface,ui,must,no,yes,our audience
+Animated mascot reacting to answers,ui,must,yes,yes,Rive state machine (original characters)
+Progress saved across devices,sync,must,yes,no,
+Settings (sound/reminders/account),settings,must,yes,yes,S25
+Daily reminder notification,notifications,must,yes,partial,
+Grammar guide per unit in Arabic,path,should,removed,yes,S10 differentiator: users complain it was removed
+Practice mistakes,practice,should,yes,yes,S19
+Personal word list with der/die/das,practice,should,yes,yes,S20
+Spaced repetition for weak words,practice,should,yes,partial,
+Weekly league,social,should,yes,yes,S21
+Daily quests,motivation,should,yes,yes,S22
+Profile with stats and achievements,profile,should,yes,yes,S23
+Streak freeze,motivation,should,yes,yes,S31 S32 designed
+Premium subscription via Google Play,payments,should,yes,yes,S24
+Dark mode,ui,should,yes,no,
+Placement test,onboarding,could,yes,yes,S38-S40 designed
+Friends and follow,social,could,yes,yes,S34 S35 designed
+Story-style dialogues with characters,lesson,could,yes,yes,S28-S30 designed (Lena and Karim)
+Offline lessons,sync,could,yes,no,premium perk
+Goethe exam prep track,content,could,no,partial,S41 S42 designed; differentiator
+Ads for free tier,monetization,could,yes,no,
+Leaderboard widgets,ui,could,yes,no,
+Streak calendar with freeze days,motivation,should,yes,yes,S31
+Gems currency and shop,monetization,should,yes,yes,S32 no energy items on purpose
+Reward chest every 5 lessons,motivation,could,yes,yes,S33
+Achievements with levels,profile,should,yes,yes,S36
+Notifications inbox,notifications,could,yes,yes,S37
+Cheer a friend,social,could,yes,yes,S35
+Mock exam with timer and 2-play audio,content,could,no,yes,S42
+Energy/hearts per question,monetization,skip,yes,skip,top complaint in reviews; we do not punish mistakes
+Math / Music / Chess courses,content,skip,yes,skip,out of scope
+AI video call (Max),ai,skip,yes,skip,later maybe
+Their mascot names art sounds,brand,skip,yes,skip,owned by them; we use original Rive characters
+Their course sentences,content,skip,yes,skip,we write our own curriculum
+Their user network,social,skip,yes,skip,cannot be cloned
+No energy or hearts: unlimited practice,lesson,must,no,yes,fix: energy theme 25 reviews / 6 sources
+Why-it-is-wrong in Arabic on every mistake,lesson,must,no,yes,fix: grammar theme 27 reviews / 3 sources
+Free text/voice chat with an AI tutor,ai,should,no,yes,fix: requests to chat without Super/Max; speaking theme 54 reviews
+Voice call with Papo + pronunciation feedback,ai,should,no,no,fix: speaking theme 54 reviews / 6 sources
+Live classes with a human teacher,live,should,no,yes,fix: human tutors 19 reviews / 2 sources (thin-ish)
+Goethe readiness score and exam date countdown,content,must,no,partial,"angle: exam prep (thin in reviews, core for audience)"
+Calm reminders at a time the user picks,notifications,should,no,partial,"fix: notifications 7 reviews / 5 sources (""creepy"")"
+"Skip-able, short lesson-end rewards",motivation,could,no,no,fix: too-much-game theme 39 reviews / 4 sources
+Direct messages between learners (with block/report),social,could,no,yes,not requested in reviews; needs safety + moderation

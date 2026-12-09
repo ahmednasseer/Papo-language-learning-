@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "version": 1,
+  "status": "draft",
+  "provenance": {
+    "author": "model",
+    "model": "claude-opus-5-5",
+    "template": "papo-story-v1",
+    "reviewers": []
+  },
+  "seriesAr": "رحلة Papo لفيينا",
+  "seriesIntroAr": "Papo مسافر فيينا مع لينا وكريم، وكل قصة فصل من الرحلة. كل فصل بيتفتح مع الوحدة بتاعته في المسار.",
+  "season": {
+    "titleAr": "أسبوع الـ Weihnachtsmarkt",
+    "bodyAr": "قصة خاصة عن سوق الكريسماس في فيينا، وتحدي جماعي نوصّل فيه Papo لهناك.",
+    "month": 12
+  },
+  "stories": [
+    {
+      "id": "st-a1-cafe",
+      "titleDe": "Im Café",
+      "titleAr": "في الكافيه",
+      "minutes": 3,
+      "unlockAfterPack": null,
+      "canDoAr": "فهمت حوار كامل في الكافيه بالألماني.",
+      "newWords": [
+        [
+          "ohne",
+          "من غير"
+        ],
+        [
+          "mit",
+          "مع"
+        ],
+        [
+          "trinken",
+          "يشرب"
+        ],
+        [
+          "die Milch",
+          "لبن"
+        ],
+        [
+          "das Wasser",
+          "مية"
+        ],
+        [
+          "schön",
+          "حلو"
+        ]
+      ],
+      "steps": [
+        {
+          "who": "narrator",
+          "de": "Karim ist im Café. Lina arbeitet dort.",
+          "ar": "كريم في الكافيه. لينا شغالة هناك."
+        },
+        {
+          "who": "lina",
+          "de": "Hallo! Was möchtest du trinken?",
+          "ar": "أهلاً! تحب تشرب إيه؟"
+        },
+        {
+          "who": "karim",
+          "de": "Hallo! Einen Kaffee, bitte.",
+          "ar": "أهلاً! قهوة لو سمحتي."
+        },
+        {
+          "who": "lina",
+          "de": "Mit Milch?",
+          "ar": "بلبن؟"
+        },
+        {
+          "who": "karim",
+          "de": "Nein, ohne Milch. Und ein Wasser, bitte.",
+          "ar": "لأ، من غير لبن. ومية لو سمحتي."
+        },
+        {
+          "question": "كريم عايز القهوة إزاي؟",
+          "options": [
+            "بلبن",
+            "من غير لبن",
+            "بسكر كتير"
+          ],
+          "correct": 1,
+          "why": "ohne Milch = من غير لبن"
+        },
+        {
+          "who": "lina",
+          "de": "Das macht vier Euro.",
+          "ar": "الحساب 4 يورو."
+        },
+        {
+          "who": "karim",
+          "de": "Hier, bitte. Danke!",
+          "ar": "اتفضلي. شكراً!"
+        },
+        {
+          "question": "يعني إيه «ohne»؟",
+          "options": [
+            "مع",
+            "من غير",
+            "كمان"
+          ],
+          "correct": 1,
+          "why": "mit = مع · ohne = من غير"
+        },
+        {
+          "who": "lina",
+          "de": "Bitte schön! Einen schönen Tag!",
+          "ar": "العفو! يومك سعيد!"
+        }
+      ],
+      "wordIds": [
+        "w-ohne",
+        "w-mit",
+        "w-trinken",
+        "w-milch",
+        "w-wasser",
+        "w-schoen"
+      ]
+    },
+    {
+      "id": "st-a1-bahnhof",
+      "titleDe": "Am Bahnhof",
+      "titleAr": "في محطة القطر",
+      "minutes": 3,
+      "unlockAfterPack": "a1-u2",
+      "canDoAr": "",
+      "newWords": [],
+      "steps": [],
+      "wordIds": []
+    },
+    {
+      "id": "st-a1-wohnung",
+      "titleDe": "Die neue Wohnung",
+      "titleAr": "الشقة الجديدة",
+      "minutes": 4,
+      "unlockAfterPack": "a1-u3",
+      "canDoAr": "",
+      "newWords": [],
+      "steps": [],
+      "wordIds": []
+    }
+  ]
+}

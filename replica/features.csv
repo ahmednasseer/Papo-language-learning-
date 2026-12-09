@@ -1,0 +1,62 @@
+feature,area,priority,original,clone,notes
+Sign up with email,auth,must,yes,no,S06
+Sign in with Google,auth,must,yes,no,S06 S07
+Log in / log out,auth,must,yes,no,S07 S26
+Forgot password,auth,must,yes,no,S08
+Try first lesson before account,onboarding,must,yes,no,F01
+Onboarding: reason + level + daily goal,onboarding,must,yes,no,S03-S05
+Learning path of units and lessons,path,must,yes,no,S09
+Exercise: image choice,lesson,must,yes,no,S11
+Exercise: translate with word bank,lesson,must,yes,no,S12
+Exercise: listen and type,lesson,must,yes,no,S13
+Exercise: speak a sentence,lesson,must,yes,no,S14 needs STT
+Exercise: match pairs,lesson,must,yes,no,S15
+Instant feedback with correct answer,lesson,must,yes,no,S16
+Repeat wrong questions at lesson end,lesson,must,yes,no,instead of locking the user
+Lesson complete with XP and accuracy,lesson,must,yes,no,S17
+Daily streak,motivation,must,yes,no,S18
+Audio for every German word and sentence,content,must,yes,no,native recordings or TTS
+Arabic RTL interface,ui,must,no,no,our audience
+Animated mascot reacting to answers,ui,must,yes,no,Rive state machine (original characters)
+Progress saved across devices,sync,must,yes,no,
+Settings (sound/reminders/account),settings,must,yes,no,S25
+Daily reminder notification,notifications,must,yes,no,
+Grammar guide per unit in Arabic,path,should,removed,no,S10 differentiator: users complain it was removed
+Practice mistakes,practice,should,yes,no,S19
+Personal word list with der/die/das,practice,should,yes,no,S20
+Spaced repetition for weak words,practice,should,yes,no,
+Weekly league,social,should,yes,no,S21
+Daily quests,motivation,should,yes,no,S22
+Profile with stats and achievements,profile,should,yes,no,S23
+Streak freeze,motivation,should,yes,no,S31 S32 designed
+Premium subscription via Google Play,payments,should,yes,no,S24
+Dark mode,ui,should,yes,no,
+Placement test,onboarding,could,yes,no,S38-S40 designed
+Friends and follow,social,could,yes,no,S34 S35 designed
+Story-style dialogues with characters,lesson,could,yes,no,S28-S30 designed (Lena and Karim)
+Offline lessons,sync,could,yes,no,premium perk
+Goethe exam prep track,content,could,no,no,S41 S42 designed; differentiator
+Ads for free tier,monetization,could,yes,no,
+Leaderboard widgets,ui,could,yes,no,
+Streak calendar with freeze days,motivation,should,yes,no,S31
+Gems currency and shop,monetization,should,yes,no,S32 no energy items on purpose
+Reward chest every 5 lessons,motivation,could,yes,no,S33
+Achievements with levels,profile,should,yes,no,S36
+Notifications inbox,notifications,could,yes,no,S37
+Cheer a friend,social,could,yes,no,S35
+Mock exam with timer and 2-play audio,content,could,no,no,S42
+Energy/hearts per question,monetization,skip,yes,skip,top complaint in reviews; we do not punish mistakes
+Math / Music / Chess courses,content,skip,yes,skip,out of scope
+AI video call (Max),ai,skip,yes,skip,later maybe
+Their mascot names art sounds,brand,skip,yes,skip,owned by them; we use original Rive characters
+Their course sentences,content,skip,yes,skip,we write our own curriculum
+Their user network,social,skip,yes,skip,cannot be cloned
+No energy or hearts: unlimited practice,lesson,must,no,no,fix: energy theme 25 reviews / 6 sources
+Why-it-is-wrong in Arabic on every mistake,lesson,must,no,no,fix: grammar theme 27 reviews / 3 sources
+Free text/voice chat with an AI tutor,ai,should,no,no,fix: requests to chat without Super/Max; speaking theme 54 reviews
+Voice call with Papo + pronunciation feedback,ai,should,no,no,fix: speaking theme 54 reviews / 6 sources
+Live classes with a human teacher,live,should,no,no,fix: human tutors 19 reviews / 2 sources (thin-ish)
+Goethe readiness score and exam date countdown,content,must,no,no,"angle: exam prep (thin in reviews, core for audience)"
+Calm reminders at a time the user picks,notifications,should,no,no,"fix: notifications 7 reviews / 5 sources (""creepy"")"
+"Skip-able, short lesson-end rewards",motivation,could,no,no,fix: too-much-game theme 39 reviews / 4 sources
+Direct messages between learners (with block/report),social,could,no,no,not requested in reviews; needs safety + moderation

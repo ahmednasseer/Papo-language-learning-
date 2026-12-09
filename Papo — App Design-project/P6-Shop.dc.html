@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Papo · السلسلة والمتجر</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#3A30B0;border:0;background:none;padding:0;cursor:pointer;flex:none}
+.nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 14px Rubik,sans-serif;color:#5E5A6E;text-decoration:none;padding:8px 0;min-height:44px;border:0;background:none;cursor:pointer}
+.nav.on{color:#3A30B0}
+.nav.on .pill{background:#F1EEFA}
+.pill{width:56px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.pc{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#fff;border:2px solid #ECE7F3;box-shadow:0 4px 0 #ECE7F3;text-decoration:none;color:#1E1B2E;cursor:pointer;transition:transform .08s}
+.pc:active{transform:translateY(3px)}
+.ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.tt{font:700 17px Rubik,sans-serif}
+.st{font:400 14px Rubik,sans-serif;color:#5E5A6E;margin-top:2px}
+.tab{height:36px;padding:0 14px;border-radius:999px;border:2px solid #E3DEF0;background:#fff;font:500 14px Rubik,sans-serif;color:#3F3B52;cursor:pointer}
+.tab.on{background:#1E1B2E;border-color:#1E1B2E;color:#fff}
+.q{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:#fff;border:2px solid #ECE7F3;transition:all .3s}
+.bar{height:14px;border-radius:7px;background:#E9E6EF;overflow:hidden;flex:1}
+.bar span{display:block;height:100%;border-radius:7px;transition:width .6s}
+.claim{height:40px;padding:0 16px;border-radius:12px;border:0;background:#F28C28;color:#1E1B2E;font:700 14px Rubik,sans-serif;box-shadow:0 3px 0 #A9530A;cursor:pointer;animation:bob 1s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+.fade{animation:fd .3s ease-out}
+@keyframes fd{from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+.toast{position:absolute;left:16px;right:16px;bottom:92px;background:#1E1B2E;color:#fff;border-radius:14px;padding:14px 16px;font:500 15px Rubik,sans-serif;z-index:6;animation:fd .3s ease-out}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:14px;font:600 17px Rubik,sans-serif;border:0;padding:0 20px;text-decoration:none;box-sizing:border-box;width:100%;cursor:pointer;transition:transform .08s}
+.b:active{transform:translateY(3px)}
+.bp{background:#4B3FD8;color:#fff;box-shadow:0 4px 0 #2E2690}
+.bs{background:#fff;color:#3A30B0;border:2px solid #E3DEF0;box-shadow:0 4px 0 #E3DEF0}
+.bx{background:#E9E6EF;color:#5E5A6E;box-shadow:none;cursor:default}
+.seg{flex:1;height:40px;border-radius:12px;border:0;background:none;font:600 15px Rubik,sans-serif;color:#5E5A6E;cursor:pointer}
+.seg.on{background:#fff;color:#1E1B2E;box-shadow:0 2px 0 #E3DEF0}
+.day{height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:600 14px Rubik,sans-serif;box-sizing:border-box}
+.dot{width:12px;height:12px;border-radius:4px;display:inline-block;vertical-align:middle;margin-left:4px}
+.item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:#fff;border:2px solid #ECE7F3}
+.price{min-width:88px;height:44px;border-radius:12px;border:2px solid #E3DEF0;background:#fff;color:#1D4ED8;font:700 15px Rubik,sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 3px 0 #E3DEF0;padding:0 10px}
+.price:disabled{color:#5E5A6E;background:#F4F2F8;box-shadow:none;cursor:default;border-color:#F4F2F8;font-weight:500;font-size:14px}
+.dlg{position:absolute;inset:0;background:rgba(30,27,46,.45);z-index:8;display:flex;align-items:flex-end}
+.chest{border:0;background:none;padding:0;cursor:pointer;width:200px;height:190px}
+.chest:disabled{cursor:default}
+.chest .lid3{transform-box:view-box;transform-origin:30px 78px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.chest.shake svg{animation:cshk .12s linear infinite}
+.chest.open .lid3{transform:rotate(-38deg) translateY(-8px)}
+.chest .glow{opacity:0;transition:opacity .4s}
+.chest.open .glow{opacity:1}
+@keyframes cshk{0%,100%{transform:rotate(0)} 25%{transform:rotate(-4deg)} 75%{transform:rotate(4deg)} }
+.reward{font:800 34px Rubik,sans-serif;color:#1D4ED8;animation:bpop .45s cubic-bezier(.3,1.6,.5,1)}
+.papo svg *{transform-box:view-box}
+.papo .lean{transform-origin:100px 205px;transition:transform .35s ease-out}
+.papo .all{transform-origin:100px 205px;animation:pb 2.6s ease-in-out infinite}
+.papo .eo{transform-origin:100px 72px;animation:pk 4.2s infinite}
+.papo .pp{transition:transform .12s ease-out}
+.papo .eh,.papo .es,.papo .ez,.papo .ex,.papo .conf,.papo .cv,.papo .zzz,.papo .hearts{display:none}
+.papo .wl{transform-origin:56px 116px}
+.papo .wr{transform-origin:144px 116px}
+.papo .lb{transform-origin:92px 96px;transition:transform .15s}
+.papo .head{transform-origin:100px 112px;transition:transform .3s}
+.papo .crest{transform-origin:100px 30px;animation:pc 2.4s ease-in-out infinite;transition:transform .2s}
+.papo .ck,.papo .zzz text,.papo .hearts path{transform-box:fill-box;transform-origin:center}
+.papo .ck{transition:transform .2s}
+@keyframes pb{0%,100%{transform:translateY(0) scale(1,1)} 50%{transform:translateY(2px) scale(1.02,.98)} }
+@keyframes pk{0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.1)} }
+@keyframes pc{0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(5deg)} }
+@keyframes pt{0%,100%{transform:rotate(0)} 50%{transform:rotate(18deg)} }
+@keyframes pn{0%,100%{transform:rotate(0)} 50%{transform:rotate(5deg)} }
+@keyframes pj{0%{transform:translateY(0) scale(1,1)} 12%{transform:translateY(4px) scale(1.12,.86)} 40%{transform:translateY(-30px) scale(.92,1.1)} 70%{transform:translateY(0) scale(1.1,.9)} 85%{transform:translateY(-4px) scale(.98,1.02)} 100%{transform:translateY(0) scale(1,1)} }
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)} 15%{transform:translateY(2px) scale(1.07,.92)} 45%{transform:translateY(-13px) scale(.95,1.06)} 75%{transform:translateY(0) scale(1.05,.95)} }
+@keyframes pfl{0%,100%{transform:rotate(0)} 50%{transform:rotate(42deg)} }
+@keyframes pfr{0%,100%{transform:rotate(0)} 50%{transform:rotate(-42deg)} }
+@keyframes ps{0%,100%{transform:rotate(6deg)} 25%{transform:rotate(-6deg)} 75%{transform:rotate(12deg)} }
+@keyframes pw{0%,100%{transform:rotate(-70deg)} 50%{transform:rotate(-115deg)} }
+@keyframes pf{0%{transform:translateY(-10px);opacity:1} 100%{transform:translateY(70px);opacity:0} }
+@keyframes look{0%,100%{transform:rotate(0)} 25%,40%{transform:rotate(-13deg)} 60%,75%{transform:rotate(13deg)} }
+@keyframes tilt{0%,100%{transform:rotate(0)} 30%,70%{transform:rotate(15deg)} }
+@keyframes preen{0%,100%{transform:rotate(0)} 30%,70%{transform:rotate(-26deg) translate(-6px,8px)} }
+@keyframes wlift{0%,100%{transform:rotate(0)} 30%,70%{transform:rotate(18deg)} }
+@keyframes cf{0%,100%{transform:rotate(0)} 20%{transform:rotate(-20deg)} 40%{transform:rotate(18deg)} 60%{transform:rotate(-10deg)} }
+@keyframes sway{0%,100%{transform:rotate(-9deg) translateY(0)} 50%{transform:rotate(9deg) translateY(-8px)} }
+@keyframes spin{0%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-34px) rotate(180deg)} 100%{transform:translateY(0) rotate(360deg)} }
+@keyframes gg{0%,100%{transform:scale(1,1)} 20%{transform:scale(1.12,.88)} 40%{transform:scale(.92,1.08)} 60%{transform:scale(1.06,.94)} 80%{transform:scale(.98,1.02)} }
+@keyframes wob{0%,100%{transform:rotate(-10deg)} 50%{transform:rotate(10deg)} }
+@keyframes zf{0%{transform:translate(0,0);opacity:0} 30%{opacity:1} 100%{transform:translate(12px,-26px);opacity:0} }
+@keyframes hu{0%{transform:translateY(10px) scale(.4);opacity:0} 30%{transform:translateY(0) scale(1);opacity:1} 100%{transform:translateY(-34px) scale(1);opacity:0} }
+@keyframes cvin{from{transform:translateY(40px);opacity:0} to{transform:none;opacity:1} }
+@keyframes peek{0%,55%,100%{transform:translateY(0)} 70%,88%{transform:translateY(14px)} }
+@keyframes jolt{0%{transform:translateY(0) scale(1,1)} 30%{transform:translateY(-16px) scale(.94,1.1)} 100%{transform:translateY(0) scale(1,1)} }
+.m-talk .lb{animation:pt .2s ease-in-out infinite}
+.m-talk .head{animation:pn .45s ease-in-out infinite}
+.m-happy .all{animation:pj .7s cubic-bezier(.3,.7,.4,1) 2}
+.m-happy .wl,.m-celebrate .wl,.m-dance .wl{animation:pfl .28s ease-in-out infinite}
+.m-happy .wr,.m-celebrate .wr,.m-dance .wr{animation:pfr .28s ease-in-out infinite}
+.m-happy .eo,.m-celebrate .eo,.m-dance .eo,.m-sad .eo,.m-sleep .eo,.m-dizzy .eo,.m-giggle .eo,.m-love .eo{display:none}
+.m-happy .eh,.m-celebrate .eh,.m-dance .eh,.m-giggle .eh,.m-love .eh{display:inline}
+.m-happy .ck,.m-celebrate .ck,.m-dance .ck{transform:scale(1.3)}
+.m-sad .es,.m-sleep .ez,.m-sleep .zzz,.m-dizzy .ex,.m-love .hearts{display:inline}
+.m-celebrate .conf,.m-dance .conf{display:inline;animation:pf 1.1s linear infinite}
+.m-sad .head{transform:rotate(6deg);animation:ps .45s ease-in-out 2}
+.m-sad .crest{animation:none;transform:rotate(28deg)}
+.m-sad .all{animation:none;transform:translateY(4px)}
+.m-celebrate .all{animation:pj .7s ease-out infinite}
+.m-dance .all{animation:sway .5s ease-in-out infinite}
+.m-dance .head{animation:pn .25s ease-in-out infinite}
+.m-wave .wr{animation:pw .45s ease-in-out infinite}
+.m-wave .head{transform:rotate(-7deg)}
+.m-think .head{transform:rotate(-11deg)}
+.m-think .pp{transform:translate(3px,-5px) !important}
+.m-think .eo{animation:none}
+.m-shy .cv{display:inline;animation:cvin .25s ease-out}
+.m-shy .cv path:first-child{animation:peek 1.4s ease-in-out .3s}
+.m-shy .head{transform:rotate(4deg) translateY(3px)}
+.m-shy .crest{animation:none;transform:rotate(22deg)}
+.m-sleep .all{animation:pb 4.5s ease-in-out infinite}
+.m-sleep .head{transform:rotate(10deg) translateY(4px)}
+.m-sleep .crest{animation:none;transform:rotate(24deg)}
+.m-sleep .z1{animation:zf 2.2s linear infinite}
+.m-sleep .z2{animation:zf 2.2s linear 1.1s infinite}
+.m-surprised .all{animation:jolt .45s ease-out}
+.m-surprised .crest{animation:none;transform:rotate(-8deg) scaleY(1.3)}
+.m-surprised .lb{transform:rotate(18deg)}
+.m-giggle .all{animation:gg .6s ease-in-out}
+.m-giggle .ck{transform:scale(1.6)}
+.m-giggle .lb{animation:pt .15s ease-in-out infinite}
+.m-spin .all{animation:spin .8s cubic-bezier(.4,0,.2,1)}
+.m-love .h1{animation:hu 1.4s ease-out infinite}
+.m-love .h2{animation:hu 1.4s ease-out .5s infinite}
+.m-love .ck{transform:scale(1.5)}
+.m-love .head{transform:rotate(-9deg)}
+.m-dizzy .head{animation:wob .32s ease-in-out infinite}
+.m-dizzy .all{animation:wob .7s ease-in-out infinite reverse}
+.m-idle.b-look .head{animation:look 1.4s ease-in-out}
+.m-idle.b-tilt .head{animation:tilt 1.4s ease-in-out}
+.m-idle.b-preen .head{animation:preen 1.4s ease-in-out}
+.m-idle.b-preen .wl{animation:wlift 1.4s ease-in-out}
+.m-idle.b-hop .all{animation:hop .6s ease-out}
+.m-idle.b-crest .crest{animation:cf .9s ease-in-out}
+.m-idle.b-flap .wl{animation:pfl .25s ease-in-out 3}
+.m-idle.b-flap .wr{animation:pfr .25s ease-in-out 3}
+.papo .gs{transform-box:fill-box;transform-origin:center}
+@keyframes gsj{0%,100%{transform:scale(1);opacity:.16} 40%{transform:scale(.62);opacity:.07} }
+.m-happy .gs,.m-celebrate .gs{animation:gsj .7s ease-out infinite}
+.m-idle.b-hop .gs{animation:gsj .6s ease-out}
+.m-spin .gs{animation:gsj .8s ease-out}
+.m-happy .lid,.m-celebrate .lid,.m-dance .lid,.m-giggle .lid,.m-love .lid,.m-sleep .lid,.m-dizzy .lid,.m-sad .lid{display:none}
+.m-surprised .lid{transform:translateY(-6px)}
+.m-think .lid:first-of-type{transform:translateY(4px)}
+.papo.still *{animation:none !important}
+.pbub{position:absolute;z-index:6;background:#fff;border:2px solid #E3DEF0;border-radius:16px;padding:8px 12px;box-shadow:0 6px 16px rgba(30,27,46,.14);display:flex;flex-direction:column;gap:2px;max-width:200px;box-sizing:border-box;animation:bpop .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;font-family:Rubik,sans-serif}
+.pbub b{font:700 16px Rubik,sans-serif;color:#3A30B0;direction:ltr;text-align:left}
+.pbub span{font:400 14px Rubik,sans-serif;color:#5E5A6E}
+@keyframes bpop{from{transform:scale(.4);opacity:0} to{transform:none;opacity:1} }
+@media (prefers-reduced-motion:reduce){.papo *,.fade,.claim,.toast{animation:none !important} }
+
+/* ===== mini live (C-LiveMini), linked to your state in the room ===== */
+.lmw{position:absolute;left:12px;right:12px;z-index:60}
+.lm{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 8px 8px 10px;border-radius:20px;background:#fff;border:2px solid #ECE7F3;box-shadow:0 4px 0 #E3DEF0,0 12px 26px rgba(30,27,46,.16);animation:lmIn .35s cubic-bezier(.2,1.3,.4,1);font-family:Rubik,sans-serif}
+@keyframes lmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.lm-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:#1E1B2E}
+.lm-av{position:relative;width:46px;height:46px;flex:none}
+.lm-av img{width:46px;height:46px;border-radius:50%;display:block;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #E8590C}
+.lm-av.talk:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2.5px solid #34D399;animation:lmRing 1.4s ease-out infinite}
+@keyframes lmRing{from{transform:scale(.92);opacity:1}to{transform:scale(1.18);opacity:0}}
+.lm-eq{position:absolute;bottom:-3px;left:-3px;display:flex;align-items:flex-end;gap:1.5px;height:16px;padding:2px 4px;border-radius:8px;background:#0B8A63;border:2px solid #fff;box-sizing:border-box}
+.lm-eq b{width:2.5px;border-radius:2px;background:#fff;animation:lmEq .7s ease-in-out infinite}
+.lm-eq b:nth-child(1){height:5px;animation-delay:-.2s}.lm-eq b:nth-child(2){height:9px;animation-delay:-.45s}.lm-eq b:nth-child(3){height:6px;animation-delay:-.1s}
+@keyframes lmEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.15)}}
+.lm-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lm-top{display:flex;align-items:center;gap:6px;min-width:0}
+.lm-top b{font:700 14px Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-live{display:inline-flex;align-items:center;gap:4px;height:17px;padding:0 6px;border-radius:6px;background:#C2410C;color:#fff;font:700 10px Rubik,sans-serif;font-style:normal;letter-spacing:.03em;flex:none}
+.lm-live em{width:5px;height:5px;border-radius:50%;background:#fff;animation:lmBl 1.2s ease-in-out infinite}
+@keyframes lmBl{50%{opacity:.25}}
+.lm-txt small{font:500 12px Rubik,sans-serif;color:#5E5A6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-btn{width:38px;height:38px;border-radius:12px;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.lm-btn:active{transform:translateY(2px)}
+.lm-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lm-mic{background:#0B8A63;color:#fff;box-shadow:0 3px 0 #0B6B52}
+.lm-mic.off{background:#1E1B2E;box-shadow:0 3px 0 #000}
+.lm-hand{background:#FFF4E8;color:#8A4508;box-shadow:0 3px 0 #FDE2C4;font-size:18px}
+.lm-x{width:30px;height:30px;border-radius:10px;border:0;background:#F1EEFA;color:#5E5A6E;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.lm-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:150ms !important;animation-iteration-count:1 !important;transition-duration:150ms !important;scroll-behavior:auto !important}}
+</style>
+</helmet>
+<div dir="rtl" onPointerMove="{{papoMove}}" onPointerDown="{{papoDown}}" style="width:390px;height:844px;box-sizing:border-box;background:#FFFBF5;font-family:Rubik,sans-serif;color:#1E1B2E;position:relative;overflow:hidden;display:flex;flex-direction:column">
+  <sc-if value="{{pBubble}}" hint-placeholder-val="{{false}}"><div class="pbub" role="status" style="{{pBubStyle}}"><b dir="ltr" lang="de">{{pBubDe}}</b><span>{{pBubAr}}</span></div></sc-if>
+
+  <button onClick="{{papoTap}}" aria-label="بابو" style="{{papoBox}}">
+    <div class="{{papoKls}}" style="width:100%;height:100%">
+      <svg viewBox="0 0 200 220" width="100%" height="100%" aria-hidden="true" style="overflow:visible"><ellipse class="gs" cx="100" cy="207" rx="48" ry="7" fill="#1E1B2E" opacity=".16"></ellipse><g class="conf"><rect x="20" y="20" width="8" height="8" fill="#F28C28"></rect><rect x="170" y="30" width="8" height="8" fill="#4B3FD8"></rect><circle cx="40" cy="60" r="4" fill="#0F7B5F"></circle><circle cx="160" cy="70" r="4" fill="#C2410C"></circle><rect x="100" y="8" width="6" height="10" fill="#F5B83D"></rect><rect x="60" y="0" width="6" height="6" fill="#E8457A"></rect></g><g class="hearts"><path class="h1" d="M150 46 l-11-10 c-6-6 1-15 7-10 l4 3 l4-3 c6-5 13 4 7 10z" fill="#E8457A"></path><path class="h2" d="M56 52 l-9-8 c-5-5 1-12 6-8 l3 2 l3-2 c5-4 11 3 6 8z" fill="#E8457A"></path></g><g class="zzz" fill="#4B3FD8" font-family="Rubik,sans-serif" font-weight="800"><text class="z1" x="140" y="34" font-size="20">z</text><text class="z2" x="156" y="16" font-size="26">Z</text></g><path d="M72 203 Q76 190 84 189 Q92 190 96 203 Q84 199 72 203Z" fill="#E9A13B"></path><path d="M80 203 Q84 196 90 196 Q94 199 96 203Z" fill="#C97F1E"></path><path d="M104 203 Q108 190 116 189 Q124 190 128 203 Q116 199 104 203Z" fill="#E9A13B"></path><path d="M112 203 Q116 196 122 196 Q126 199 128 203Z" fill="#C97F1E"></path><g class="lean" style="transform:rotate({{papoLean}}deg)"><g class="all"><path d="M84 164 L60 214 Q80 210 92 198 L98 224 Q106 210 108 196 L138 212 L118 162 Z" fill="#F28C28"></path><path d="M90 172 L70 208 Q84 202 92 196 Z" fill="#D96B12"></path><path d="M110 172 L128 206 L112 194 Z" fill="#D96B12"></path><path d="M96 200 L98 218 Q102 208 103 198Z" fill="#FFB45C"></path><g class="wl"><path d="M50 110 Q22 152 58 188 Q78 152 70 114 Z" fill="#2B44B8"></path><path d="M44 132 Q40 162 58 188 Q62 160 58 128Z" fill="#1F3496"></path><path d="M36 152 Q40 174 58 188 Q54 168 46 148 Z" fill="#F28C28"></path><path d="M40 166 Q46 180 58 188 Q52 176 46 164Z" fill="#D96B12"></path><path d="M52 114 Q36 132 38 150 Q46 132 62 118Z" fill="#4C6FF0"></path></g><g class="wr"><path d="M150 110 Q178 152 142 188 Q122 152 130 114 Z" fill="#2B44B8"></path><path d="M156 132 Q160 162 142 188 Q138 160 142 128Z" fill="#1F3496"></path><path d="M164 152 Q160 174 142 188 Q146 168 154 148 Z" fill="#F28C28"></path><path d="M160 166 Q154 180 142 188 Q148 176 154 164Z" fill="#D96B12"></path><path d="M148 114 Q162 130 160 146 Q154 132 140 120Z" fill="#3F5FE0"></path></g><ellipse cx="100" cy="132" rx="54" ry="58" fill="#3B5BDB"></ellipse><path d="M140 94 Q162 140 134 182 Q114 196 84 189 Q132 176 140 94Z" fill="#2E48C2"></path><path d="M58 116 Q64 92 88 82 Q70 100 66 126Z" fill="#5C7BF2"></path><ellipse cx="100" cy="150" rx="36" ry="38" fill="#F5B83D"></ellipse><path d="M128 130 Q142 164 116 186 Q104 190 90 188 Q126 172 128 130Z" fill="#E09A1F"></path><path d="M80 134 q6 6 12 0 q6 6 12 0 q6 6 12 0 M74 150 q6 6 12 0 q6 6 12 0 q6 6 12 0 q6 6 12 0 M80 166 q6 6 12 0 q6 6 12 0 q6 6 12 0" stroke="#E2A02A" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="86" cy="126" rx="11" ry="6" fill="#FFD683"></ellipse><g class="head"><g class="crest"><path d="M86 36 Q72 8 90 0 Q94 18 100 30Z" fill="#F28C28"></path><path d="M96 30 Q96 -2 118 -2 Q108 16 108 32Z" fill="#FFA640"></path><path d="M106 34 Q120 8 138 12 Q124 24 116 38Z" fill="#D96B12"></path><path d="M92 26 Q88 12 92 6 Q96 16 98 26Z" fill="#FFC27A"></path></g><circle cx="100" cy="72" r="46" fill="#3B5BDB"></circle><path d="M134 42 Q158 76 136 106 Q118 122 90 118 Q132 104 134 42Z" fill="#2E48C2"></path><path d="M64 50 Q74 30 98 26 Q78 38 70 58Z" fill="#6A88F5"></path><path d="M56 80 Q46 90 54 102 Q56 92 64 88Z" fill="#2E48C2"></path><path d="M144 80 Q154 90 146 102 Q144 92 136 88Z" fill="#2846B4"></path><ellipse cx="80" cy="72" rx="20" ry="22" fill="#fff"></ellipse><ellipse cx="120" cy="72" rx="20" ry="22" fill="#fff"></ellipse><path d="M61 76 Q65 95 80 94 Q95 93 99 76 Q93 89 80 89 Q67 89 61 76Z" fill="#DCE2FB"></path><path d="M101 76 Q105 95 120 94 Q135 93 139 76 Q133 89 120 89 Q107 89 101 76Z" fill="#DCE2FB"></path><g class="eo"><g class="pp" style="transform:translate({{papoPx}}px,{{papoPy}}px)"><circle cx="82" cy="73" r="11" fill="#8A5A1C"></circle><circle cx="82" cy="73" r="7" fill="#1E1B2E"></circle><circle cx="86" cy="69" r="3.6" fill="#fff"></circle><circle cx="78.5" cy="77" r="1.6" fill="#fff"></circle><circle cx="118" cy="73" r="11" fill="#8A5A1C"></circle><circle cx="118" cy="73" r="7" fill="#1E1B2E"></circle><circle cx="122" cy="69" r="3.6" fill="#fff"></circle><circle cx="114.5" cy="77" r="1.6" fill="#fff"></circle></g></g><path class="lid" d="M59 62 Q80 44 101 60 Q80 54 59 68Z" fill="#2E48C2"></path><path class="lid" d="M99 60 Q120 44 141 62 Q141 68 141 68 Q120 54 99 60Z" fill="#2E48C2"></path><g class="eh"><path d="M70 76 Q81 62 92 76 M108 76 Q119 62 130 76" stroke="#1E1B2E" stroke-width="5.5" fill="none" stroke-linecap="round"></path></g><g class="es"><path d="M66 54 L92 62 M134 54 L108 62" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round"></path><circle cx="82" cy="78" r="9" fill="#8A5A1C"></circle><circle cx="82" cy="78" r="6" fill="#1E1B2E"></circle><circle cx="118" cy="78" r="9" fill="#8A5A1C"></circle><circle cx="118" cy="78" r="6" fill="#1E1B2E"></circle><circle cx="85" cy="75" r="2.4" fill="#fff"></circle><circle cx="121" cy="75" r="2.4" fill="#fff"></circle></g><g class="ez"><path d="M70 74 Q81 84 92 74 M108 74 Q119 84 130 74" stroke="#1E1B2E" stroke-width="5" fill="none" stroke-linecap="round"></path></g><g class="ex"><path d="M74 64 L90 80 M90 64 L74 80 M110 64 L126 80 M126 64 L110 80" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round"></path></g><ellipse class="ck" cx="64" cy="96" rx="8" ry="5" fill="#FF8FA3" opacity=".8"></ellipse><ellipse class="ck" cx="136" cy="96" rx="8" ry="5" fill="#FF8FA3" opacity=".8"></ellipse><g class="lb"><path d="M90 96 Q100 93 110 96 Q108 112 100 112 Q92 110 90 96 Z" fill="#4A4466"></path><path d="M94 104 Q100 108 106 104 Q104 110 100 110 Q96 110 94 104Z" fill="#E8457A"></path></g><path d="M84 88 Q100 74 118 88 Q120 102 104 110 Q104 98 84 88 Z" fill="#2B2640"></path><path d="M90 86 Q100 79 110 83 Q100 83 93 89Z" fill="#6E6890"></path><circle cx="95" cy="87" r="1.7" fill="#120F1C"></circle><circle cx="105" cy="87" r="1.7" fill="#120F1C"></circle><g class="cv"><path d="M54 96 Q56 48 100 56 Q96 90 54 96Z" fill="#2B44B8"></path><path d="M146 96 Q144 48 100 56 Q104 90 146 96Z" fill="#2B44B8"></path><path d="M58 90 Q62 70 78 62 Q70 78 70 92Z" fill="#F28C28"></path><path d="M142 90 Q138 70 122 62 Q130 78 130 92Z" fill="#F28C28"></path></g></g></g></g></svg>
+    </div>
+  </button>
+
+  <div style="display:flex;align-items:center;gap:6px;padding:8px 8px 0">
+    <a class="ib" href="{{backHref}}" aria-label="{{backAria}}"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <h1 style="margin:0;font:800 22px Rubik,sans-serif;flex:1">{{title}}</h1>
+    <span class="stat" style="color:#C2410C;font:700 16px Rubik,sans-serif;display:flex;align-items:center;gap:4px" aria-label="سلسلة 7 أيام"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z" fill="#F28C28"></path></svg>7</span>
+    <span style="display:flex;align-items:center;gap:4px;font:700 16px Rubik,sans-serif;color:#1D4ED8;padding:0 8px 0 12px" aria-label="{{gems}} جوهرة"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#3B82F6"></path><path d="M2 9h20L12 21z" fill="#1D4ED8"></path><path d="M6 3l3 6 3-6 3 6 3-6" fill="none" stroke="#BFDBFE" stroke-width="1.5"></path></svg>{{gems}}</span>
+  </div>
+  <sc-if value="{{showTabs}}" hint-placeholder-val="{{true}}"><div style="margin:8px 16px 0;background:#EFEBF5;border-radius:14px;padding:4px;display:flex;gap:4px" role="tablist">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" role="tab" aria-selected="{{t.on}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+  </div></sc-if>
+
+  <div style="flex:1;overflow:auto;position:relative">
+    <sc-if value="{{tStreak}}" hint-placeholder-val="{{true}}">
+      <div class="fade" style="padding:12px 16px 20px;display:flex;flex-direction:column;gap:12px">
+        <div style="background:#FFF4E8;border-radius:20px;padding:16px;padding-left:118px;min-height:118px;box-sizing:border-box">
+          <div style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z" fill="#F28C28"></path><path d="M12 11c.5 2 3 3 3 6a3 3 0 0 1-6 0c0-1.5 1-2.5 1.5-3 0 1 .5 1.5 1 1.5 0-2 0-3 .5-4.5z" fill="#F5B83D"></path></svg><span style="font:800 40px Rubik,sans-serif;color:#8A4508">{{streak}}</span></div>
+          <div style="font:700 16px Rubik,sans-serif;color:#5A2E06">أيام ورا بعض!</div>
+          <div style="font:400 14px Rubik,sans-serif;color:#8A4508;margin-top:2px">أطول سلسلة ليك: {{best}} يوم</div>
+        </div>
+        <div style="background:#fff;border:2px solid #ECE7F3;border-radius:18px;padding:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="font:700 16px Rubik,sans-serif">نوفمبر 2026</div>
+            <div style="font:500 14px Rubik,sans-serif;color:#5E5A6E">{{doneDays}} يوم ذاكرت فيهم</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font:600 12px Rubik,sans-serif;color:#5E5A6E;margin-bottom:4px">
+            <span>س</span><span>ح</span><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+            <sc-for list="{{days}}" as="d" hint-placeholder-count="31"><span class="day" style="{{d.st}}" aria-label="{{d.aria}}">{{d.n}}</span></sc-for>
+          </div>
+          <div style="display:flex;gap:14px;margin-top:10px;font:500 14px Rubik,sans-serif;color:#3F3B52">
+            <span><span class="dot" style="background:#F28C28"></span>ذاكرت</span>
+            <span><span class="dot" style="background:#BFD3FF"></span>تجميد</span>
+            <span><span class="dot" style="background:#fff;border:2px solid #1E1B2E;box-sizing:border-box"></span>النهارده</span>
+          </div>
+        </div>
+        <div class="item">
+          <span class="ic" style="background:#DBE7FF;color:#1D4ED8;width:48px;height:48px"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6L4 18M9 3l3 3 3-3M9 21l3-3 3 3"></path></svg></span>
+          <div style="flex:1">
+            <div style="font:700 16px Rubik,sans-serif">تجميد السلسلة · {{freezes}}/3</div>
+            <div style="font:400 15px Rubik,sans-serif;color:#5E5A6E;margin-top:2px;line-height:1.5">لو فوّت يوم، التجميد بيحمي سلسلتك لوحده. بتبدأ بتجميدتين ببلاش، وبتكسب كمان من التحديات.</div>
+          </div>
+          <button class="price" onClick="{{toShop}}" disabled="{{freezeFull}}">{{freezeBtn}}</button>
+        </div>
+        <h2 style="margin:4px 0 0;font:700 17px Rubik,sans-serif">حماية سلسلتك (ببلاش)</h2>
+        <label class="item" style="cursor:pointer">
+          <div style="flex:1"><div style="font:700 16px Rubik,sans-serif">حماية الويكند</div><div style="font:400 15px Rubik,sans-serif;color:#5E5A6E;margin-top:2px;line-height:1.5">الجمعة والسبت ما بيتحسبوش عليك لو ما ذاكرتش.</div></div>
+          <input type="checkbox" checked="{{weekend}}" onChange="{{toggleWeekend}}" aria-label="حماية الويكند" style="width:26px;height:26px;accent-color:#4B3FD8">
+        </label>
+        <div class="item">
+          <div style="flex:1"><div style="font:700 16px Rubik,sans-serif">تصليح السلسلة</div><div style="font:400 15px Rubik,sans-serif;color:#5E5A6E;margin-top:2px;line-height:1.5">لو اتقطعت، ترجّعها ببلاش خلال 48 ساعة، مرة في الشهر.</div></div>
+          <span style="font:600 14px Rubik,sans-serif;color:#0B6B52">متاح</span>
+        </div>
+        <div class="item">
+          <div style="flex:1"><div style="font:700 16px Rubik,sans-serif">وضع الإجازة</div><div style="font:400 15px Rubik,sans-serif;color:#5E5A6E;margin-top:2px;line-height:1.5">لحد 14 يوم في السنة السلسلة بتستناك. فاضلك {{vacLeft}} يوم.</div></div>
+          <button class="price" onClick="{{toggleVac}}">{{vacBtn}}</button>
+        </div>
+        <button class="b bs" onClick="{{togglePause}}">{{pauseLabel}}</button>
+        <div class="item" style="flex-direction:column;align-items:stretch;gap:8px">
+          <div style="display:flex;justify-content:space-between;font:600 15px Rubik,sans-serif"><span>الوسام الجاي: 14 يوم</span><span style="color:#8A4508">{{streak}}/14</span></div>
+          <div class="bar"><span style="width:{{streakW}};background:#F28C28"></span></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tShop}}" hint-placeholder-val="{{false}}">
+      <div class="fade" style="padding:12px 16px 20px;display:flex;flex-direction:column;gap:10px">
+        <div style="background:#E8F0FF;border-radius:20px;padding:16px;padding-left:112px;min-height:104px;box-sizing:border-box">
+          <div style="font:500 14px Rubik,sans-serif;color:#1E3A8A">رصيدك</div>
+          <div style="font:800 30px Rubik,sans-serif;color:#1D4ED8">{{gems}} جوهرة</div>
+          <div style="font:400 14px Rubik,sans-serif;color:#1E3A8A;margin-top:2px">بتكسبها من الدروس والمراجعة والتحديات. ما بتتشريش بفلوس.</div>
+        </div>
+        <h2 style="margin:4px 0 0;font:700 17px Rubik,sans-serif">حاجات تقدر تجيبها بجواهرك</h2>
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+          <div class="item">
+            <span class="ic" style="background:{{it.bg}};color:{{it.ink}};width:48px;height:48px"><svg class="i" viewBox="0 0 24 24"><path d="{{it.icon}}"></path></svg></span>
+            <div style="flex:1;min-width:0">
+              <div style="font:700 16px Rubik,sans-serif">{{it.name}}</div>
+              <div style="font:400 14px Rubik,sans-serif;color:#5E5A6E;margin-top:2px;line-height:1.45">{{it.desc}}</div>
+            </div>
+            <button class="price" onClick="{{it.ask}}" disabled="{{it.off}}" aria-label="{{it.aria}}">
+              <sc-if value="{{it.showGem}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#3B82F6"></path></svg></sc-if>{{it.btn}}
+            </button>
+          </div>
+        </sc-for>
+        <a href="P4-Account.dc.html" class="pc" style="margin-top:6px;background:#1E1B2E;border-color:#1E1B2E;box-shadow:0 4px 0 #0B0A12;color:#fff">
+          <span class="ic" style="background:#4B3FD8;color:#fff;width:48px;height:48px"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"></path></svg></span>
+          <span style="flex:1"><span style="display:block;font:700 16px Rubik,sans-serif">Papo Plus</span><span style="display:block;font:400 14px Rubik,sans-serif;color:#D9D5FF;margin-top:2px">دروس من غير نت، ودقايق كلام أكتر مع Papo AI</span></span>
+          <svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg>
+        </a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tChest}}" hint-placeholder-val="{{false}}">
+      <div class="fade" style="padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <p style="margin:0;font:400 15px Rubik,sans-serif;color:#5E5A6E;line-height:1.55">خلّصت الوحدة 1، فالصندوق بتاعها اتفتحلك. ده اللي جواه:</p>
+        <div style="display:flex;gap:8px;font:700 16px Rubik,sans-serif"><span style="background:#DBE7FF;color:#1D4ED8;border-radius:999px;padding:8px 14px">20 جوهرة</span><span style="background:#DBE7FF;color:#1E3A8A;border-radius:999px;padding:8px 14px">تجميدة سلسلة</span></div>
+        <button class="{{chestCls}}" onClick="{{openChest}}" disabled="{{chestDone}}" aria-label="افتح الصندوق" style="margin-top:24px">
+          <svg viewBox="0 0 200 190" width="200" height="190" aria-hidden="true" style="overflow:visible">
+            <g class="glow"><circle cx="100" cy="86" r="70" fill="#FFE7A8" opacity=".7"></circle><path d="M100 0v30M40 24l18 22M160 24l-18 22M10 80h26M164 80h26" stroke="#F5B83D" stroke-width="6" stroke-linecap="round"></path></g>
+            <ellipse cx="100" cy="180" rx="74" ry="8" fill="#1E1B2E" opacity=".14"></ellipse>
+            <path d="M30 88h140v74a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" fill="#B86A1E"></path>
+            <path d="M140 88h30v74a12 12 0 0 1-12 12h-18z" fill="#94520F"></path>
+            <rect x="30" y="112" width="140" height="12" fill="#F5B83D"></rect>
+            <rect x="88" y="104" width="24" height="30" rx="5" fill="#F5B83D"></rect><rect x="96" y="114" width="8" height="10" rx="2" fill="#7A4410"></rect>
+            <g class="lid3"><path d="M30 88V72a26 26 0 0 1 26-26h88a26 26 0 0 1 26 26v16z" fill="#D9822B"></path><path d="M140 46h4a26 26 0 0 1 26 26v16h-30z" fill="#B86A1E"></path><rect x="30" y="80" width="140" height="10" fill="#F5B83D"></rect><path d="M50 58q20-8 50-8" stroke="#F2A65A" stroke-width="5" fill="none" stroke-linecap="round"></path></g>
+          </svg>
+        </button>
+        <sc-if value="{{chestHint}}" hint-placeholder-val="{{true}}"><div style="font:600 16px Rubik,sans-serif;color:#3A30B0;animation:bob 1.2s ease-in-out infinite">دوس على الصندوق</div></sc-if>
+        <sc-if value="{{chestOpen}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <div class="reward">+{{reward}} جوهرة + تجميدة</div>
+            <div style="font:400 15px Rubik,sans-serif;color:#5E5A6E">على إنك خلّصت الوحدة 1: التحيات والتعارف</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{chestClaim}}" hint-placeholder-val="{{false}}"><button class="b bp" onClick="{{claim}}" style="margin-top:8px">استلم</button></sc-if>
+        <sc-if value="{{chestDone}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;margin-top:8px">
+            <div style="font:500 14px Rubik,sans-serif;color:#0B5A45">اتضافوا لرصيدك. الصندوق الجاي لما تخلّص الوحدة 2.</div>
+            <a class="b bp" href="P2-Learn.dc.html">ارجع للمسار</a>
+            <button class="b bs" onClick="{{toShop}}">صرّفهم في المتجر</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{confirm}}" hint-placeholder-val="{{false}}">
+    <div class="dlg" role="dialog" aria-label="تأكيد الشرا">
+      <div style="background:#fff;border-radius:24px 24px 0 0;padding:22px 16px 26px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;animation:fd .25s ease-out">
+        <div style="font:700 19px Rubik,sans-serif">تشتري {{cName}}؟</div>
+        <div style="font:400 15px Rubik,sans-serif;color:#5E5A6E;margin-bottom:6px">هيتخصم {{cPrice}} جوهرة. رصيدك بعدها: {{cAfter}}</div>
+        <button class="{{cBuyCls}}" onClick="{{buy}}">{{cBuyLabel}}</button>
+        <button class="b bg" onClick="{{cancel}}">مش دلوقتي</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div class="toast" role="status" style="bottom:24px">{{toast}}</div></sc-if>
+  <sc-if value="{{lmOn}}" hint-placeholder-val="{{false}}">
+    <div class="lmw" style="bottom:100px">
+      <div class="lm" role="region" aria-label="الحصة اللايف">
+        <a class="lm-open" href="P11-LiveRoom.dc.html" aria-label="ارجع للحصة">
+          <span class="{{lmAvCls}}"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""><sc-if value="{{lmTalk}}" hint-placeholder-val="{{true}}"><i class="lm-eq" aria-hidden="true"><b></b><b></b><b></b></i></sc-if></span>
+          <span class="lm-txt"><span class="lm-top"><i class="lm-live"><em></em>LIVE</i><b>{{lmTitle}}</b></span><small>{{lmSub}}</small></span>
+        </a>
+        <sc-if value="{{lmShowMic}}" hint-placeholder-val="{{false}}"><button class="{{lmMicCls}}" onClick="{{lmToggleMic}}" aria-label="{{lmMicAria}}"><svg viewBox="0 0 24 24"><path d="{{lmMicPath}}"></path></svg></button></sc-if>
+        <sc-if value="{{lmShowHand}}" hint-placeholder-val="{{false}}"><button class="lm-btn lm-hand" onClick="{{lmLower}}" aria-label="نزّل إيدك">✋</button></sc-if>
+        <button class="lm-x" onClick="{{lmClose}}" aria-label="اقفل اللايف المصغّر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  papoSetup() {
+    this.pLast = Date.now(); this.pTaps = [];
+    const loop = () => {
+      this.pT1 = setTimeout(() => {
+        const s = this.state;
+        if (s.mood === 'idle') {
+          if (Date.now() - this.pLast > 22000) this.setState({ mood: 'sleep', pBeh: 'none' });
+          else {
+            const list = ['look', 'tilt', 'preen', 'hop', 'crest', 'flap', 'look', 'tilt'];
+            this.setState({ pBeh: list[Math.floor(Math.random() * list.length)] });
+            clearTimeout(this.pT2); this.pT2 = setTimeout(() => this.setState({ pBeh: 'none' }), 1500);
+          }
+        }
+        loop();
+      }, 2600 + Math.random() * 2600);
+    };
+    loop();
+  }
+  papoTeardown() { clearTimeout(this.pT1); clearTimeout(this.pT2); clearTimeout(this.pT3); if (this.pRaf) cancelAnimationFrame(this.pRaf); }
+  papoBubble(de, ar, ms) { clearTimeout(this.pT3); this.setState({ pBub: { de, ar } }); this.pT3 = setTimeout(() => this.setState({ pBub: null }), ms || 2400); }
+  papoSpeak(de) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(de); u.lang = 'de-DE'; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {} }
+  papoMove(e) {
+    this.pLast = Date.now();
+    const el = e.currentTarget, X = e.clientX, Y = e.clientY;
+    if (this.pRaf || !el) return;
+    this.pRaf = requestAnimationFrame(() => {
+      this.pRaf = 0;
+      const b = this.pBox; if (!b || !b[2]) return;
+      const r = el.getBoundingClientRect(); const sc = r.width / 390 || 1;
+      const x = (X - r.left) / sc, y = (Y - r.top) / sc;
+      const dx = x - (b[0] + b[2] / 2), dy = y - (b[1] + b[2] * 0.36);
+      const cl = (v, m) => Math.max(-m, Math.min(m, v));
+      this.setState({ pPx: Math.round(cl(dx / 22, 5) * 10) / 10, pPy: Math.round(cl(dy / 22, 5) * 10) / 10, pLean: Math.round(cl(dx / 30, 7) * 10) / 10 });
+    });
+  }
+  papoDown() {
+    this.pLast = Date.now();
+    if (this.state.mood === 'sleep') { this.setMood('surprised', 900); this.papoBubble('Oh! Hallo!', 'صحيتني! يلا نكمّل', 2200); this.papoSpeak('Oh! Hallo!'); }
+  }
+  papoTap() {
+    const now = Date.now();
+    this.pTaps = (this.pTaps || []).filter((t) => now - t < 2000).concat(now);
+    if (this.state.mood === 'surprised') return;
+    if (this.pTaps.length >= 5) { this.pTaps = []; this.setMood('dizzy', 1900); this.papoBubble('Mir ist schwindelig!', 'دُخت! براحة عليا', 2200); this.papoSpeak('Mir ist schwindelig!'); return; }
+    const words = [['der Apfel', 'تفاحة'], ['das Brot', 'عيش'], ['die Katze', 'قطة'], ['der Hund', 'كلب'], ['Guten Tag!', 'نهارك سعيد!'], ['Wie geht\'s?', 'عامل إيه؟'], ['Ich liebe Deutsch!', 'بحب الألماني!']];
+    this.pTapN = ((this.pTapN || 0) + 1) % 4;
+    const k = this.pTapN;
+    if (k === 1) { this.setMood('giggle', 900); this.papoBubble('Hihi! Das kitzelt!', 'هههه بتزغزغني!'); this.papoSpeak('Hihi!'); }
+    else if (k === 2) { const w = words[Math.floor(Math.random() * words.length)]; this.setMood('talk', 1500); this.papoBubble(w[0], w[1], 2600); this.papoSpeak(w[0]); }
+    else if (k === 3) { this.setMood('spin', 850); this.papoBubble('Wuhuu!', 'شوف دي!'); }
+    else { this.setMood('love', 1600); this.papoBubble('Danke!', 'شكراً إنك بتذاكر معايا'); this.papoSpeak('Danke!'); }
+  }
+  papoVals(l, t, w, still) {
+    const s = this.state; this.pBox = [l, t, w];
+    const vis = w > 0 && l < 390;
+    let st;
+    if (w >= 150) st = 'left:' + Math.max(8, Math.round(l + w / 2 - 100)) + 'px;top:' + Math.max(8, t - 64) + 'px;width:200px';
+    else if (l + w / 2 > 195) st = 'right:' + (390 - l + 4) + 'px;top:' + (t + 4) + 'px';
+    else st = 'left:' + (l + w + 4) + 'px;top:' + (t + 4) + 'px';
+    return {
+      papoKls: 'papo m-' + s.mood + ' b-' + (s.pBeh || 'none') + (still ? ' still' : ''),
+      papoPx: s.mood === 'sleep' ? 0 : (s.pPx || 0), papoPy: s.pPy || 0,
+      papoLean: (s.mood === 'idle' || s.mood === 'talk') ? (s.pLean || 0) : 0,
+      pBubble: !!(s.pBub && vis), pBubDe: s.pBub ? s.pBub.de : '', pBubAr: s.pBub ? s.pBub.ar : '', pBubStyle: st,
+      papoMove: (e) => this.papoMove(e), papoDown: () => this.papoDown(), papoTap: () => this.papoTap()
+    };
+  }
+  shLoad() {
+    const D = { gems: 450, streak: 7, today: false, xp: 1240, freezes: 2, read: {}, notes: ['n1', 'n2', 'n3', 'n4', 'n5'] };
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem('papo.shared.v1') || 'null'); } catch (e) {}
+    if (!v) { try { v = window.top.__papoShared; } catch (e) { v = window.__papoShared; } }
+    return Object.assign({}, D, v || {});
+  }
+  shPing(n) {
+    try { window.top.__papoShared = n; } catch (e) { window.__papoShared = n; }
+    this.setState({ sh: this.shLoad() });
+    let w = window; try { if (window.top && window.top.dispatchEvent) w = window.top; } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('papo-shared')); } catch (e) { window.dispatchEvent(new CustomEvent('papo-shared')); }
+  }
+  shSave(patch) { const n = Object.assign(this.shLoad(), patch); try { localStorage.setItem('papo.shared.v1', JSON.stringify(n)); } catch (e) {} this.shPing(n); }
+  shReset() { try { localStorage.removeItem('papo.shared.v1'); } catch (e) {} this.shPing(null); }
+  shSetup() {
+    this.shOn = () => this.setState({ sh: this.shLoad() });
+    window.addEventListener('storage', this.shOn); window.addEventListener('papo-shared', this.shOn);
+    try { if (window.top !== window) window.top.addEventListener('papo-shared', this.shOn); } catch (e) {}
+  }
+  shTeardown() {
+    window.removeEventListener('storage', this.shOn); window.removeEventListener('papo-shared', this.shOn);
+    try { if (window.top !== window) window.top.removeEventListener('papo-shared', this.shOn); } catch (e) {}
+  }
+    lmRead() {
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem('papo.liveMini') || 'null'); } catch (e) {}
+    if (!v) { try { v = window.top.__papoMini; } catch (e) { v = window.__papoMini; } }
+    return v && v.on ? v : null;
+  }
+  lmClear() { try { localStorage.removeItem('papo.liveMini'); } catch (e) {} try { window.top.__papoMini = null; } catch (e) { window.__papoMini = null; } this.setState({ lmV: null }); }
+  lmSet(patch) { const v = Object.assign({}, this.lmRead() || {}, patch); try { localStorage.setItem('papo.liveMini', JSON.stringify(v)); } catch (e) {} try { window.top.__papoMini = v; } catch (e) { window.__papoMini = v; } this.setState({ lmV: v }); }
+  lmStart() { this.setState({ lmV: this.lmRead() }); this.lmT = setInterval(() => { const m = this.lmRead(); if (JSON.stringify(m) !== JSON.stringify(this.state.lmV)) this.setState({ lmV: m }); }, 800); }
+  lmVals() {
+    const v = this.state.lmV || {}, md = v.mode || 'speak';
+    const MIC = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3';
+    const OFF = 'M3 3l18 18M9 9v3a3 3 0 0 0 5 2M15 9.3V6a3 3 0 0 0-6-.6M5 11a7 7 0 0 0 11 5.5M12 18v3';
+    const SUB = { speak: 'م. سارة بتتكلم…', mine: 'إنت على المنصة · المايك مفتوح', muted: 'إنت على المنصة · المايك مقفول', hand: 'إيدك مرفوعة · مستني دورك' };
+    return {
+      lmOn: !!this.state.lmV, lmTitle: v.title || 'حصة لايف', lmSub: SUB[md] || SUB.speak,
+      lmTalk: md === 'speak', lmAvCls: 'lm-av' + (md === 'speak' ? ' talk' : ''),
+      lmShowMic: md === 'mine' || md === 'muted', lmMicCls: 'lm-btn lm-mic' + (md === 'muted' ? ' off' : ''),
+      lmMicAria: md === 'muted' ? 'افتح المايك' : 'اقفل المايك', lmMicPath: md === 'muted' ? OFF : MIC,
+      lmToggleMic: () => this.lmSet({ mode: md === 'muted' ? 'mine' : 'muted' }),
+      lmShowHand: md === 'hand', lmLower: () => this.lmSet({ mode: 'speak' }),
+      lmClose: () => this.lmClear()
+    };
+  }
+  readKey(k, ms) {
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+    try { const w = window.top['__' + k]; if (w && (!v || w.t > v.t)) v = w; } catch (e) {}
+    return v && Date.now() - v.t < ms ? v : null;
+  }
+  setKey(k, v) {
+    v.t = Date.now();
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    try { window.top['__' + k] = v; } catch (e) { window['__' + k] = v; }
+  }
+  componentDidMount() { this.lmStart(); this.papoSetup(); this.shSetup(); }
+  constructor(props) {
+    super(props);
+    const nv = this.readKey('papo.nav', 6000), to = nv && nv.to;
+    this.state = { weekend: true, vac: false, paused: false, chestMode: to === 'chest', tab: to === 'chest' ? 'chest' : to === 'shop' ? 'shop' : 'streak', mood: 'idle', sh: this.shLoad(), dbl: 0, confirm: null, chest: 'closed', toast: '' };
+  }
+  componentWillUnmount() { clearInterval(this.lmT); this.papoTeardown(); this.shTeardown(); clearTimeout(this.mt); clearTimeout(this.tt); clearTimeout(this.ct); clearInterval(this.iv); }
+  setMood(m, ms) { clearTimeout(this.mt); this.setState({ mood: m }); if (ms) this.mt = setTimeout(() => this.setState({ mood: 'idle' }), ms); }
+  showToast(m) { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  go(tab) {
+    this.setState({ tab, confirm: null });
+    if (tab === 'chest' && this.state.chest === 'closed') { this.setMood('think', 1200); this.papoBubble('Gut gemacht!', 'ده صندوق الوحدة 1', 2000); }
+    else this.setMood('idle', 0);
+  }
+  buy() {
+    const s = this.state, it = this.defs.find((d) => d.id === s.confirm);
+    if (!it || s.sh.gems < it.price) return;
+    const n = { confirm: null }, h = this.shLoad(), p = { gems: h.gems - it.price };
+    if (it.id === 'freeze') p.freezes = Math.min(3, h.freezes + 1);
+    this.shSave(p);
+    if (false) {
+      n.dbl = 900; clearInterval(this.iv);
+      this.iv = setInterval(() => { const d = this.state.dbl - 1; this.setState({ dbl: Math.max(0, d) }); if (d <= 0) clearInterval(this.iv); }, 1000);
+    }
+    this.setState(n); this.setMood('happy', 1400); this.papoBubble('Danke!', 'اشتريتها!', 1800); this.papoSpeak('Danke!');
+    this.showToast(it.name + ' بقى عندك');
+  }
+  openChest() {
+    if (this.state.chest !== 'closed') return;
+    this.setState({ chest: 'shake' }); this.setMood('surprised', 900);
+    this.ct = setTimeout(() => { this.setState({ chest: 'open' }); this.setMood('celebrate', 2400); this.papoBubble('Super!', 'خلّصت الوحدة كلها!', 1500); this.papoSpeak('Super!'); }, 1000);
+  }
+  renderVals() {
+    const s = this.state;
+    const mmss = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    this.defs = [
+      { id: 'freeze', name: 'تجميد السلسلة', price: 200, desc: 'بيحمي سلسلتك يوم كامل لو نسيت تذاكر. أقصى حاجة 3.', icon: 'M12 2v20M4 6l16 12M20 6L4 18', bg: '#DBE7FF', ink: '#1D4ED8', off: s.sh.freezes >= 3, offLabel: 'معاك 3/3' },
+      { id: 'gift', name: 'هادي صاحبك تجميدة', price: 200, desc: 'ابعت تجميدة لصاحب عشان سلسلته ما تقفش.', icon: 'M3 10h18v10H3zM12 10v10M3 10l2-4h14l2 4', bg: '#D5F2E8', ink: '#0B6B52', off: false, offLabel: '' },
+      { id: 'outfit', name: 'طاقية Papo الشتوي', price: 150, desc: 'لبس جديد لـ Papo. شكل بس، ما بيغيرش حاجة في التعلّم.', icon: 'M5 16h14M7 16a5 5 0 0 1 10 0M12 6v5', bg: '#F1EEFA', ink: '#3A30B0', off: false, offLabel: '' },
+    ];
+    const items = this.defs.map((d) => ({ ...d, showGem: !d.off, btn: d.off ? d.offLabel : String(d.price), aria: d.off ? d.offLabel : 'اشتري ' + d.name + ' بـ ' + d.price + ' جوهرة', ask: () => this.setState({ confirm: d.id }) }));
+    const done = [3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 20, 21].concat(s.sh.today ? [22] : []), frz = [19], today = 22;
+    const days = [{ n: '', st: '', aria: '' }];
+    for (let d = 1; d <= 30; d++) {
+      let st = 'color:#5E5A6E', aria = d + ' نوفمبر';
+      if (done.includes(d)) { st = 'background:#F28C28;color:#1E1B2E'; aria += '، ذاكرت'; }
+      else if (frz.includes(d)) { st = 'background:#BFD3FF;color:#1E3A8A'; aria += '، تجميد'; }
+      else if (d > today) st = 'color:#77738A;font-weight:400';
+      if (d === today) st += ';border:2px solid #1E1B2E';
+      days.push({ n: d, st, aria });
+    }
+    const tabs = [['streak', 'السلسلة'], ['shop', 'المتجر']].map(([k, label]) => ({ label, on: s.tab === k, cls: s.tab === k ? 'seg on' : 'seg', go: () => this.go(k) }));
+    const box = s.tab === 'streak' ? [28, 132, 84] : s.tab === 'shop' ? [28, 126, 76] : [24, 560, 100];
+    const papoBox = 'position:absolute;left:' + box[0] + 'px;top:' + box[1] + 'px;width:' + box[2] + 'px;height:' + Math.round(box[2] * 1.1) + 'px;transition:all .5s cubic-bezier(.3,1.3,.5,1);z-index:5;border:0;background:none;padding:0;cursor:pointer';
+    const cd = this.defs.find((d) => d.id === s.confirm);
+    const enough = cd ? s.sh.gems >= cd.price : false;
+    return {
+      showTabs: !s.chestMode, backHref: s.chestMode ? 'P3-Hub.dc.html' : 'P4-Account.dc.html', backAria: s.chestMode ? 'رجوع للتدريب' : 'رجوع لحسابي',
+      ...this.lmVals(),
+      ...this.papoVals(box[0], box[1], box[2]), papoBox, toast: s.toast,
+      title: s.tab === 'streak' ? 'سلسلتك' : s.tab === 'shop' ? 'المتجر' : 'صندوق المكافأة',
+      gems: s.sh.gems, tabs, tStreak: s.tab === 'streak', tShop: s.tab === 'shop', tChest: s.tab === 'chest',
+      days, doneDays: done.length, streak: s.sh.streak, best: Math.max(12, s.sh.streak), streakW: Math.min(100, Math.round(s.sh.streak / 14 * 100)) + '%', freezes: s.sh.freezes, freezeFull: s.sh.freezes >= 3, freezeBtn: s.sh.freezes >= 3 ? 'مكتمل' : 'زوّد',
+      weekend: s.weekend, toggleWeekend: () => this.setState({ weekend: !s.weekend }),
+      vacLeft: s.vac ? 13 : 14, vacBtn: s.vac ? 'وقّف الإجازة' : 'ابدأ إجازة', toggleVac: () => { this.setState({ vac: !s.vac }); this.showToast(s.vac ? 'رجعت من الإجازة' : 'السلسلة مستنياك لحد ما ترجع'); },
+      pauseLabel: s.paused ? 'رجّع السلسلة وإشعاراتها' : 'وقّف السلسلة واقفل إشعاراتها', togglePause: () => { this.setState({ paused: !s.paused }); this.showToast(s.paused ? 'السلسلة رجعت' : 'السلسلة وإشعاراتها وقفوا. تقدمك محفوظ'); },
+      toShop: () => { this.setState({ chestMode: false }); this.go('shop'); }, items,
+      confirm: !!cd, cName: cd ? cd.name : '', cPrice: cd ? cd.price : 0, cAfter: cd ? s.sh.gems - cd.price : 0,
+      cBuyCls: enough ? 'b bp' : 'b bx', cBuyLabel: enough ? 'اشتري' : 'محتاج ' + (cd ? cd.price - s.sh.gems : 0) + ' جوهرة كمان',
+      buy: () => this.buy(), cancel: () => this.setState({ confirm: null }),
+      chestCls: 'chest' + (s.chest === 'shake' ? ' shake' : s.chest === 'closed' ? '' : ' open'),
+      chestHint: s.chest === 'closed', chestOpen: s.chest === 'open' || s.chest === 'claimed', chestClaim: s.chest === 'open', chestDone: s.chest === 'claimed',
+      reward: 20, openChest: () => this.openChest(),
+      claim: () => { this.setState({ chest: 'claimed' }); const h0 = this.shLoad(); this.shSave({ gems: h0.gems + 20, freezes: Math.min(3, h0.freezes + 1) }); this.showToast('+20 جوهرة: خلّصت الوحدة 1'); this.setMood('love', 1500); }
+    };
+  }
+}
+</script>
+</body>
+</html>

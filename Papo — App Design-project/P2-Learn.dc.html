@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Papo · الرئيسية والدرس</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:14px;font:600 17px Rubik,sans-serif;border:0;padding:0 20px;text-decoration:none;box-sizing:border-box;width:100%;cursor:pointer;transition:transform .08s}
+.b:active{transform:translateY(3px)}
+.bp{background:#4B3FD8;color:#fff;box-shadow:0 4px 0 #2E2690}
+.bs{background:#fff;color:#3A30B0;border:2px solid #E3DEF0;box-shadow:0 4px 0 #E3DEF0}
+.bx{background:#E9E6EF;color:#5E5A6E;box-shadow:none;cursor:default}
+.bg{background:none;color:#3A30B0}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#5E5A6E;border:0;background:none;padding:0;cursor:pointer;flex:none;text-decoration:none}
+.stat{display:flex;align-items:center;gap:6px;font:700 16px Rubik,sans-serif;min-height:44px}
+.node{border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;padding:0;transition:transform .1s}
+.node:active{transform:translateY(4px)}
+.node:disabled{cursor:default}
+.startbub{background:#fff;border:2px solid #ECE7F3;border-radius:12px;padding:6px 14px;font:700 15px Rubik,sans-serif;color:#3A30B0;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:150px;border-radius:18px;background:#fff;border:2px solid #ECE7F3;box-shadow:0 4px 0 #ECE7F3;font:600 17px Rubik,sans-serif;color:#1E1B2E;box-sizing:border-box;padding:0;cursor:pointer;transition:all .12s}
+.c.on{border-color:#4B3FD8;background:#F1EEFA;box-shadow:0 4px 0 #B9B2F2}
+.w{height:46px;padding:0 16px;border-radius:12px;background:#fff;border:2px solid #E3DEF0;box-shadow:0 3px 0 #E3DEF0;font:500 18px Rubik,sans-serif;color:#1E1B2E;box-sizing:border-box;cursor:pointer;animation:pop .18s ease-out}
+.w.used{background:#E9E6EF;border-color:#E9E6EF;box-shadow:none;color:transparent;cursor:default;animation:none}
+@keyframes pop{from{transform:scale(.8)} to{transform:scale(1)} }
+.t{height:60px;border-radius:14px;background:#fff;border:2px solid #E3DEF0;box-shadow:0 4px 0 #E3DEF0;font:500 18px Rubik,sans-serif;color:#1E1B2E;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;padding:0;cursor:pointer;transition:all .15s}
+.t.ok{background:#F4F2F8;border-color:#F4F2F8;box-shadow:none;color:#77738A;cursor:default}
+.t.sel{background:#F1EEFA;border-color:#4B3FD8;box-shadow:0 4px 0 #B9B2F2;color:#2E2690}
+.t.bad{background:#FFE4D6;border-color:#C2410C;box-shadow:0 4px 0 #F2B79A;color:#8A2E08;animation:shk .3s}
+@keyframes shk{0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.k{min-width:44px;height:44px;border-radius:10px;border:2px solid #E3DEF0;background:#fff;font:600 18px Rubik,sans-serif;color:#1E1B2E;padding:0 10px;cursor:pointer}
+.bar{width:6px;border-radius:3px;background:#4B3FD8;height:10px}
+.eq .bar{animation:eqa .5s ease-in-out infinite}
+.eq .bar:nth-child(2n){animation-delay:.15s} .eq .bar:nth-child(3n){animation-delay:.3s}
+@keyframes eqa{0%,100%{height:10px} 50%{height:52px} }
+.sheet{position:absolute;left:0;right:0;bottom:0;border-radius:24px 24px 0 0;padding:20px 20px 28px;display:flex;flex-direction:column;gap:12px;animation:up .3s cubic-bezier(.2,1.2,.4,1);z-index:4}
+@keyframes up{from{transform:translateY(100%)} to{transform:none} }
+.fade{animation:fd .35s ease-out}
+@keyframes fd{from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+.tile{flex:1;border-radius:16px;border:2px solid;overflow:hidden;display:flex;flex-direction:column;text-align:center}
+.tile b{display:block;padding:6px 0;font:700 14px Rubik,sans-serif;color:#fff}
+.tile span{padding:12px 0;font:800 22px Rubik,sans-serif;background:#fff}
+.flip{animation:flp .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes flp{from{transform:scale(.3) rotate(-20deg);opacity:0} to{transform:none;opacity:1} }
+.au{width:36px;height:36px;border-radius:10px;border:0;background:#F1EEFA;color:#3A30B0;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+td{padding:8px 10px;border-top:2px solid #F1EEFA;font:400 16px Rubik,sans-serif}
+.papo svg *{transform-box:view-box}
+.papo .lean{transform-origin:100px 205px;transition:transform .35s ease-out}
+.papo .all{transform-origin:100px 205px;animation:pb 2.6s ease-in-out infinite}
+.papo .eo{transform-origin:100px 72px;animation:pk 4.2s infinite}
+.papo .pp{transition:transform .12s ease-out}
+.papo .eh,.papo .es,.papo .ez,.papo .ex,.papo .conf,.papo .cv,.papo .zzz,.papo .hearts{display:none}
+.papo .wl{transform-origin:56px 116px}
+.papo .wr{transform-origin:144px 116px}
+.papo .lb{transform-origin:92px 96px;transition:transform .15s}
+.papo .head{transform-origin:100px 112px;transition:transform .3s}
+.papo .crest{transform-origin:100px 30px;animation:pc 2.4s ease-in-out infinite;transition:transform .2s}
+.papo .ck,.papo .zzz text,.papo .hearts path{transform-box:fill-box;transform-origin:center}
+.papo .ck{transition:transform .2s}
+@keyframes pb{0%,100%{transform:translateY(0) scale(1,1)} 50%{transform:translateY(2px) scale(1.02,.98)} }
+@keyframes pk{0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.1)} }
+@keyframes pc{0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(5deg)} }
+@keyframes pt{0%,100%{transform:rotate(0)} 50%{transform:rotate(18deg)} }
+@keyframes pn{0%,100%{transform:rotate(0)} 50%{transform:rotate(5deg)} }
+@keyframes pj{0%{transform:translateY(0) scale(1,1)} 12%{transform:translateY(4px) scale(1.12,.86)} 40%{transform:translateY(-30px) scale(.92,1.1)} 70%{transform:translateY(0) scale(1.1,.9)} 85%{transform:translateY(-4px) scale(.98,1.02)} 100%{transform:translateY(0) scale(1,1)} }
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)} 15%{transform:translateY(2px) scale(1.07,.92)} 45%{transform:translateY(-13px) scale(.95,1.06)} 75%{transform:translateY(0) scale(1.05,.95)} }
+@keyframes pfl{0%,100%{transform:rotate(0)} 50%{transform:rotate(42deg)} }
+@keyframes pfr{0%,100%{transform:rotate(0)} 50%{transform:rotate(-42deg)} }
+@keyframes ps{0%,100%{transform:rotate(6deg)} 25%{transform:rotate(-6deg)} 75%{transform:rotate(12deg)} }
+@keyframes pw{0%,100%{transform:rotate(-70deg)} 50%{transform:rotate(-115deg)} }
+@keyframes pf{0%{transform:translateY(-10px);opacity:1} 100%{transform:translateY(70px);opacity:0} }
+@keyframes look{0%,100%{transform:rotate(0)} 25%,40%{transform:rotate(-13deg)} 60%,75%{transform:rotate(13deg)} }
+@keyframes tilt{0%,100%{transform:rotate(0)} 30%,70%{transform:rotate(15deg)} }
+@keyframes preen{0%,100%{transform:rotate(0)} 30%,70%{transform:rotate(-26deg) translate(-6px,8px)} }
+@keyframes wlift{0%,100%{transform:rotate(0)} 30%,70%{transform:rotate(18deg)} }
+@keyframes cf{0%,100%{transform:rotate(0)} 20%{transform:rotate(-20deg)} 40%{transform:rotate(18deg)} 60%{transform:rotate(-10deg)} }
+@keyframes sway{0%,100%{transform:rotate(-9deg) translateY(0)} 50%{transform:rotate(9deg) translateY(-8px)} }
+@keyframes spin{0%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-34px) rotate(180deg)} 100%{transform:translateY(0) rotate(360deg)} }
+@keyframes gg{0%,100%{transform:scale(1,1)} 20%{transform:scale(1.12,.88)} 40%{transform:scale(.92,1.08)} 60%{transform:scale(1.06,.94)} 80%{transform:scale(.98,1.02)} }
+@keyframes wob{0%,100%{transform:rotate(-10deg)} 50%{transform:rotate(10deg)} }
+@keyframes zf{0%{transform:translate(0,0);opacity:0} 30%{opacity:1} 100%{transform:translate(12px,-26px);opacity:0} }
+@keyframes hu{0%{transform:translateY(10px) scale(.4);opacity:0} 30%{transform:translateY(0) scale(1);opacity:1} 100%{transform:translateY(-34px) scale(1);opacity:0} }
+@keyframes cvin{from{transform:translateY(40px);opacity:0} to{transform:none;opacity:1} }
+@keyframes peek{0%,55%,100%{transform:translateY(0)} 70%,88%{transform:translateY(14px)} }
+@keyframes jolt{0%{transform:translateY(0) scale(1,1)} 30%{transform:translateY(-16px) scale(.94,1.1)} 100%{transform:translateY(0) scale(1,1)} }
+.m-talk .lb{animation:pt .2s ease-in-out infinite}
+.m-talk .head{animation:pn .45s ease-in-out infinite}
+.m-happy .all{animation:pj .7s cubic-bezier(.3,.7,.4,1) 2}
+.m-happy .wl,.m-celebrate .wl,.m-dance .wl{animation:pfl .28s ease-in-out infinite}
+.m-happy .wr,.m-celebrate .wr,.m-dance .wr{animation:pfr .28s ease-in-out infinite}
+.m-happy .eo,.m-celebrate .eo,.m-dance .eo,.m-sad .eo,.m-sleep .eo,.m-dizzy .eo,.m-giggle .eo,.m-love .eo{display:none}
+.m-happy .eh,.m-celebrate .eh,.m-dance .eh,.m-giggle .eh,.m-love .eh{display:inline}
+.m-happy .ck,.m-celebrate .ck,.m-dance .ck{transform:scale(1.3)}
+.m-sad .es,.m-sleep .ez,.m-sleep .zzz,.m-dizzy .ex,.m-love .hearts{display:inline}
+.m-celebrate .conf,.m-dance .conf{display:inline;animation:pf 1.1s linear infinite}
+.m-sad .head{transform:rotate(6deg);animation:ps .45s ease-in-out 2}
+.m-sad .crest{animation:none;transform:rotate(28deg)}
+.m-sad .all{animation:none;transform:translateY(4px)}
+.m-celebrate .all{animation:pj .7s ease-out infinite}
+.m-dance .all{animation:sway .5s ease-in-out infinite}
+.m-dance .head{animation:pn .25s ease-in-out infinite}
+.m-wave .wr{animation:pw .45s ease-in-out infinite}
+.m-wave .head{transform:rotate(-7deg)}
+.m-think .head{transform:rotate(-11deg)}
+.m-think .pp{transform:translate(3px,-5px) !important}
+.m-think .eo{animation:none}
+.m-shy .cv{display:inline;animation:cvin .25s ease-out}
+.m-shy .cv path:first-child{animation:peek 1.4s ease-in-out .3s}
+.m-shy .head{transform:rotate(4deg) translateY(3px)}
+.m-shy .crest{animation:none;transform:rotate(22deg)}
+.m-sleep .all{animation:pb 4.5s ease-in-out infinite}
+.m-sleep .head{transform:rotate(10deg) translateY(4px)}
+.m-sleep .crest{animation:none;transform:rotate(24deg)}
+.m-sleep .z1{animation:zf 2.2s linear infinite}
+.m-sleep .z2{animation:zf 2.2s linear 1.1s infinite}
+.m-surprised .all{animation:jolt .45s ease-out}
+.m-surprised .crest{animation:none;transform:rotate(-8deg) scaleY(1.3)}
+.m-surprised .lb{transform:rotate(18deg)}
+.m-giggle .all{animation:gg .6s ease-in-out}
+.m-giggle .ck{transform:scale(1.6)}
+.m-giggle .lb{animation:pt .15s ease-in-out infinite}
+.m-spin .all{animation:spin .8s cubic-bezier(.4,0,.2,1)}
+.m-love .h1{animation:hu 1.4s ease-out infinite}
+.m-love .h2{animation:hu 1.4s ease-out .5s infinite}
+.m-love .ck{transform:scale(1.5)}
+.m-love .head{transform:rotate(-9deg)}
+.m-dizzy .head{animation:wob .32s ease-in-out infinite}
+.m-dizzy .all{animation:wob .7s ease-in-out infinite reverse}
+.m-idle.b-look .head{animation:look 1.4s ease-in-out}
+.m-idle.b-tilt .head{animation:tilt 1.4s ease-in-out}
+.m-idle.b-preen .head{animation:preen 1.4s ease-in-out}
+.m-idle.b-preen .wl{animation:wlift 1.4s ease-in-out}
+.m-idle.b-hop .all{animation:hop .6s ease-out}
+.m-idle.b-crest .crest{animation:cf .9s ease-in-out}
+.m-idle.b-flap .wl{animation:pfl .25s ease-in-out 3}
+.m-idle.b-flap .wr{animation:pfr .25s ease-in-out 3}
+.papo .gs{transform-box:fill-box;transform-origin:center}
+@keyframes gsj{0%,100%{transform:scale(1);opacity:.16} 40%{transform:scale(.62);opacity:.07} }
+.m-happy .gs,.m-celebrate .gs{animation:gsj .7s ease-out infinite}
+.m-idle.b-hop .gs{animation:gsj .6s ease-out}
+.m-spin .gs{animation:gsj .8s ease-out}
+.m-happy .lid,.m-celebrate .lid,.m-dance .lid,.m-giggle .lid,.m-love .lid,.m-sleep .lid,.m-dizzy .lid,.m-sad .lid{display:none}
+.m-surprised .lid{transform:translateY(-6px)}
+.m-think .lid:first-of-type{transform:translateY(4px)}
+.papo.still *{animation:none !important}
+.pbub{position:absolute;z-index:6;background:#fff;border:2px solid #E3DEF0;border-radius:16px;padding:8px 12px;box-shadow:0 6px 16px rgba(30,27,46,.14);display:flex;flex-direction:column;gap:2px;max-width:200px;box-sizing:border-box;animation:bpop .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;font-family:Rubik,sans-serif}
+.pbub b{font:700 16px Rubik,sans-serif;color:#3A30B0;direction:ltr;text-align:left}
+.pbub span{font:400 14px Rubik,sans-serif;color:#5E5A6E}
+@keyframes bpop{from{transform:scale(.4);opacity:0} to{transform:none;opacity:1} }
+@media (prefers-reduced-motion:reduce){.papo *,.fade,.sheet,.startbub,.flip,.w,.t{animation:none !important} }
+.tbar{display:flex;align-items:flex-end;border-top:2px solid #ECE7F3;background:#fff;padding:6px 4px 14px;flex:none;position:relative;z-index:3}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 14px Rubik,sans-serif;color:#5E5A6E;text-decoration:none;min-height:48px;border:0;background:none;cursor:pointer;padding:0}
+.tbi .pl{width:52px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .12s}
+.tbi .pl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbi:active .pl{transform:scale(.92)}
+.tbi.on{color:#3A30B0;font-weight:600}
+.tbi.on .pl{background:#F1EEFA}
+.tbi.ai{color:#3A30B0;font-weight:600}
+.tbi.ai .pl{width:50px;height:50px;border-radius:17px;background:#4B3FD8;color:#fff;margin-top:-22px;box-shadow:0 4px 0 #2E2690}
+.tbi.ai.on .pl{background:#3A30B0;box-shadow:0 4px 0 #1E1B2E}
+.tbi.ai .pl svg{width:26px;height:26px}
+
+/* ===== mini live (C-LiveMini), linked to your state in the room ===== */
+.lmw{position:absolute;left:12px;right:12px;z-index:60}
+.lm{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 8px 8px 10px;border-radius:20px;background:#fff;border:2px solid #ECE7F3;box-shadow:0 4px 0 #E3DEF0,0 12px 26px rgba(30,27,46,.16);animation:lmIn .35s cubic-bezier(.2,1.3,.4,1);font-family:Rubik,sans-serif}
+@keyframes lmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.lm-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:#1E1B2E}
+.lm-av{position:relative;width:46px;height:46px;flex:none}
+.lm-av img{width:46px;height:46px;border-radius:50%;display:block;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #E8590C}
+.lm-av.talk:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2.5px solid #34D399;animation:lmRing 1.4s ease-out infinite}
+@keyframes lmRing{from{transform:scale(.92);opacity:1}to{transform:scale(1.18);opacity:0}}
+.lm-eq{position:absolute;bottom:-3px;left:-3px;display:flex;align-items:flex-end;gap:1.5px;height:16px;padding:2px 4px;border-radius:8px;background:#0B8A63;border:2px solid #fff;box-sizing:border-box}
+.lm-eq b{width:2.5px;border-radius:2px;background:#fff;animation:lmEq .7s ease-in-out infinite}
+.lm-eq b:nth-child(1){height:5px;animation-delay:-.2s}.lm-eq b:nth-child(2){height:9px;animation-delay:-.45s}.lm-eq b:nth-child(3){height:6px;animation-delay:-.1s}
+@keyframes lmEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.15)}}
+.lm-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lm-top{display:flex;align-items:center;gap:6px;min-width:0}
+.lm-top b{font:700 14px Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-live{display:inline-flex;align-items:center;gap:4px;height:17px;padding:0 6px;border-radius:6px;background:#C2410C;color:#fff;font:700 10px Rubik,sans-serif;font-style:normal;letter-spacing:.03em;flex:none}
+.lm-live em{width:5px;height:5px;border-radius:50%;background:#fff;animation:lmBl 1.2s ease-in-out infinite}
+@keyframes lmBl{50%{opacity:.25}}
+.lm-txt small{font:500 12px Rubik,sans-serif;color:#5E5A6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-btn{width:38px;height:38px;border-radius:12px;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.lm-btn:active{transform:translateY(2px)}
+.lm-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lm-mic{background:#0B8A63;color:#fff;box-shadow:0 3px 0 #0B6B52}
+.lm-mic.off{background:#1E1B2E;box-shadow:0 3px 0 #000}
+.lm-hand{background:#FFF4E8;color:#8A4508;box-shadow:0 3px 0 #FDE2C4;font-size:18px}
+.lm-x{width:30px;height:30px;border-radius:10px;border:0;background:#F1EEFA;color:#5E5A6E;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.lm-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:150ms !important;animation-iteration-count:1 !important;transition-duration:150ms !important;scroll-behavior:auto !important}}
+</style>
+</helmet>
+<div dir="rtl" onPointerMove="{{papoMove}}" onPointerDown="{{papoDown}}" style="width:390px;height:844px;box-sizing:border-box;background:#FFFBF5;font-family:Rubik,sans-serif;color:#1E1B2E;position:relative;overflow:hidden">
+  <sc-if value="{{pBubble}}" hint-placeholder-val="{{false}}"><div class="pbub" role="status" style="{{pBubStyle}}"><b dir="ltr" lang="de">{{pBubDe}}</b><span>{{pBubAr}}</span></div></sc-if>
+
+  <button onClick="{{papoTap}}" aria-label="بابو" style="{{papoBox}}">
+    <div class="{{papoKls}}" style="width:100%;height:100%">
+      <svg viewBox="0 0 200 220" width="100%" height="100%" aria-hidden="true" style="overflow:visible"><ellipse class="gs" cx="100" cy="207" rx="48" ry="7" fill="#1E1B2E" opacity=".16"></ellipse><g class="conf"><rect x="20" y="20" width="8" height="8" fill="#F28C28"></rect><rect x="170" y="30" width="8" height="8" fill="#4B3FD8"></rect><circle cx="40" cy="60" r="4" fill="#0F7B5F"></circle><circle cx="160" cy="70" r="4" fill="#C2410C"></circle><rect x="100" y="8" width="6" height="10" fill="#F5B83D"></rect><rect x="60" y="0" width="6" height="6" fill="#E8457A"></rect></g><g class="hearts"><path class="h1" d="M150 46 l-11-10 c-6-6 1-15 7-10 l4 3 l4-3 c6-5 13 4 7 10z" fill="#E8457A"></path><path class="h2" d="M56 52 l-9-8 c-5-5 1-12 6-8 l3 2 l3-2 c5-4 11 3 6 8z" fill="#E8457A"></path></g><g class="zzz" fill="#4B3FD8" font-family="Rubik,sans-serif" font-weight="800"><text class="z1" x="140" y="34" font-size="20">z</text><text class="z2" x="156" y="16" font-size="26">Z</text></g><path d="M72 203 Q76 190 84 189 Q92 190 96 203 Q84 199 72 203Z" fill="#E9A13B"></path><path d="M80 203 Q84 196 90 196 Q94 199 96 203Z" fill="#C97F1E"></path><path d="M104 203 Q108 190 116 189 Q124 190 128 203 Q116 199 104 203Z" fill="#E9A13B"></path><path d="M112 203 Q116 196 122 196 Q126 199 128 203Z" fill="#C97F1E"></path><g class="lean" style="transform:rotate({{papoLean}}deg)"><g class="all"><path d="M84 164 L60 214 Q80 210 92 198 L98 224 Q106 210 108 196 L138 212 L118 162 Z" fill="#F28C28"></path><path d="M90 172 L70 208 Q84 202 92 196 Z" fill="#D96B12"></path><path d="M110 172 L128 206 L112 194 Z" fill="#D96B12"></path><path d="M96 200 L98 218 Q102 208 103 198Z" fill="#FFB45C"></path><g class="wl"><path d="M50 110 Q22 152 58 188 Q78 152 70 114 Z" fill="#2B44B8"></path><path d="M44 132 Q40 162 58 188 Q62 160 58 128Z" fill="#1F3496"></path><path d="M36 152 Q40 174 58 188 Q54 168 46 148 Z" fill="#F28C28"></path><path d="M40 166 Q46 180 58 188 Q52 176 46 164Z" fill="#D96B12"></path><path d="M52 114 Q36 132 38 150 Q46 132 62 118Z" fill="#4C6FF0"></path></g><g class="wr"><path d="M150 110 Q178 152 142 188 Q122 152 130 114 Z" fill="#2B44B8"></path><path d="M156 132 Q160 162 142 188 Q138 160 142 128Z" fill="#1F3496"></path><path d="M164 152 Q160 174 142 188 Q146 168 154 148 Z" fill="#F28C28"></path><path d="M160 166 Q154 180 142 188 Q148 176 154 164Z" fill="#D96B12"></path><path d="M148 114 Q162 130 160 146 Q154 132 140 120Z" fill="#3F5FE0"></path></g><ellipse cx="100" cy="132" rx="54" ry="58" fill="#3B5BDB"></ellipse><path d="M140 94 Q162 140 134 182 Q114 196 84 189 Q132 176 140 94Z" fill="#2E48C2"></path><path d="M58 116 Q64 92 88 82 Q70 100 66 126Z" fill="#5C7BF2"></path><ellipse cx="100" cy="150" rx="36" ry="38" fill="#F5B83D"></ellipse><path d="M128 130 Q142 164 116 186 Q104 190 90 188 Q126 172 128 130Z" fill="#E09A1F"></path><path d="M80 134 q6 6 12 0 q6 6 12 0 q6 6 12 0 M74 150 q6 6 12 0 q6 6 12 0 q6 6 12 0 q6 6 12 0 M80 166 q6 6 12 0 q6 6 12 0 q6 6 12 0" stroke="#E2A02A" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="86" cy="126" rx="11" ry="6" fill="#FFD683"></ellipse><g class="head"><g class="crest"><path d="M86 36 Q72 8 90 0 Q94 18 100 30Z" fill="#F28C28"></path><path d="M96 30 Q96 -2 118 -2 Q108 16 108 32Z" fill="#FFA640"></path><path d="M106 34 Q120 8 138 12 Q124 24 116 38Z" fill="#D96B12"></path><path d="M92 26 Q88 12 92 6 Q96 16 98 26Z" fill="#FFC27A"></path></g><circle cx="100" cy="72" r="46" fill="#3B5BDB"></circle><path d="M134 42 Q158 76 136 106 Q118 122 90 118 Q132 104 134 42Z" fill="#2E48C2"></path><path d="M64 50 Q74 30 98 26 Q78 38 70 58Z" fill="#6A88F5"></path><path d="M56 80 Q46 90 54 102 Q56 92 64 88Z" fill="#2E48C2"></path><path d="M144 80 Q154 90 146 102 Q144 92 136 88Z" fill="#2846B4"></path><ellipse cx="80" cy="72" rx="20" ry="22" fill="#fff"></ellipse><ellipse cx="120" cy="72" rx="20" ry="22" fill="#fff"></ellipse><path d="M61 76 Q65 95 80 94 Q95 93 99 76 Q93 89 80 89 Q67 89 61 76Z" fill="#DCE2FB"></path><path d="M101 76 Q105 95 120 94 Q135 93 139 76 Q133 89 120 89 Q107 89 101 76Z" fill="#DCE2FB"></path><g class="eo"><g class="pp" style="transform:translate({{papoPx}}px,{{papoPy}}px)"><circle cx="82" cy="73" r="11" fill="#8A5A1C"></circle><circle cx="82" cy="73" r="7" fill="#1E1B2E"></circle><circle cx="86" cy="69" r="3.6" fill="#fff"></circle><circle cx="78.5" cy="77" r="1.6" fill="#fff"></circle><circle cx="118" cy="73" r="11" fill="#8A5A1C"></circle><circle cx="118" cy="73" r="7" fill="#1E1B2E"></circle><circle cx="122" cy="69" r="3.6" fill="#fff"></circle><circle cx="114.5" cy="77" r="1.6" fill="#fff"></circle></g></g><path class="lid" d="M59 62 Q80 44 101 60 Q80 54 59 68Z" fill="#2E48C2"></path><path class="lid" d="M99 60 Q120 44 141 62 Q141 68 141 68 Q120 54 99 60Z" fill="#2E48C2"></path><g class="eh"><path d="M70 76 Q81 62 92 76 M108 76 Q119 62 130 76" stroke="#1E1B2E" stroke-width="5.5" fill="none" stroke-linecap="round"></path></g><g class="es"><path d="M66 54 L92 62 M134 54 L108 62" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round"></path><circle cx="82" cy="78" r="9" fill="#8A5A1C"></circle><circle cx="82" cy="78" r="6" fill="#1E1B2E"></circle><circle cx="118" cy="78" r="9" fill="#8A5A1C"></circle><circle cx="118" cy="78" r="6" fill="#1E1B2E"></circle><circle cx="85" cy="75" r="2.4" fill="#fff"></circle><circle cx="121" cy="75" r="2.4" fill="#fff"></circle></g><g class="ez"><path d="M70 74 Q81 84 92 74 M108 74 Q119 84 130 74" stroke="#1E1B2E" stroke-width="5" fill="none" stroke-linecap="round"></path></g><g class="ex"><path d="M74 64 L90 80 M90 64 L74 80 M110 64 L126 80 M126 64 L110 80" stroke="#1E1B2E" stroke-width="5" stroke-linecap="round"></path></g><ellipse class="ck" cx="64" cy="96" rx="8" ry="5" fill="#FF8FA3" opacity=".8"></ellipse><ellipse class="ck" cx="136" cy="96" rx="8" ry="5" fill="#FF8FA3" opacity=".8"></ellipse><g class="lb"><path d="M90 96 Q100 93 110 96 Q108 112 100 112 Q92 110 90 96 Z" fill="#4A4466"></path><path d="M94 104 Q100 108 106 104 Q104 110 100 110 Q96 110 94 104Z" fill="#E8457A"></path></g><path d="M84 88 Q100 74 118 88 Q120 102 104 110 Q104 98 84 88 Z" fill="#2B2640"></path><path d="M90 86 Q100 79 110 83 Q100 83 93 89Z" fill="#6E6890"></path><circle cx="95" cy="87" r="1.7" fill="#120F1C"></circle><circle cx="105" cy="87" r="1.7" fill="#120F1C"></circle><g class="cv"><path d="M54 96 Q56 48 100 56 Q96 90 54 96Z" fill="#2B44B8"></path><path d="M146 96 Q144 48 100 56 Q104 90 146 96Z" fill="#2B44B8"></path><path d="M58 90 Q62 70 78 62 Q70 78 70 92Z" fill="#F28C28"></path><path d="M142 90 Q138 70 122 62 Q130 78 130 92Z" fill="#F28C28"></path></g></g></g></g></svg>
+    </div>
+  </button>
+
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+    <div class="fade" style="position:absolute;inset:0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:2px solid #ECE7F3">
+        <a class="stat" href="P8-Goethe.dc.html" aria-label="الكورس: ألماني — المستوى وتحضير Goethe" style="text-decoration:none"><span aria-hidden="true" style="width:30px;height:22px;border-radius:5px;overflow:hidden;display:flex;flex-direction:column"><span style="flex:1;background:#1E1B2E"></span><span style="flex:1;background:#DD2C2C"></span><span style="flex:1;background:#F5C400"></span></span></a>
+        <a class="stat" href="P6-Shop.dc.html" style="color:#C2410C;text-decoration:none" aria-label="سلسلة {{streak}} أيام — افتح التقويم"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z" fill="#F28C28"></path></svg>{{streak}}</a>
+        <a class="stat" href="P6-Shop.dc.html" style="color:#1D4ED8;text-decoration:none" aria-label="{{gems}} جوهرة — المتجر"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#3B82F6"></path><path d="M2 9h20L12 21z" fill="#1D4ED8"></path></svg>{{gems}}</a>
+        <span class="stat" style="color:#3A30B0" aria-label="{{xp}} نقطة خبرة"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#4B3FD8"></path></svg>{{xp}}</span>
+        <a class="stat" href="P4-Account.dc.html" style="color:#fff;background:#1E1B2E;border-radius:10px;padding:0 12px;min-height:36px;font-size:14px;text-decoration:none">Plus</a>
+      </div>
+      <div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px">
+        <div style="background:#4B3FD8;color:#fff;border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 5px 0 #2E2690">
+          <div>
+            <div style="font:500 14px Rubik,sans-serif;color:#D9D5FF">الوحدة 1 · A1 · {{unitProg}}</div>
+            <div style="font:700 20px Rubik,sans-serif;margin-top:2px">التحيات والتعارف</div>
+            <div dir="ltr" lang="de" style="font:400 15px Rubik,sans-serif;color:#D9D5FF;text-align:right">Begrüßungen</div>
+            <div style="font:500 14px Rubik,sans-serif;color:#fff;margin-top:6px">3% من طريقك لـ A1 · النهارده 0 من 10 دقايق</div>
+          </div>
+          <button onClick="{{openGuide}}" aria-label="دليل الوحدة" style="width:52px;height:52px;border-radius:14px;border:2px solid #7A70F0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5"></path></svg></button>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+          <sc-for list="{{nodes}}" as="n" hint-placeholder-count="5">
+            <div style="transform:translateX({{n.off}}px);display:flex;flex-direction:column;align-items:center;gap:8px">
+              <sc-if value="{{n.current}}" hint-placeholder-val="{{false}}"><div class="startbub">{{n.bub}}</div></sc-if>
+              <button class="node" style="{{n.style}}" onClick="{{n.tap}}" disabled="{{n.locked}}" aria-label="{{n.label}}">
+                <sc-if value="{{n.showCheck}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24" style="width:32px;height:32px;stroke-width:3"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+                <sc-if value="{{n.showStar}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#fff"></path></svg></sc-if>
+                <sc-if value="{{n.showLock}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+                <sc-if value="{{n.showChest}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px"><rect x="3" y="9" width="18" height="11" rx="2"></rect><path d="M3 13h18M12 9v11M5 9l2-4h10l2 4"></path></svg></sc-if>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+        <a href="P12-Grammar.html" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:#F1EEFA;text-decoration:none;color:#1E1B2E"><span style="width:44px;height:44px;border-radius:12px;background:#4B3FD8;color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px Rubik,sans-serif;flex:none" dir="ltr" lang="de">bin</span><span style="flex:1"><b style="display:block;font:700 16px Rubik,sans-serif">درس قواعد: فعل <span dir="ltr" lang="de">sein</span></b><span style="display:block;font:400 14px Rubik,sans-serif;color:#5E5A6E">10 دقايق · ليه بنقول Ich bin müde</span></span></a>
+        <div style="background:#fff;border:2px dashed #E3DEF0;border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;color:#5E5A6E">
+          <div><div style="font:500 14px Rubik,sans-serif">الوحدة 2 · A1</div><div style="font:700 17px Rubik,sans-serif;color:#3F3B52">في الكافيه <span dir="ltr" lang="de" style="font-weight:400">· Im Café</span></div></div>
+          <span style="font:600 14px Rubik,sans-serif;color:{{u2Color}}">{{u2Label}}</span>
+        </div>
+      </div>
+      <nav class="tbar" aria-label="التنقل الرئيسي">
+  <a class="tbi on" href="P2-Learn.dc.html" aria-current="page"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>الرئيسية</a>
+  <a class="tbi" href="P3-Hub.dc.html" onClick="{{navPractice}}"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5M9 8h6M9 12h4"></path></svg></span>تدريب</a>
+  <a class="tbi ai" href="P9-AiChat.dc.html"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></span>Papo AI</a>
+  <a class="tbi" href="P10-Live.dc.html"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg></span>لايف</a>
+  <a class="tbi" href="P4-Account.dc.html"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>حسابي</a>
+</nav>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isGuide}}" hint-placeholder-val="{{false}}">
+    <div class="fade" style="position:absolute;inset:0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:2px solid #ECE7F3">
+        <button class="ib" onClick="{{goHome}}" aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
+        <div style="font:700 18px Rubik,sans-serif">دليل الوحدة 1</div>
+      </div>
+      <div style="flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px;align-items:flex-end">
+          <svg viewBox="0 0 300 360" width="76" height="92" aria-hidden="true"><ellipse cx="150" cy="160" rx="100" ry="112" fill="#A4461F"></ellipse><path d="M228 120 Q262 210 214 268 Q236 200 214 130Z" fill="#7E3215"></path><path d="M24 360 Q30 262 150 248 Q270 262 276 360Z" fill="#E0A526"></path><path d="M196 256 Q268 270 276 360 L220 360 Q232 300 196 256Z" fill="#C38A12"></path><path d="M60 300 Q66 330 64 360 M240 300 Q234 330 236 360" stroke="#C38A12" stroke-width="6" fill="none"></path><path d="M112 252 L150 296 L188 252 Q170 246 150 246 Q130 246 112 252Z" fill="#FFFFFF"></path><path d="M150 296 L188 252 L196 262 Z" fill="#E3E3EE"></path><rect x="88" y="300" width="22" height="16" rx="3" fill="#1E1B2E"></rect><rect x="88" y="305" width="22" height="6" fill="#DD2C2C"></rect><rect x="88" y="311" width="22" height="5" rx="1" fill="#F5C400"></rect><path d="M128 196 L128 254 Q150 268 172 254 L172 196Z" fill="#EFC4A2"></path><path d="M128 214 Q150 236 172 214 L172 236 Q150 250 128 236Z" fill="#D9A27E"></path><ellipse cx="78" cy="160" rx="12" ry="17" fill="#F2C4A2"></ellipse><ellipse cx="222" cy="160" rx="12" ry="17" fill="#E8B48F"></ellipse><path d="M76 152 Q72 160 78 170" stroke="#D49A76" stroke-width="3" fill="none"></path><ellipse cx="150" cy="154" rx="72" ry="82" fill="#F6D2B5"></ellipse><path d="M196 96 Q228 150 200 206 Q180 236 150 236 Q206 196 196 96Z" fill="#EBBB98"></path><path d="M74 146 Q76 62 154 58 Q230 62 230 140 Q214 104 186 98 Q174 120 140 118 Q110 116 98 100 Q82 116 74 146Z" fill="#B5502A"></path><path d="M100 84 Q130 66 168 72 Q140 76 112 96Z" fill="#D2703F"></path><path d="M186 98 Q206 106 222 128 Q206 110 190 106Z" fill="#8E3B1C"></path><path d="M98 136 Q118 126 138 134" stroke="#8E3B1C" stroke-width="6" fill="none" stroke-linecap="round"></path><path d="M162 134 Q182 126 202 136" stroke="#8E3B1C" stroke-width="6" fill="none" stroke-linecap="round"></path><ellipse cx="120" cy="158" rx="13" ry="12" fill="#fff"></ellipse><ellipse cx="180" cy="158" rx="13" ry="12" fill="#fff"></ellipse><circle cx="122" cy="159" r="8" fill="#3D7A5A"></circle><circle cx="182" cy="159" r="8" fill="#3D7A5A"></circle><circle cx="122" cy="159" r="4.5" fill="#1E1B2E"></circle><circle cx="182" cy="159" r="4.5" fill="#1E1B2E"></circle><circle cx="125" cy="156" r="2.4" fill="#fff"></circle><circle cx="185" cy="156" r="2.4" fill="#fff"></circle><circle cx="120" cy="158" r="24" fill="#fff" opacity=".18"></circle><circle cx="180" cy="158" r="24" fill="#fff" opacity=".18"></circle><circle cx="120" cy="158" r="24" fill="none" stroke="#1E1B2E" stroke-width="6"></circle><circle cx="180" cy="158" r="24" fill="none" stroke="#1E1B2E" stroke-width="6"></circle><path d="M144 156 Q150 150 156 156" stroke="#1E1B2E" stroke-width="6" fill="none"></path><path d="M104 146 L114 140 M164 146 L174 140" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"></path><path d="M150 170 Q144 190 152 194 Q158 194 160 190" stroke="#D49A76" stroke-width="4" fill="none" stroke-linecap="round"></path><g fill="#D9906A"><circle cx="102" cy="186" r="2.2"></circle><circle cx="110" cy="192" r="2"></circle><circle cx="96" cy="194" r="1.8"></circle><circle cx="198" cy="186" r="2.2"></circle><circle cx="190" cy="192" r="2"></circle><circle cx="204" cy="194" r="1.8"></circle></g><ellipse cx="104" cy="200" rx="12" ry="7" fill="#FF9F9F" opacity=".5"></ellipse><ellipse cx="196" cy="200" rx="12" ry="7" fill="#FF9F9F" opacity=".5"></ellipse><path d="M126 206 Q150 234 174 206 Q150 214 126 206Z" fill="#7A2E2E"></path><path d="M130 208 Q150 214 170 208 L168 213 Q150 218 132 213Z" fill="#fff"></path><path d="M140 222 Q150 228 160 222 Q150 218 140 222Z" fill="#E8457A"></path></svg>
+          <div style="flex:1;background:#fff;border:2px solid #ECE7F3;border-radius:16px;padding:12px 14px;font:500 15px Rubik,sans-serif;line-height:1.6">أنا لينا! دوس على أي سطر تسمع نطقه.</div>
+        </div>
+        <section style="background:#fff;border:2px solid #ECE7F3;border-radius:18px;padding:16px">
+          <h2 style="margin:0 0 4px;font:700 18px Rubik,sans-serif">فعل <span dir="ltr" lang="de">sein</span> — يكون</h2>
+          <p style="margin:0 0 10px;font:400 14px Rubik,sans-serif;color:#5E5A6E;line-height:1.5">في العربي "أنا مصري" من غير فعل. في الألماني لازم: <span dir="ltr" lang="de" style="font-weight:600">Ich bin Ägypter.</span></p>
+          <table style="width:100%;border-collapse:collapse">
+            <sc-for list="{{seinRows}}" as="r" hint-placeholder-count="6">
+              <tr><td dir="ltr" lang="de" style="text-align:left;font-weight:600">{{r.de}}</td><td>{{r.ar}}</td><td style="width:36px"><button class="au" onClick="{{r.say}}" aria-label="استمع: {{r.de}}"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 8a5 5 0 0 1 0 8"></path></svg></button></td></tr>
+            </sc-for>
+          </table>
+        </section>
+        <section style="background:#FFF4E8;border-radius:18px;padding:14px 16px;font:400 15px Rubik,sans-serif;line-height:1.6;color:#5A2E06"><b>نصيحة:</b> <span dir="ltr" lang="de">Sie</span> بحرف كبير = "حضرتك" للرسمي.</section>
+      </div>
+      <div style="padding:12px 16px 24px;border-top:2px solid #ECE7F3"><button class="b bp" onClick="{{startLesson}}">ابدأ الدرس</button></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isLesson}}" hint-placeholder-val="{{false}}">
+    <div style="position:absolute;inset:0;padding:12px 20px 28px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="ib" onClick="{{askQuit}}" aria-label="إغلاق الدرس"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        <div role="progressbar" aria-valuenow="{{progNum}}" aria-valuemin="0" aria-valuemax="100" style="flex:1;height:14px;border-radius:7px;background:#E9E6EF;overflow:hidden"><div style="width:{{prog}};height:100%;background:#F28C28;border-radius:7px;transition:width .4s"></div></div>
+      </div>
+      <sc-if value="{{isRetry}}" hint-placeholder-val="{{false}}"><div style="font:600 14px Rubik,sans-serif;color:#B4380B;margin-bottom:-10px">سؤال غلطت فيه قبل كده</div></sc-if>
+
+      <sc-if value="{{exImg}}" hint-placeholder-val="{{true}}">
+        <div class="fade" style="display:flex;flex-direction:column;gap:16px">
+          <h1 style="margin:0;font:700 22px Rubik,sans-serif;margin-left:80px">اختار الصورة الصح</h1>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button onClick="{{sayKaffee}}" aria-label="استمع" style="width:48px;height:48px;border-radius:14px;border:0;background:#4B3FD8;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #2E2690;cursor:pointer"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button>
+            <span dir="ltr" lang="de" style="font:700 24px Rubik,sans-serif"><span style="color:#1D4ED8">der</span> Kaffee</span>
+          </div>
+          <div role="radiogroup" aria-label="الاختيارات" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+            <button class="{{img0}}" role="radio" onClick="{{pickImg0}}"><svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><path d="M16 30h40v18a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#8A5634"></path><path d="M56 34h6a8 8 0 0 1 0 16h-6" fill="none" stroke="#8A5634" stroke-width="5"></path><path d="M28 12c-3 4 3 6 0 12M40 12c-3 4 3 6 0 12" stroke="#B9B2F2" stroke-width="4" fill="none" stroke-linecap="round"></path></svg>قهوة</button>
+            <button class="{{img1}}" role="radio" onClick="{{pickImg1}}"><svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><path d="M20 14h40l-5 56H25z" fill="#DBE7FF" stroke="#1D4ED8" stroke-width="3"></path><path d="M23 34h34l-3 36H26z" fill="#7FA6F5"></path></svg>مية</button>
+            <button class="{{img2}}" role="radio" onClick="{{pickImg2}}"><svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><path d="M10 50c0-18 14-30 30-30s30 12 30 30v8a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#D9973F"></path><path d="M26 32l6 8M38 28l6 8M50 32l6 8" stroke="#A86A1E" stroke-width="3" stroke-linecap="round"></path></svg>عيش</button>
+            <button class="{{img3}}" role="radio" onClick="{{pickImg3}}"><svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><path d="M40 26c-10-8-28-4-28 16 0 16 12 30 22 30 3 0 4-2 6-2s3 2 6 2c10 0 22-14 22-30 0-20-18-24-28-16z" fill="#D9482B"></path><path d="M40 26c0-8 4-14 10-16" stroke="#5A341E" stroke-width="4" fill="none" stroke-linecap="round"></path><path d="M44 18c6-6 14-4 16-2-4 6-12 6-16 2z" fill="#0F7B5F"></path></svg>تفاحة</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{exBank}}" hint-placeholder-val="{{false}}">
+        <div class="fade" style="display:flex;flex-direction:column;gap:16px">
+          <h1 style="margin:0;font:700 22px Rubik,sans-serif;margin-left:80px">ترجم الجملة دي</h1>
+          <div style="display:flex;align-items:flex-end;gap:10px"><svg viewBox="0 0 300 360" width="92" height="110" aria-hidden="true"><path d="M24 360 Q30 262 150 248 Q270 262 276 360Z" fill="#2F6FD6"></path><path d="M196 256 Q268 270 276 360 L222 360 Q234 300 196 256Z" fill="#2257B3"></path><path d="M118 252 Q150 276 182 252" stroke="#1E4FA3" stroke-width="8" fill="none"></path><path d="M60 268 Q80 300 84 360 L104 360 Q100 296 78 262Z" fill="#F28C28"></path><path d="M84 330 L104 330" stroke="#D96B12" stroke-width="6"></path><circle cx="200" cy="312" r="16" fill="#fff"></circle><path d="M192 312 L198 318 L209 305" stroke="#2F6FD6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M128 196 L128 254 Q150 268 172 254 L172 196Z" fill="#B57C52"></path><path d="M128 214 Q150 236 172 214 L172 236 Q150 250 128 236Z" fill="#9C6640"></path><ellipse cx="80" cy="160" rx="12" ry="17" fill="#C98F63"></ellipse><ellipse cx="220" cy="160" rx="12" ry="17" fill="#B07549"></ellipse><ellipse cx="150" cy="156" rx="70" ry="80" fill="#C98F63"></ellipse><path d="M194 100 Q226 150 198 206 Q180 236 150 236 Q204 194 194 100Z" fill="#B07549"></path><path d="M96 200 Q150 250 204 200 Q196 232 150 238 Q104 232 96 200Z" fill="#7A4E30" opacity=".35"></path><g fill="#1B1414"><circle cx="92" cy="110" r="28"></circle><circle cx="118" cy="82" r="30"></circle><circle cx="152" cy="72" r="32"></circle><circle cx="186" cy="82" r="30"></circle><circle cx="210" cy="108" r="26"></circle><circle cx="80" cy="134" r="18"></circle><circle cx="220" cy="132" r="16"></circle></g><g fill="#3A2A2A"><circle cx="116" cy="76" r="9"></circle><circle cx="148" cy="64" r="10"></circle><circle cx="96" cy="100" r="7"></circle><circle cx="182" cy="74" r="8"></circle></g><path d="M102 138 Q120 128 138 136" stroke="#1B1414" stroke-width="9" fill="none" stroke-linecap="round"></path><path d="M162 136 Q180 128 198 138" stroke="#1B1414" stroke-width="9" fill="none" stroke-linecap="round"></path><ellipse cx="120" cy="158" rx="14" ry="12" fill="#fff"></ellipse><ellipse cx="180" cy="158" rx="14" ry="12" fill="#fff"></ellipse><circle cx="122" cy="159" r="8.5" fill="#5A3218"></circle><circle cx="182" cy="159" r="8.5" fill="#5A3218"></circle><circle cx="122" cy="159" r="5" fill="#1E1B2E"></circle><circle cx="182" cy="159" r="5" fill="#1E1B2E"></circle><circle cx="125" cy="156" r="2.6" fill="#fff"></circle><circle cx="185" cy="156" r="2.6" fill="#fff"></circle><path d="M148 168 Q140 190 150 196 Q158 196 162 190" fill="#B07549"></path><ellipse cx="104" cy="196" rx="11" ry="6" fill="#E07A5F" opacity=".35"></ellipse><ellipse cx="196" cy="196" rx="11" ry="6" fill="#E07A5F" opacity=".35"></ellipse><path d="M124 206 Q150 236 176 206 Q150 214 124 206Z" fill="#5A2A1A"></path><path d="M128 208 Q150 214 172 208 L170 214 Q150 219 130 214Z" fill="#fff"></path></svg><div style="flex:1;background:#fff;border:2px solid #ECE7F3;border-radius:16px;padding:14px;font:500 18px Rubik,sans-serif">أنا عايز قهوة، من فضلك.</div></div>
+          <div dir="ltr" lang="de" aria-label="إجابتك" style="min-height:112px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding:10px 0;border-top:2px solid #ECE7F3;border-bottom:2px solid #ECE7F3">
+            <sc-for list="{{placedChips}}" as="p" hint-placeholder-count="0"><button class="w" onClick="{{p.tap}}">{{p.word}}</button></sc-for>
+          </div>
+          <div dir="ltr" lang="de" aria-label="بنك الكلمات" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+            <sc-for list="{{bankChips}}" as="c" hint-placeholder-count="8"><button class="{{c.cls}}" onClick="{{c.tap}}" disabled="{{c.used}}">{{c.word}}</button></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{exListen}}" hint-placeholder-val="{{false}}">
+        <div class="fade" style="display:flex;flex-direction:column;gap:16px">
+          <h1 style="margin:0;font:700 22px Rubik,sans-serif;margin-left:80px">اكتب اللي سمعته</h1>
+          <div style="display:flex;justify-content:center;align-items:flex-end;gap:16px;padding:6px 0">
+            <button onClick="{{sayListen}}" aria-label="استمع" style="width:110px;height:110px;border-radius:28px;border:0;background:#4B3FD8;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #2E2690;cursor:pointer"><svg class="i" viewBox="0 0 24 24" style="width:52px;height:52px"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button>
+            <button onClick="{{sayListenSlow}}" aria-label="استمع ببطء" style="width:72px;height:72px;border-radius:20px;border:2px solid #E3DEF0;background:#fff;color:#3A30B0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 #E3DEF0;font:600 14px Rubik,sans-serif;cursor:pointer"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"></path></svg>بطيء</button>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:6px;font:500 14px Rubik,sans-serif;color:#3F3B52">إجابتك بالألماني
+            <textarea dir="ltr" lang="de" rows="3" value="{{typed}}" onChange="{{onType}}" placeholder="اكتب هنا…" style="border-radius:16px;border:2px solid #E3DEF0;background:#fff;padding:14px;font:400 19px Rubik,sans-serif;color:#1E1B2E;resize:none;box-sizing:border-box;width:100%;outline-color:#4B3FD8"></textarea>
+          </label>
+          <div aria-label="حروف ألمانية" style="display:flex;gap:8px;direction:ltr">
+            <sc-for list="{{umlauts}}" as="u" hint-placeholder-count="4"><button class="k" onClick="{{u.tap}}">{{u.ch}}</button></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{exSpeak}}" hint-placeholder-val="{{false}}">
+        <div class="fade" style="display:flex;flex-direction:column;gap:14px;flex:1">
+          <h1 style="margin:0;font:700 22px Rubik,sans-serif;margin-left:80px">رد على لينا بصوتك</h1>
+          <div style="display:flex;align-items:flex-end;gap:10px">
+            <svg viewBox="0 0 300 360" width="84" height="100" aria-hidden="true"><ellipse cx="150" cy="160" rx="100" ry="112" fill="#A4461F"></ellipse><path d="M228 120 Q262 210 214 268 Q236 200 214 130Z" fill="#7E3215"></path><path d="M24 360 Q30 262 150 248 Q270 262 276 360Z" fill="#E0A526"></path><path d="M196 256 Q268 270 276 360 L220 360 Q232 300 196 256Z" fill="#C38A12"></path><path d="M60 300 Q66 330 64 360 M240 300 Q234 330 236 360" stroke="#C38A12" stroke-width="6" fill="none"></path><path d="M112 252 L150 296 L188 252 Q170 246 150 246 Q130 246 112 252Z" fill="#FFFFFF"></path><path d="M150 296 L188 252 L196 262 Z" fill="#E3E3EE"></path><rect x="88" y="300" width="22" height="16" rx="3" fill="#1E1B2E"></rect><rect x="88" y="305" width="22" height="6" fill="#DD2C2C"></rect><rect x="88" y="311" width="22" height="5" rx="1" fill="#F5C400"></rect><path d="M128 196 L128 254 Q150 268 172 254 L172 196Z" fill="#EFC4A2"></path><path d="M128 214 Q150 236 172 214 L172 236 Q150 250 128 236Z" fill="#D9A27E"></path><ellipse cx="78" cy="160" rx="12" ry="17" fill="#F2C4A2"></ellipse><ellipse cx="222" cy="160" rx="12" ry="17" fill="#E8B48F"></ellipse><path d="M76 152 Q72 160 78 170" stroke="#D49A76" stroke-width="3" fill="none"></path><ellipse cx="150" cy="154" rx="72" ry="82" fill="#F6D2B5"></ellipse><path d="M196 96 Q228 150 200 206 Q180 236 150 236 Q206 196 196 96Z" fill="#EBBB98"></path><path d="M74 146 Q76 62 154 58 Q230 62 230 140 Q214 104 186 98 Q174 120 140 118 Q110 116 98 100 Q82 116 74 146Z" fill="#B5502A"></path><path d="M100 84 Q130 66 168 72 Q140 76 112 96Z" fill="#D2703F"></path><path d="M186 98 Q206 106 222 128 Q206 110 190 106Z" fill="#8E3B1C"></path><path d="M98 136 Q118 126 138 134" stroke="#8E3B1C" stroke-width="6" fill="none" stroke-linecap="round"></path><path d="M162 134 Q182 126 202 136" stroke="#8E3B1C" stroke-width="6" fill="none" stroke-linecap="round"></path><ellipse cx="120" cy="158" rx="13" ry="12" fill="#fff"></ellipse><ellipse cx="180" cy="158" rx="13" ry="12" fill="#fff"></ellipse><circle cx="122" cy="159" r="8" fill="#3D7A5A"></circle><circle cx="182" cy="159" r="8" fill="#3D7A5A"></circle><circle cx="122" cy="159" r="4.5" fill="#1E1B2E"></circle><circle cx="182" cy="159" r="4.5" fill="#1E1B2E"></circle><circle cx="125" cy="156" r="2.4" fill="#fff"></circle><circle cx="185" cy="156" r="2.4" fill="#fff"></circle><circle cx="120" cy="158" r="24" fill="#fff" opacity=".18"></circle><circle cx="180" cy="158" r="24" fill="#fff" opacity=".18"></circle><circle cx="120" cy="158" r="24" fill="none" stroke="#1E1B2E" stroke-width="6"></circle><circle cx="180" cy="158" r="24" fill="none" stroke="#1E1B2E" stroke-width="6"></circle><path d="M144 156 Q150 150 156 156" stroke="#1E1B2E" stroke-width="6" fill="none"></path><path d="M104 146 L114 140 M164 146 L174 140" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"></path><path d="M150 170 Q144 190 152 194 Q158 194 160 190" stroke="#D49A76" stroke-width="4" fill="none" stroke-linecap="round"></path><g fill="#D9906A"><circle cx="102" cy="186" r="2.2"></circle><circle cx="110" cy="192" r="2"></circle><circle cx="96" cy="194" r="1.8"></circle><circle cx="198" cy="186" r="2.2"></circle><circle cx="190" cy="192" r="2"></circle><circle cx="204" cy="194" r="1.8"></circle></g><ellipse cx="104" cy="200" rx="12" ry="7" fill="#FF9F9F" opacity=".5"></ellipse><ellipse cx="196" cy="200" rx="12" ry="7" fill="#FF9F9F" opacity=".5"></ellipse><path d="M126 206 Q150 234 174 206 Q150 214 126 206Z" fill="#7A2E2E"></path><path d="M130 208 Q150 214 170 208 L168 213 Q150 218 132 213Z" fill="#fff"></path><path d="M140 222 Q150 228 160 222 Q150 218 140 222Z" fill="#E8457A"></path></svg>
+            <button onClick="{{sayWie}}" style="flex:1;background:#fff;border:2px solid #ECE7F3;border-radius:16px;padding:12px 14px;text-align:right;cursor:pointer;font-family:Rubik,sans-serif">
+              <div dir="ltr" lang="de" style="font:700 20px Rubik,sans-serif;text-align:left;color:#1E1B2E">Wie heißt du?</div>
+              <div style="font:400 14px Rubik,sans-serif;color:#5E5A6E;margin-top:4px">اسمك إيه؟ (دوس تسمع)</div>
+            </button>
+          </div>
+          <div style="background:#F1EEFA;border-radius:16px;padding:14px 16px">
+            <div style="font:500 14px Rubik,sans-serif;color:#3A30B0">قول:</div>
+            <div dir="ltr" lang="de" style="font:700 22px Rubik,sans-serif;text-align:left;margin-top:4px">Ich heiße Karim.</div>
+          </div>
+          <sc-if value="{{askMic}}" hint-placeholder-val="{{false}}">
+            <div style="background:#F1EEFA;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+              <b style="font:700 17px Rubik,sans-serif">محتاجين الميكروفون علشان نسمع نطقك</b>
+              <span style="font:400 16px Rubik,sans-serif;color:#3F3B52;line-height:1.6">الغلط هنا طبيعي ومفيد، ومحدش سامعك غيري. صوتك ما بيتحفظش غير لو إنت عايز.</span>
+              <button class="b bp" onClick="{{allowMic}}">تمام، افتح الميكروفون</button>
+              <button class="b bs" onClick="{{micLater}}">بعدين</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{speakByTap}}" hint-placeholder-val="{{false}}">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font:400 16px Rubik,sans-serif;color:#3F3B52">من غير ميكروفون: اسمع الجملة وقولها في سرّك، وبعدين دوس.</span>
+              <button class="b bs" onClick="{{sayKarim}}">اسمع الجملة</button>
+              <button class="b bp" onClick="{{saidSilently}}">قلتها</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{micReady}}" hint-placeholder-val="{{true}}">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+            <div class="{{eqCls}}" aria-hidden="true" style="display:flex;align-items:center;gap:5px;height:56px">
+              <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+            <button onClick="{{tapMic}}" aria-label="{{micLabel}}" style="width:96px;height:96px;border-radius:50%;border:0;background:{{micBg}};color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px #E4E0FA,0 0 0 20px #F1EEFA;cursor:pointer"><svg class="i" viewBox="0 0 24 24" style="width:42px;height:42px"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+            <div role="status" style="font:500 15px Rubik,sans-serif;color:#3A30B0;text-align:center">{{micText}}</div>
+          </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{exMatch}}" hint-placeholder-val="{{false}}">
+        <div class="fade" style="display:flex;flex-direction:column;gap:16px">
+          <h1 style="margin:0;font:700 22px Rubik,sans-serif;margin-left:80px">وصّل كل كلمة بمعناها</h1>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px">
+            <sc-for list="{{cells}}" as="c" hint-placeholder-count="10"><button class="{{c.cls}}" dir="{{c.dir}}" onClick="{{c.tap}}">{{c.label}}</button></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="flex:1"></div>
+      <sc-if value="{{showCheckBar}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;gap:12px">
+          <sc-if value="{{canSkip}}" hint-placeholder-val="{{false}}"><button class="b bs" onClick="{{skip}}" style="flex:1;font-size:15px">مش قادر دلوقتي</button></sc-if>
+          <button class="{{checkCls}}" onClick="{{check}}" style="flex:1">تحقق</button>
+        </div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{checked}}" hint-placeholder-val="{{false}}">
+      <section role="alert" class="sheet" style="background:{{fbBg}}">
+        <div style="display:flex;align-items:center;gap:10px;margin-left:90px">
+          <span aria-hidden="true" style="width:34px;height:34px;flex:none;border-radius:50%;background:{{fbBtn}};color:#fff;display:flex;align-items:center;justify-content:center;font:800 19px Rubik,sans-serif">{{fbMark}}</span>
+          <div style="font:800 20px Rubik,sans-serif;color:{{fbInk}}">{{fbTitle}}</div>
+        </div>
+        <div style="font:500 16px Rubik,sans-serif;line-height:1.5;color:{{fbInk}};margin-left:90px">{{fbSub}}</div>
+        <sc-if value="{{fbShowAnswer}}" hint-placeholder-val="{{true}}">
+          <div dir="ltr" lang="de" style="font:700 19px Rubik,sans-serif;color:{{fbInk}};text-align:left">{{fbAnswer}}</div>
+        </sc-if>
+        <sc-if value="{{fbReason}}" hint-placeholder-val="{{false}}">
+          <div style="background:#fff;border-radius:14px;padding:12px 14px;font:400 16px Rubik,sans-serif;line-height:1.6;color:#3F3B52"><b>ليه؟</b> {{fbReason}}<br><b>المرة الجاية:</b> {{fbTip}}</div>
+        </sc-if>
+        <button class="b" onClick="{{next}}" style="background:{{fbBtn}};color:#fff;box-shadow:0 4px 0 {{fbBtnSh}}">{{fbCta}}</button>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{quit}}" hint-placeholder-val="{{false}}">
+      <div style="position:absolute;inset:0;background:rgba(30,27,46,.55);z-index:6;display:flex;align-items:flex-end;padding:24px">
+        <div role="dialog" aria-modal="true" aria-label="الخروج من الدرس" class="fade" style="width:100%;background:#fff;border-radius:24px;padding:24px 20px 20px;display:flex;flex-direction:column;gap:12px;text-align:center">
+          <div style="font:800 21px Rubik,sans-serif">تحب توقف هنا؟</div>
+          <div style="font:400 16px Rubik,sans-serif;line-height:1.5;color:#5E5A6E">فاضلك {{remaining}} أسئلة. تقدر تكمّلهم دلوقتي أو في أي وقت تاني.</div>
+          <button class="b bp" onClick="{{keepGoing}}">كمّل الدرس</button>
+          <button class="b bs" onClick="{{goHome}}">اخرج</button>
+        </div>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+    <div class="fade" style="position:absolute;inset:0;padding:24px 20px 28px;display:flex;flex-direction:column;align-items:center;gap:16px">
+      <div style="height:260px"></div>
+      <h1 style="margin:0;font:800 30px Rubik,sans-serif;color:#3A30B0">{{doneTitle}}</h1>
+      <section aria-label="اتعلمت إيه" style="width:100%;box-sizing:border-box;background:#F1EEFA;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px">
+        <div style="font:700 16px Rubik,sans-serif;color:#3A30B0">بقيت تقدر:</div>
+        <div style="font:500 18px Rubik,sans-serif;line-height:1.6;color:#1E1B2E">تطلب قهوة، وتقول صباح الخير، وتقول اسمك.</div>
+        <div dir="ltr" lang="de" style="font:600 17px Rubik,sans-serif;text-align:left;color:#3F3B52">Ich kann jetzt einen Kaffee bestellen.</div>
+      </section>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font:600 16px Rubik,sans-serif">
+        <span style="background:#fff;border:2px solid #E3DEF0;border-radius:999px;padding:8px 14px;color:#3A30B0">+{{gain}} XP</span>
+        <span style="background:#fff;border:2px solid #E3DEF0;border-radius:999px;padding:8px 14px;color:#0B6B52">+5 كلمات تقدر تستخدمها</span>
+        <span style="background:#fff;border:2px solid #E3DEF0;border-radius:999px;padding:8px 14px;color:#8A4508">السلسلة: {{newStreak}} أيام</span>
+      </div>
+      <div style="flex:1"></div>
+      <sc-if value="{{askNotif}}" hint-placeholder-val="{{false}}">
+        <div style="width:100%;box-sizing:border-box;background:#fff;border:2px solid #ECE7F3;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <b style="font:700 16px Rubik,sans-serif">تحب نفكّرك بعد الشغل كل يوم؟</b>
+          <span style="font:400 15px Rubik,sans-serif;color:#5E5A6E">تذكير واحد بس في اليوم، في الوقت اللي اخترته. تقدر تقفله في أي وقت.</span>
+          <div style="display:flex;gap:8px"><button class="b bp" onClick="{{notifYes}}" style="flex:1;height:48px">أيوه، فكّرني</button><button class="b bs" onClick="{{notifNo}}" style="flex:1;height:48px">لأ، شكراً</button></div>
+        </div>
+      </sc-if>
+      <p style="margin:0;font:400 16px Rubik,sans-serif;color:#5E5A6E">بكرة: هتتعلم تعد من 1 لـ 10.</p>
+      <button class="b bp" onClick="{{finish}}">تمام</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{lmOn}}" hint-placeholder-val="{{false}}">
+    <div class="lmw" style="bottom:86px">
+      <div class="lm" role="region" aria-label="الحصة اللايف">
+        <a class="lm-open" href="P11-LiveRoom.dc.html" aria-label="ارجع للحصة">
+          <span class="{{lmAvCls}}"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""><sc-if value="{{lmTalk}}" hint-placeholder-val="{{true}}"><i class="lm-eq" aria-hidden="true"><b></b><b></b><b></b></i></sc-if></span>
+          <span class="lm-txt"><span class="lm-top"><i class="lm-live"><em></em>LIVE</i><b>{{lmTitle}}</b></span><small>{{lmSub}}</small></span>
+        </a>
+        <sc-if value="{{lmShowMic}}" hint-placeholder-val="{{false}}"><button class="{{lmMicCls}}" onClick="{{lmToggleMic}}" aria-label="{{lmMicAria}}"><svg viewBox="0 0 24 24"><path d="{{lmMicPath}}"></path></svg></button></sc-if>
+        <sc-if value="{{lmShowHand}}" hint-placeholder-val="{{false}}"><button class="lm-btn lm-hand" onClick="{{lmLower}}" aria-label="نزّل إيدك">✋</button></sc-if>
+        <button class="lm-x" onClick="{{lmClose}}" aria-label="اقفل اللايف المصغّر"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  papoSetup() {
+    this.pLast = Date.now(); this.pTaps = [];
+    const loop = () => {
+      this.pT1 = setTimeout(() => {
+        const s = this.state;
+        if (s.mood === 'idle') {
+          if (Date.now() - this.pLast > 22000) this.setState({ mood: 'sleep', pBeh: 'none' });
+          else {
+            const list = ['look', 'tilt', 'preen', 'hop', 'crest', 'flap', 'look', 'tilt'];
+            this.setState({ pBeh: list[Math.floor(Math.random() * list.length)] });
+            clearTimeout(this.pT2); this.pT2 = setTimeout(() => this.setState({ pBeh: 'none' }), 1500);
+          }
+        }
+        loop();
+      }, 2600 + Math.random() * 2600);
+    };
+    loop();
+  }
+  papoTeardown() { clearTimeout(this.pT1); clearTimeout(this.pT2); clearTimeout(this.pT3); if (this.pRaf) cancelAnimationFrame(this.pRaf); }
+  papoBubble(de, ar, ms) { clearTimeout(this.pT3); this.setState({ pBub: { de, ar } }); this.pT3 = setTimeout(() => this.setState({ pBub: null }), ms || 2400); }
+  papoSpeak(de) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(de); u.lang = 'de-DE'; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {} }
+  papoMove(e) {
+    this.pLast = Date.now();
+    const el = e.currentTarget, X = e.clientX, Y = e.clientY;
+    if (this.pRaf || !el) return;
+    this.pRaf = requestAnimationFrame(() => {
+      this.pRaf = 0;
+      const b = this.pBox; if (!b || !b[2]) return;
+      const r = el.getBoundingClientRect(); const sc = r.width / 390 || 1;
+      const x = (X - r.left) / sc, y = (Y - r.top) / sc;
+      const dx = x - (b[0] + b[2] / 2), dy = y - (b[1] + b[2] * 0.36);
+      const cl = (v, m) => Math.max(-m, Math.min(m, v));
+      this.setState({ pPx: Math.round(cl(dx / 22, 5) * 10) / 10, pPy: Math.round(cl(dy / 22, 5) * 10) / 10, pLean: Math.round(cl(dx / 30, 7) * 10) / 10 });
+    });
+  }
+  papoDown() {
+    this.pLast = Date.now();
+    if (this.state.mood === 'sleep') { this.setMood('surprised', 900); this.papoBubble('Oh! Hallo!', 'صحيتني! يلا نكمّل', 2200); this.papoSpeak('Oh! Hallo!'); }
+  }
+  papoTap() {
+    const now = Date.now();
+    this.pTaps = (this.pTaps || []).filter((t) => now - t < 2000).concat(now);
+    if (this.state.mood === 'surprised') return;
+    if (this.pTaps.length >= 5) { this.pTaps = []; this.setMood('dizzy', 1900); this.papoBubble('Mir ist schwindelig!', 'دُخت! براحة عليا', 2200); this.papoSpeak('Mir ist schwindelig!'); return; }
+    const words = [['der Apfel', 'تفاحة'], ['das Brot', 'عيش'], ['die Katze', 'قطة'], ['der Hund', 'كلب'], ['Guten Tag!', 'نهارك سعيد!'], ['Wie geht\'s?', 'عامل إيه؟'], ['Ich liebe Deutsch!', 'بحب الألماني!']];
+    this.pTapN = ((this.pTapN || 0) + 1) % 4;
+    const k = this.pTapN;
+    if (k === 1) { this.setMood('giggle', 900); this.papoBubble('Hihi! Das kitzelt!', 'هههه بتزغزغني!'); this.papoSpeak('Hihi!'); }
+    else if (k === 2) { const w = words[Math.floor(Math.random() * words.length)]; this.setMood('talk', 1500); this.papoBubble(w[0], w[1], 2600); this.papoSpeak(w[0]); }
+    else if (k === 3) { this.setMood('spin', 850); this.papoBubble('Wuhuu!', 'شوف دي!'); }
+    else { this.setMood('love', 1600); this.papoBubble('Danke!', 'شكراً إنك بتذاكر معايا'); this.papoSpeak('Danke!'); }
+  }
+  papoVals(l, t, w, still) {
+    const s = this.state; this.pBox = [l, t, w];
+    const vis = w > 0 && l < 390;
+    let st;
+    if (w >= 150) st = 'left:' + Math.max(8, Math.round(l + w / 2 - 100)) + 'px;top:' + Math.max(8, t - 64) + 'px;width:200px';
+    else if (l + w / 2 > 195) st = 'right:' + (390 - l + 4) + 'px;top:' + (t + 4) + 'px';
+    else st = 'left:' + (l + w + 4) + 'px;top:' + (t + 4) + 'px';
+    return {
+      papoKls: 'papo m-' + s.mood + ' b-' + (s.pBeh || 'none') + (still ? ' still' : ''),
+      papoPx: s.mood === 'sleep' ? 0 : (s.pPx || 0), papoPy: s.pPy || 0,
+      papoLean: (s.mood === 'idle' || s.mood === 'talk') ? (s.pLean || 0) : 0,
+      pBubble: !!(s.pBub && vis), pBubDe: s.pBub ? s.pBub.de : '', pBubAr: s.pBub ? s.pBub.ar : '', pBubStyle: st,
+      papoMove: (e) => this.papoMove(e), papoDown: () => this.papoDown(), papoTap: () => this.papoTap()
+    };
+  }
+  shLoad() {
+    const D = { gems: 450, streak: 7, today: false, xp: 1240, freezes: 2, read: {}, notes: ['n1', 'n2', 'n3', 'n4', 'n5'] };
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem('papo.shared.v1') || 'null'); } catch (e) {}
+    if (!v) { try { v = window.top.__papoShared; } catch (e) { v = window.__papoShared; } }
+    return Object.assign({}, D, v || {});
+  }
+  shPing(n) {
+    try { window.top.__papoShared = n; } catch (e) { window.__papoShared = n; }
+    this.setState({ sh: this.shLoad() });
+    let w = window; try { if (window.top && window.top.dispatchEvent) w = window.top; } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('papo-shared')); } catch (e) { window.dispatchEvent(new CustomEvent('papo-shared')); }
+  }
+  shSave(patch) { const n = Object.assign(this.shLoad(), patch); try { localStorage.setItem('papo.shared.v1', JSON.stringify(n)); } catch (e) {} this.shPing(n); }
+  shReset() { try { localStorage.removeItem('papo.shared.v1'); } catch (e) {} this.shPing(null); }
+  shSetup() {
+    this.shOn = () => this.setState({ sh: this.shLoad() });
+    window.addEventListener('storage', this.shOn); window.addEventListener('papo-shared', this.shOn);
+    try { if (window.top !== window) window.top.addEventListener('papo-shared', this.shOn); } catch (e) {}
+  }
+  shTeardown() {
+    window.removeEventListener('storage', this.shOn); window.removeEventListener('papo-shared', this.shOn);
+    try { if (window.top !== window) window.top.removeEventListener('papo-shared', this.shOn); } catch (e) {}
+  }
+  navIntent(to) {
+    const v = { to, t: Date.now() };
+    try { localStorage.setItem('papo.nav', JSON.stringify(v)); } catch (e) {}
+    try { window.top.__papoNav = v; } catch (e) { window.__papoNav = v; }
+    let w = window; try { if (window.top && window.top.dispatchEvent) w = window.top; } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('papo-nav')); } catch (e) {}
+  }
+    lmRead() {
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem('papo.liveMini') || 'null'); } catch (e) {}
+    if (!v) { try { v = window.top.__papoMini; } catch (e) { v = window.__papoMini; } }
+    return v && v.on ? v : null;
+  }
+  lmClear() { try { localStorage.removeItem('papo.liveMini'); } catch (e) {} try { window.top.__papoMini = null; } catch (e) { window.__papoMini = null; } this.setState({ lmV: null }); }
+  lmSet(patch) { const v = Object.assign({}, this.lmRead() || {}, patch); try { localStorage.setItem('papo.liveMini', JSON.stringify(v)); } catch (e) {} try { window.top.__papoMini = v; } catch (e) { window.__papoMini = v; } this.setState({ lmV: v }); }
+  lmStart() { this.setState({ lmV: this.lmRead() }); this.lmT = setInterval(() => { const m = this.lmRead(); if (JSON.stringify(m) !== JSON.stringify(this.state.lmV)) this.setState({ lmV: m }); }, 800); }
+  lmVals() {
+    const v = this.state.lmV || {}, md = v.mode || 'speak';
+    const MIC = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3';
+    const OFF = 'M3 3l18 18M9 9v3a3 3 0 0 0 5 2M15 9.3V6a3 3 0 0 0-6-.6M5 11a7 7 0 0 0 11 5.5M12 18v3';
+    const SUB = { speak: 'م. سارة بتتكلم…', mine: 'إنت على المنصة · المايك مفتوح', muted: 'إنت على المنصة · المايك مقفول', hand: 'إيدك مرفوعة · مستني دورك' };
+    return {
+      lmOn: !!this.state.lmV, lmTitle: v.title || 'حصة لايف', lmSub: SUB[md] || SUB.speak,
+      lmTalk: md === 'speak', lmAvCls: 'lm-av' + (md === 'speak' ? ' talk' : ''),
+      lmShowMic: md === 'mine' || md === 'muted', lmMicCls: 'lm-btn lm-mic' + (md === 'muted' ? ' off' : ''),
+      lmMicAria: md === 'muted' ? 'افتح المايك' : 'اقفل المايك', lmMicPath: md === 'muted' ? OFF : MIC,
+      lmToggleMic: () => this.lmSet({ mode: md === 'muted' ? 'mine' : 'muted' }),
+      lmShowHand: md === 'hand', lmLower: () => this.lmSet({ mode: 'speak' }),
+      lmClose: () => this.lmClear()
+    };
+  }
+  componentDidMount() { this.lmStart(); this.papoSetup(); this.shSetup(); }
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'home', doneCount: 2, sh: this.shLoad(), mood: 'idle', quit: false,
+      queue: [], qi: 0, wrongOnce: {}, hinted: {}, hintMode: false, checked: null, ok: false, done: 0,
+      micPerm: 'ask', notifAsked: false, img: -1, placed: [], typed: '', spk: 'idle', matched: [], selA: null, selB: null, bad: null,
+      xpShown: 0, gain: 15, started: 0, elapsed: 0 };
+    this.bank = ['Tee', 'möchte', 'bitte', 'Ich', 'ein', 'Kaffee', 'einen', 'habe'];
+    this.pairsA = [['hallo', 'أهلاً'], ['danke', 'شكراً'], ['tschuss', 'مع السلامة'], ['bitte', 'من فضلك'], ['ja', 'أيوه']];
+    this.pairsB = [['danke', 'Danke'], ['tschuss', 'Tschüss'], ['hallo', 'Hallo'], ['bitte', 'Bitte'], ['ja', 'Ja']];
+  }
+  componentWillUnmount() { clearInterval(this.lmT); this.papoTeardown(); this.shTeardown(); clearTimeout(this.mt); clearTimeout(this.t2); clearInterval(this.iv); try { speechSynthesis.cancel(); } catch (e) {} }
+  setMood(m, ms) { clearTimeout(this.mt); this.setState({ mood: m }); if (ms) this.mt = setTimeout(() => this.setState({ mood: 'idle' }), ms); }
+  say(text, slow) {
+    this.setMood('talk', 1600);
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = slow ? 0.55 : 0.9;
+      u.onend = () => { if (this.state.mood === 'talk') this.setMood('idle', 0); };
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  resetEx() { return { img: -1, placed: [], typed: '', spk: 'idle', matched: [], selA: null, selB: null, bad: null, checked: null }; }
+  startLesson() {
+    this.setState({ screen: 'lesson', queue: [0, 1, 2, 3, 4], qi: 0, wrongOnce: {}, hinted: {}, hintMode: false, done: 0, quit: false, started: Date.now(), ...this.resetEx() });
+    this.combo = 0; this.setMood('talk', 1200); this.papoBubble('Los geht\'s!', 'يلا بينا!', 1800);
+  }
+  norm(s) { return s.toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim(); }
+  grade(ok) {
+    const s = this.state;
+    if (ok) { const c = (this.combo || 0) + 1; this.combo = c; this.setState({ checked: true, ok: true }); if (c >= 3 && c % 3 === 0) { this.setMood('dance', 2300); this.papoBubble(c + ' in Folge!', c + ' إجابات صح ورا بعض!', 2400); this.papoSpeak('Wahnsinn!'); } else { const pr = [['Richtig!', 'صح!'], ['Super!', 'جامد!'], ['Genau!', 'بالظبط!'], ['Toll!', 'حلو أوي!']][c % 4]; this.setMood('happy', 1300); this.papoBubble(pr[0], pr[1], 1600); this.papoSpeak(pr[0]); } return; }
+    const ex = s.queue[s.qi];
+    if (!s.hinted[ex] && ex <= 2) { this.setState({ checked: true, ok: false, hintMode: true, hinted: { ...s.hinted, [ex]: true } }); this.combo = 0; this.setMood('think', 1200); this.papoBubble('Fast!', 'قربت! بص على التلميح', 1800); return; }
+    const q = s.queue.slice();
+    if (!s.wrongOnce[ex]) q.push(ex);
+    this.setState({ checked: true, ok: false, hintMode: false, queue: q, wrongOnce: { ...s.wrongOnce, [ex]: true } });
+    this.combo = 0; this.setMood('shy', 1500); this.papoBubble('Kein Problem!', 'ولا يهمك، هنرجعله تاني', 2000);
+  }
+  check() {
+    const s = this.state, ex = s.queue[s.qi];
+    if (!this.hasAnswer()) return;
+    if (ex === 0) this.grade(s.img === 0);
+    else if (ex === 1) this.grade(s.placed.map((i) => this.bank[i]).join(' ') === 'Ich möchte einen Kaffee bitte');
+    else if (ex === 2) this.grade(this.norm(s.typed) === 'guten morgen');
+  }
+  hasAnswer() {
+    const s = this.state, ex = s.queue[s.qi];
+    return (ex === 0 && s.img >= 0) || (ex === 1 && s.placed.length > 0) || (ex === 2 && s.typed.trim().length > 0);
+  }
+  next() {
+    const s = this.state;
+    if (s.checked && s.hintMode) { this.setState({ checked: null, hintMode: false }); this.setMood('idle', 0); return; }
+    if (s.qi + 1 < s.queue.length) { this.setState({ qi: s.qi + 1, done: s.done + 1, ...this.resetEx() }); this.setMood('think', 900); return; }
+    const perfect = Object.keys(s.wrongOnce).length === 0;
+    const gain = perfect ? 20 : 15;
+    const secs = Math.max(1, Math.round((Date.now() - s.started) / 1000));
+    this.setState({ screen: 'done', checked: null, done: s.done + 1, gain, xpShown: gain, elapsed: secs });
+    this.setMood('celebrate', 1500); this.papoBubble('Super gemacht!', 'خلصت الدرس كله!', 1500); this.papoSpeak('Super gemacht!');
+  }
+  tapMatch(side, key) {
+    const s = this.state;
+    if (s.matched.includes(key) || s.checked) return;
+    const selA = side === 'a' ? key : s.selA, selB = side === 'b' ? key : s.selB;
+    if (selA && selB) {
+      if (selA === selB) {
+        const m = s.matched.concat(selA);
+        this.setState({ matched: m, selA: null, selB: null });
+        this.say(this.pairsB.find((p) => p[0] === selA)[1]);
+        if (m.length === 5) { clearTimeout(this.t2); this.t2 = setTimeout(() => this.grade(true), 500); }
+      } else {
+        this.setState({ bad: [selA, selB], selA: null, selB: null }); this.setMood('shy', 700);
+        clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ bad: null }), 600);
+      }
+    } else this.setState({ selA, selB });
+  }
+  renderVals() {
+    const s = this.state, ex = s.queue[s.qi];
+    const boxes = { home: [272, 300, 96], guide: [400, 300, 60], lesson: [16, 66, 70], done: [95, 40, 200], streak: [16, 90, 90] };
+    let [l, t, w] = boxes[s.screen];
+    if (s.screen === 'lesson' && s.checked) { l = 16; t = s.ok ? 590 : 440; w = 84; }
+    const papoBox = 'position:absolute;left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + Math.round(w * 1.1) + 'px;transition:all .5s cubic-bezier(.3,1.3,.5,1);z-index:5;border:0;background:none;padding:0;cursor:pointer';
+
+    const offs = [0, -56, -84, -56, 0];
+    const nodes = offs.map((off, i) => {
+      const chest = i === 4, done = i < s.doneCount, current = i === s.doneCount, locked = !done && !current;
+      let style;
+      if (chest) style = done ? 'width:72px;height:72px;background:#FFEBD6;color:#A9530A;opacity:.6' : current ? 'width:84px;height:84px;background:#F28C28;color:#1E1B2E;box-shadow:0 6px 0 #A9530A' : 'width:72px;height:72px;background:#FFEBD6;color:#A9530A;box-shadow:0 6px 0 #F2C79A';
+      else style = done ? 'width:72px;height:72px;background:#4B3FD8;color:#fff;box-shadow:0 6px 0 #2E2690' : current ? 'width:84px;height:84px;background:#4B3FD8;color:#fff;box-shadow:0 0 0 6px #FFFBF5,0 0 0 10px #C9C3F5,0 6px 0 10px #C9C3F5' : 'width:72px;height:72px;background:#E9E6EF;color:#77738A;box-shadow:0 6px 0 #D3CEDD';
+      return {
+        off, current, locked, style, bub: chest ? 'صندوق الوحدة: 20 جوهرة + تجميدة' : 'ابدأ',
+        showCheck: done && !chest, showStar: current && !chest, showLock: locked && !chest, showChest: chest,
+        label: chest ? 'صندوق مكافأة' : 'درس ' + (i + 1) + (done ? ' — خلص' : current ? ' — ابدأ' : ' — مقفول'),
+        tap: () => {
+          if (chest && current) { this.setState({ doneCount: 5 }); this.shSave({ xp: this.shLoad().xp + 10 }); this.setMood('celebrate', 1800); }
+          else if (current || done) this.startLesson();
+        }
+      };
+    });
+
+    const imgCls = (i) => (s.img === i ? 'c on' : 'c');
+    const pickImg = (i) => () => { if (!s.checked) this.setState({ img: i }); };
+    const placedChips = s.placed.map((bi, pi) => ({ word: this.bank[bi], tap: () => { if (!s.checked) this.setState({ placed: s.placed.filter((_, k) => k !== pi) }); } }));
+    const bankChips = this.bank.map((word, bi) => {
+      const used = s.placed.includes(bi);
+      return { word, used, cls: used ? 'w used' : 'w', tap: () => { if (!used && !s.checked) { this.setState({ placed: s.placed.concat(bi) }); } } };
+    });
+    const umlauts = ['ä', 'ö', 'ü', 'ß'].map((ch) => ({ ch, tap: () => this.setState({ typed: s.typed + ch }) }));
+    const cells = [];
+    for (let i = 0; i < 5; i++) {
+      const [ka, la] = this.pairsA[i], [kb, lb] = this.pairsB[i];
+      const cls = (k, side) => s.matched.includes(k) ? 't ok' : (s.bad && s.bad[side === 'a' ? 0 : 1] === k) ? 't bad' : (side === 'a' ? s.selA : s.selB) === k ? 't sel' : 't';
+      cells.push({ label: la, dir: 'rtl', cls: cls(ka, 'a'), tap: () => this.tapMatch('a', ka) });
+      cells.push({ label: lb, dir: 'ltr', cls: cls(kb, 'b'), tap: () => this.tapMatch('b', kb) });
+    }
+
+    const picked = s.placed.map((i) => this.bank[i]);
+    const fb = {
+      0: { hint: 'اسمع الكلمة تاني: نطقها قريب من كلمة عربية بنشربها الصبح.', tip: 'اسمع الكلمة قبل ما تختار الصورة.', ans: 'der Kaffee = قهوة', why: 'Kaffee كلمة مذكرة (der)، وشبه كلمة "قهوة" في النطق.' },
+      1: { hint: 'الفعل möchte بييجي تاني كلمة في الجملة. وKaffee مذكر، فـ ein هنا محتاجة تتغير.', tip: 'حط الفاعل الأول، والفعل تاني، وبعدين الباقي.', ans: 'Ich möchte einen Kaffee, bitte.', why: picked.includes('ein') && !picked.includes('einen') ? 'Kaffee مذكر (der). لما يبقى مفعول به، ein بتبقى einen.' : 'في الألماني الفعل (möchte) دايماً في المكان التاني بعد الفاعل.' },
+      2: { hint: 'دوس «بطيء» واسمعها تاني. دي تحية بنقولها الصبح، وهي كلمتين.', tip: 'دوس «بطيء» واكتب كل كلمة لوحدها.', ans: 'Guten Morgen = صباح الخير', why: 'Morgen يعني الصبح. وكل الأسماء في الألماني بتبدأ بحرف كبير.' },
+      3: { ans: 'Ich heiße Karim.', why: '' },
+      4: { ans: 'Hallo · Danke · Tschüss · Bitte · Ja', why: '' }
+    }[ex] || { ans: '', why: '', hint: '', tip: '' };
+    const total = s.queue.length || 5;
+    const pct = Math.round((s.done / total) * 100);
+    const mm = Math.floor(s.elapsed / 60), ss = s.elapsed % 60;
+
+    return {
+      ...this.lmVals(),
+      navPractice: () => this.navIntent('practice'),
+      ...this.papoVals(l, t, w),
+      papoBox, mood: s.mood, xp: s.sh.xp.toLocaleString('en-US'), streak: s.sh.streak, gems: s.sh.gems, nodes,
+      unitProg: Math.min(s.doneCount, 4) + '/4',
+      u2Label: s.doneCount >= 5 ? 'اتفتحت!' : 'مقفولة', u2Color: s.doneCount >= 5 ? '#0B6B52' : '#5E5A6E',
+      pokePapo: () => this.say(s.screen === 'home' ? 'Hallo! Lass uns lernen!' : 'Du schaffst das!'),
+      isHome: s.screen === 'home', isGuide: s.screen === 'guide', isLesson: s.screen === 'lesson', isDone: s.screen === 'done', isStreak: s.screen === 'streak',
+      openGuide: () => { this.setState({ screen: 'guide' }); this.setMood('idle', 0); },
+      goHome: () => { this.setState({ screen: 'home', quit: false, checked: null }); this.setMood('idle', 0); },
+      startLesson: () => this.startLesson(),
+      seinRows: [['ich bin', 'أنا'], ['du bist', 'أنتَ / أنتِ'], ['er / sie / es ist', 'هو / هي'], ['wir sind', 'إحنا'], ['ihr seid', 'أنتم'], ['sie / Sie sind', 'هم / حضرتك']].map(([de, ar]) => ({ de, ar, say: () => this.say(de.replace(/ \/ /g, ', ')) })),
+      prog: pct + '%', progNum: pct, isRetry: s.qi >= 5,
+      exImg: ex === 0, exBank: ex === 1, exListen: ex === 2, exSpeak: ex === 3, exMatch: ex === 4,
+      img0: imgCls(0), img1: imgCls(1), img2: imgCls(2), img3: imgCls(3),
+      pickImg0: pickImg(0), pickImg1: pickImg(1), pickImg2: pickImg(2), pickImg3: pickImg(3),
+      sayKaffee: () => this.say('der Kaffee'),
+      placedChips, bankChips, umlauts, cells,
+      typed: s.typed, onType: (e) => this.setState({ typed: e.target.value }),
+      sayListen: () => this.say('Guten Morgen'), sayListenSlow: () => this.say('Guten Morgen', true),
+      sayWie: () => this.say('Wie heißt du?'),
+      eqCls: s.spk === 'listening' ? 'eq' : '',
+      micBg: s.spk === 'listening' ? '#C2410C' : '#4B3FD8',
+      micLabel: s.spk === 'listening' ? 'جاري التسجيل' : 'اضغط واتكلم',
+      micText: s.spk === 'listening' ? 'بسمعك… (محاكاة — في التطبيق الحقيقي هنسجّل صوتك)' : s.spk === 'done' ? 'سمعتك: "Ich heiße Karim" ✓' : 'دوس على المايك وقول الجملة',
+      tapMic: () => {
+        if (s.spk !== 'idle') return;
+        this.setState({ spk: 'listening' }); this.setMood('think', 0);
+        clearTimeout(this.t2); this.t2 = setTimeout(() => { this.setState({ spk: 'done' }); this.grade(true); }, 2200);
+      },
+      askMic: s.micPerm === 'ask', speakByTap: s.micPerm === 'later', micReady: s.micPerm === 'ok',
+      allowMic: () => this.setState({ micPerm: 'ok' }), micLater: () => this.setState({ micPerm: 'later' }),
+      sayKarim: () => this.say('Ich heiße Karim.'), saidSilently: () => this.grade(true),
+      askNotif: !s.notifAsked, notifYes: () => this.setState({ notifAsked: true }), notifNo: () => this.setState({ notifAsked: true }),
+      showCheckBar: !s.checked && ex !== 3 && ex !== 4,
+      canSkip: ex === 2,
+      skip: () => this.setState({ checked: true, ok: true, typed: 'Guten Morgen' }),
+      checkCls: this.hasAnswer() ? 'b bp' : 'b bx',
+      check: () => this.check(),
+      checked: !!s.checked,
+      fbBg: s.ok ? '#D5F2E8' : '#FFE4D6', fbInk: s.ok ? '#0B5A45' : '#7A2A08',
+      fbMark: s.ok ? '✓' : '✗',
+      fbTitle: s.ok ? 'برافو! إجابة صح' : s.hintMode ? 'مش مظبوطة لسه' : 'قربت جداً!',
+      fbSub: s.ok ? 'معناها:' : s.hintMode ? 'تلميح: ' + fb.hint : 'الإجابة الصح:',
+      fbShowAnswer: s.ok || !s.hintMode,
+      fbAnswer: fb.ans, fbReason: s.ok || s.hintMode ? '' : fb.why, fbTip: fb.tip,
+      fbBtn: s.ok ? '#0F7B5F' : '#C2410C', fbBtnSh: s.ok ? '#0A5A45' : '#8A2E08',
+      fbCta: s.ok ? 'كمّل' : s.hintMode ? 'جرّب تاني' : 'فهمت، كمّل (هيرجعلك في الآخر)',
+      next: () => this.next(),
+      quit: s.quit, remaining: Math.max(1, total - s.done),
+      askQuit: () => { this.setState({ quit: true }); this.setMood('idle', 0); },
+      keepGoing: () => { this.setState({ quit: false }); },
+      doneTitle: Object.keys(s.wrongOnce).length === 0 ? 'درس من غير ولا غلطة!' : 'خلصت الدرس!',
+      gain: s.gain,
+      xpShown: s.xpShown,
+      acc: Math.round(((5 - Object.keys(s.wrongOnce).length) / 5) * 100),
+      time: mm + ':' + (ss < 10 ? '0' : '') + ss,
+      newStreak: s.sh.today ? s.sh.streak : s.sh.streak + 1,
+      toStreak: () => { clearInterval(this.iv); this.setState({ screen: 'streak', xpShown: s.gain }); this.setMood('celebrate', 2500); },
+      finish: () => { this.setState({ screen: 'home', doneCount: Math.min(s.doneCount + 1, 4) > s.doneCount ? s.doneCount + 1 : s.doneCount, }); const h = this.shLoad(); this.shSave({ xp: h.xp + s.gain, gems: h.gems + 5, streak: h.today ? h.streak : h.streak + 1, today: true }); this.setMood('happy', 1500); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Papo · مكوّن الإشعارات</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sec{font:700 14px Rubik,sans-serif;color:#5E5A6E;letter-spacing:.02em;margin:0 0 10px}
+.cap{font:500 14px Rubik,sans-serif;color:#5E5A6E;margin-top:6px}
+.nt{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:#fff;border:2px solid #ECE7F3;position:relative;transition:background .25s,border-color .25s;text-align:right;font-family:Rubik,sans-serif;color:#1E1B2E;box-sizing:border-box;width:100%}
+.nt.un{background:#F7F5FF;border-color:#E3DEF0}
+.nt.pr{background:#EFEBF5}
+.nic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font:600 15px Rubik,sans-serif;line-height:1.5}
+.tx .rd{font-weight:400}
+.tm{font:400 14px Rubik,sans-serif;color:#5E5A6E;margin-top:2px}
+.dt{width:10px;height:10px;border-radius:50%;background:#4B3FD8;flex:none;margin-top:6px}
+.act{height:36px;padding:0 14px;border-radius:12px;border:0;font:600 14px Rubik,sans-serif;cursor:pointer;margin-top:8px;background:#4B3FD8;color:#fff;box-shadow:0 3px 0 #2E2690}
+.act.done{background:#F1EEFA;color:#3A30B0;box-shadow:none;cursor:default}
+.x{width:32px;height:32px;border-radius:10px;border:0;background:none;color:#5E5A6E;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin:-4px -4px 0 0}
+.x:hover{background:#EFEBF5}
+.ban{display:flex;align-items:center;gap:12px;padding:12px 12px 14px;border-radius:18px;background:#1E1B2E;color:#fff;box-shadow:0 10px 24px rgba(30,27,46,.22);position:relative;overflow:hidden;box-sizing:border-box}
+.ban .nic{width:40px;height:40px}
+.ban b{display:block;font:600 15px Rubik,sans-serif}
+.ban span.s{display:block;font:400 14px Rubik,sans-serif;color:#C9C5DA;margin-top:2px}
+.ban .pg{position:absolute;right:0;bottom:0;height:3px;background:#F28C28}
+.ban .bx{height:36px;padding:0 12px;border-radius:10px;border:0;background:#fff;color:#1E1B2E;font:600 14px Rubik,sans-serif;cursor:pointer;flex:none}
+.push{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 2px 0 #E3DEF0,0 8px 20px rgba(30,27,46,.08);border:1px solid #ECE7F3}
+.ph{display:flex;align-items:center;gap:8px;font:500 14px Rubik,sans-serif;color:#5E5A6E}
+.pa{display:flex;gap:18px;margin-top:10px;padding-top:10px;border-top:1px solid #ECE7F3}
+.pa span{font:600 14px Rubik,sans-serif;color:#3A30B0}
+.chip{height:36px;padding:0 12px;border-radius:999px;border:2px solid #E3DEF0;background:#fff;font:500 14px Rubik,sans-serif;color:#3F3B52;cursor:pointer}
+.chip.on{background:#1E1B2E;border-color:#1E1B2E;color:#fff}
+.go{height:48px;border-radius:14px;border:0;background:#4B3FD8;color:#fff;font:600 16px Rubik,sans-serif;box-shadow:0 4px 0 #2E2690;cursor:pointer;width:100%}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #2E2690}
+.bdg{min-width:20px;height:20px;border-radius:10px;background:#C2410C;color:#fff;font:700 12px Rubik,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box;border:2px solid #fff}
+.tok{display:flex;justify-content:space-between;gap:10px;font:400 14px Rubik,sans-serif;padding:7px 0;border-bottom:1px solid #ECE7F3}
+.tok code{font:500 12px ui-monospace,Menlo,monospace;color:#3A30B0;direction:ltr}
+.slide{animation:sd .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes sd{from{transform:translateY(-120%);opacity:0} to{transform:none;opacity:1} }
+@keyframes shrink{from{width:100%} to{width:0} }
+.fade{animation:fd .3s ease-out}
+@keyframes fd{from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){.slide,.fade,.ban .pg{animation:none !important} }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:150ms !important;animation-iteration-count:1 !important;transition-duration:150ms !important;scroll-behavior:auto !important}}
+</style>
+</helmet>
+<div dir="rtl" style="width:1280px;height:1400px;box-sizing:border-box;background:#FFFBF5;font-family:Rubik,sans-serif;color:#1E1B2E;padding:48px;display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+    <div>
+      <div style="font:600 14px Rubik,sans-serif;color:#3A30B0">Component · Notification</div>
+      <h1 style="margin:4px 0 6px;font:800 36px Rubik,sans-serif">مكوّن الإشعارات</h1>
+      <p style="margin:0;font:400 16px Rubik,sans-serif;color:#5E5A6E;max-width:640px;line-height:1.6">3 أشكال لنفس الإشعار: سطر في صندوق الإشعارات، وبانر جوه التطبيق، وإشعار على الموبايل من بره. كلهم بياخدوا نفس النوع (اللون والأيقونة) ونفس النص.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:420px">
+      <sc-for list="{{legend}}" as="t" hint-placeholder-count="6"><span style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border-radius:999px;background:{{t.bg}};color:{{t.ink}};font:600 14px Rubik,sans-serif"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="{{t.icon}}"></path></svg>{{t.name}}</span></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:40px;flex:1;min-height:0">
+    <section aria-label="جرّب المكوّن" style="width:400px;flex:none;display:flex;flex-direction:column;gap:14px">
+      <h2 class="sec">جرّب: ابعت إشعار</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <sc-for list="{{typeChips}}" as="c" hint-placeholder-count="6"><button class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.on}}">{{c.name}}</button></sc-for>
+      </div>
+      <button class="go" onClick="{{send}}">ابعت إشعار</button>
+
+      <div style="position:relative;height:620px;border-radius:32px;background:#F4F1EC;border:2px solid #E7E2DA;overflow:hidden;display:flex;flex-direction:column">
+        <sc-if value="{{banner}}" hint-placeholder-val="{{false}}">
+          <div class="ban slide" role="status" style="position:absolute;top:12px;left:12px;right:12px;z-index:3">
+            <span class="nic" style="background:{{bn.bg}};color:{{bn.ink}}"><svg class="i" viewBox="0 0 24 24"><path d="{{bn.icon}}"></path></svg></span>
+            <span style="flex:1;min-width:0"><b>{{bn.title}}</b><span class="s">{{bn.body}}</span></span>
+            <button class="bx" onClick="{{openBanner}}">افتح</button>
+            <span class="pg" style="animation:shrink 4s linear forwards;background:{{bn.ink2}}"></span>
+          </div>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:8px;padding:20px 18px 10px;background:#FFFBF5">
+          <span style="font:800 20px Rubik,sans-serif;flex:1">الإشعارات</span>
+          <sc-if value="{{hasUnread}}" hint-placeholder-val="{{true}}"><span class="bdg" aria-label="{{unread}} جديد">{{unreadTxt}}</span></sc-if>
+          <button onClick="{{readAll}}" style="border:0;background:none;color:#3A30B0;font:600 14px Rubik,sans-serif;cursor:pointer;height:36px">علّم الكل مقروء</button>
+        </div>
+        <div style="flex:1;overflow:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:8px;background:#FFFBF5">
+          <sc-for list="{{inbox}}" as="n" hint-placeholder-count="4">
+            <div class="{{n.cls}}" onClick="{{n.read}}" style="cursor:pointer">
+              <span class="nic" style="background:{{n.bg}};color:{{n.ink}}"><svg class="i" viewBox="0 0 24 24"><path d="{{n.icon}}"></path></svg></span>
+              <div class="tx">
+                <b class="{{n.wcls}}">{{n.title}}</b>
+                <div class="tm">{{n.time}}</div>
+                <sc-if value="{{n.hasAct}}" hint-placeholder-val="{{false}}"><button class="{{n.actCls}}" onClick="{{n.act}}">{{n.actLabel}}</button></sc-if>
+              </div>
+              <sc-if value="{{n.unread}}" hint-placeholder-val="{{false}}"><span class="dt" aria-label="جديد"></span></sc-if>
+              <button class="x" onClick="{{n.remove}}" aria-label="امسح الإشعار"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div>
+          </sc-for>
+          <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+            <div class="fade" style="text-align:center;padding:120px 20px 0">
+              <div style="width:64px;height:64px;border-radius:20px;background:#EFEBF5;color:#5E5A6E;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg class="i" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"></path></svg></div>
+              <div style="font:700 17px Rubik,sans-serif">مفيش إشعارات</div>
+              <div style="font:400 14px Rubik,sans-serif;color:#5E5A6E;margin-top:4px">دوس "ابعت إشعار" فوق عشان تجرب.</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <div style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;align-content:start">
+      <section aria-label="سطر الإشعار">
+        <h2 class="sec">1 · سطر الإشعار — الحالات</h2>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div class="nt un"><span class="nic" style="background:#FFE4D6;color:#B4380B"><svg class="i" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z"></path></svg></span><div class="tx"><b>كلمة النهارده: der Bahnhof = محطة القطر</b><div class="tm">من 10 دقايق</div></div><span class="dt"></span></div><div class="cap">جديد · خلفية بنفسجي فاتح + نقطة + خط أتقل</div></div>
+          <div><div class="nt"><span class="nic" style="background:#FFF4E8;color:#8A4508"><svg class="i" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"></path></svg></span><div class="tx"><b class="rd">منى خلّصت 3 دروس الأسبوع ده.</b><div class="tm">من ساعة</div></div></div><div class="cap">مقروء · أبيض، خط عادي، من غير نقطة</div></div>
+          <div><div class="nt un"><span class="nic" style="background:#D5F2E8;color:#0B6B52"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M19 8v6M22 11h-6"></path></svg></span><div class="tx"><b>يوسف ع. بدأ يتابعك.</b><div class="tm">النهارده</div><button class="act">تابعه</button></div><span class="dt"></span></div><div class="cap">بزرار · زرار واحد بس، تحت النص</div></div>
+          <div><div class="nt"><span class="nic" style="background:#D5F2E8;color:#0B6B52"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M19 8v6M22 11h-6"></path></svg></span><div class="tx"><b class="rd">يوسف ع. بدأ يتابعك.</b><div class="tm">النهارده</div><button class="act done">متابَع</button></div></div><div class="cap">بعد الضغط · الزرار يبقى هادي ومش بيتضغط</div></div>
+          <div><div class="nt pr"><span class="nic" style="background:#DBE7FF;color:#1D4ED8"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4z"></path></svg></span><div class="tx"><b class="rd">Jonas شجّعك: "Weiter so!"</b><div class="tm">إمبارح</div></div></div><div class="cap">مضغوط · خلفية أغمق شوية</div></div>
+        </div>
+      </section>
+
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <section aria-label="بانر جوه التطبيق">
+          <h2 class="sec">2 · بانر جوه التطبيق — بيختفي بعد 4 ثواني</h2>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="ban"><span class="nic" style="background:#FFE4D6;color:#B4380B"><svg class="i" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z"></path></svg></span><span style="flex:1"><b>كلمة النهارده</b><span class="s">اسمعها وقولها بصوتك</span></span><button class="bx">اسمع</button><span class="pg" style="width:60%"></span></div>
+            <div class="ban"><span class="nic" style="background:#E8F0FF;color:#1D4ED8"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"></path></svg></span><span style="flex:1"><b>+20 جوهرة</b><span class="s">على إنك خلّصت الوحدة 1</span></span><span class="pg" style="width:35%;background:#3B82F6"></span></div>
+          </div>
+          <div class="cap">خلفية غامقة عشان يبان فوق أي شاشة · خط التقدم تحت بلون النوع · سحب لفوق يقفله</div>
+        </section>
+
+        <section aria-label="إشعار الموبايل">
+          <h2 class="sec">3 · إشعار الموبايل (Push)</h2>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="push">
+              <div class="ph"><span style="width:20px;height:20px;border-radius:6px;background:#3B5BDB;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="7" cy="9" r="3" fill="#fff"></circle><circle cx="13" cy="9" r="3" fill="#fff"></circle><circle cx="7.5" cy="9" r="1.4" fill="#1E1B2E"></circle><circle cx="13.5" cy="9" r="1.4" fill="#1E1B2E"></circle><path d="M8 13h4l-2 3z" fill="#F28C28"></path></svg></span>Papo · دلوقتي</div>
+              <div style="font:700 15px Rubik,sans-serif;margin-top:8px">Papo عنده موقف جديد: تطلب قهوة</div>
+              <div style="font:400 14px Rubik,sans-serif;color:#3F3B52;margin-top:2px">3 دقايق، وتقدر تقولها في أي كافيه.</div>
+              <div class="pa"><span>يلا نجرّب</span><span>فكّرني بعد ساعة</span></div>
+            </div>
+            <div class="push">
+              <div class="ph"><span style="width:20px;height:20px;border-radius:6px;background:#3B5BDB"></span>Papo · من ساعة</div>
+              <div style="font:700 15px Rubik,sans-serif;margin-top:8px">منى خلّصت 3 دروس الأسبوع ده</div>
+              <div style="font:400 14px Rubik,sans-serif;color:#3F3B52;margin-top:2px">ابعتلها تشجيع بلمسة.</div>
+            </div>
+          </div>
+          <div class="cap">عنوان قصير (أقل من 40 حرف) + سطر واحد · زرارين بالكتير · قيمة مش تذكير (كلمة أو موقف) · تذكير تعلّم واحد في اليوم بالكتير · مفيش إشعارات من 10 بالليل لـ 9 الصبح · مفيش ذنب ولا تهديد ولا استعجال («تذكير واحد في اليوم»–«إشعارات من غير ذنب»)</div>
+        </section>
+      </div>
+
+      <section aria-label="العداد">
+        <h2 class="sec">4 · العداد على التاب والجرس</h2>
+        <div style="display:flex;gap:28px;align-items:center;background:#fff;border:2px solid #ECE7F3;border-radius:16px;padding:16px 20px">
+          <span style="position:relative;color:#3F3B52"><svg class="i" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"></path></svg><span class="bdg" style="position:absolute;top:-8px;left:-10px">3</span></span>
+          <span style="position:relative;color:#3F3B52"><svg class="i" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"></path></svg><span class="bdg" style="position:absolute;top:-8px;left:-14px">9+</span></span>
+          <span style="position:relative;color:#3F3B52"><svg class="i" viewBox="0 0 24 24" style="width:28px;height:28px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span style="position:absolute;top:-2px;left:-2px;width:10px;height:10px;border-radius:50%;background:#C2410C;border:2px solid #fff"></span></span>
+          <span style="font:400 14px Rubik,sans-serif;color:#5E5A6E;flex:1">رقم لحد 9، بعدها "9+" · نقطة من غير رقم على تاب "حسابي"</span>
+        </div>
+      </section>
+
+      <section aria-label="المقاسات">
+        <h2 class="sec">5 · المقاسات والألوان</h2>
+        <div style="background:#fff;border:2px solid #ECE7F3;border-radius:16px;padding:6px 16px">
+          <div class="tok"><span>الحواف · البادينج</span><code>radius 16 · padding 12 · gap 12</code></div>
+          <div class="tok"><span>الأيقونة</span><code>44×44 · radius 12 · icon 22</code></div>
+          <div class="tok"><span>العنوان (جديد / مقروء)</span><code>Rubik 15 · 600 / 400</code></div>
+          <div class="tok"><span>الوقت</span><code>Rubik 12 · #5E5A6E</code></div>
+          <div class="tok"><span>خلفية الجديد</span><code>#F7F5FF · border #E3DEF0</code></div>
+          <div class="tok" style="border:0"><span>أقل مساحة للضغط</span><code>44px</code></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.types = {
+      streak: { name: 'السلسلة', icon: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z', bg: '#FFE4D6', ink: '#B4380B', ink2: '#F28C28', title: 'كلمة النهارده: der Bahnhof = محطة القطر', body: 'اسمعها وقولها بصوتك', act: 'اسمعها', done: 'بدأت الدرس' },
+      league: { name: 'الأصحاب', icon: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z', bg: '#FFF4E8', ink: '#8A4508', ink2: '#F5B83D', title: 'منى خلّصت 3 دروس الأسبوع ده.', body: 'ابعتلها تشجيع؟' },
+      follow: { name: 'متابعة', icon: 'M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M19 8v6M22 11h-6', bg: '#D5F2E8', ink: '#0B6B52', ink2: '#34D399', title: 'نور بدأت تتابعك.', body: 'تابعها', act: 'تابعها', done: 'متابَعة' },
+      cheer: { name: 'تشجيع', icon: 'M20 12a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4z', bg: '#DBE7FF', ink: '#1D4ED8', ink2: '#60A5FA', title: 'Jonas شجّعك: "Weiter so!"', body: 'يعني: كمّل كده!', act: 'رد بتشجيع', done: 'اتبعت' },
+      quest: { name: 'تحدي', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8', bg: '#F1EEFA', ink: '#3A30B0', ink2: '#8B80F0', title: 'تحديات النهارده جاهزة.', body: '3 تحديات مستنياك' },
+      reward: { name: 'مكافأة', icon: 'M6 3h12l4 6-10 12L2 9z', bg: '#E8F0FF', ink: '#1D4ED8', ink2: '#3B82F6', title: '+20 جوهرة: خلّصت الوحدة 1', body: 'على إنك خلّصت الوحدة 1', act: 'استلم', done: 'اتضافوا' }
+    };
+    this.n = 3;
+    this.state = { type: 'streak', banner: null,
+      items: [
+        { id: 1, t: 'follow', unread: true, done: false, time: 'النهارده' },
+        { id: 2, t: 'league', unread: true, done: false, time: 'من ساعة' },
+        { id: 3, t: 'cheer', unread: false, done: false, time: 'إمبارح' }
+      ] };
+  }
+  componentWillUnmount() { clearTimeout(this.bt); }
+  patch(id, ch) { this.setState({ items: this.state.items.map((x) => (x.id === id ? { ...x, ...ch } : x)) }); }
+  send() {
+    const id = ++this.n, t = this.state.type;
+    clearTimeout(this.bt);
+    this.setState({ items: [{ id, t, unread: true, done: false, time: 'دلوقتي' }].concat(this.state.items), banner: null });
+    setTimeout(() => this.setState({ banner: { id, t } }), 30);
+    this.bt = setTimeout(() => this.setState({ banner: null }), 4000);
+  }
+  renderVals() {
+    const s = this.state, T = this.types;
+    const inbox = s.items.map((it) => {
+      const d = T[it.t];
+      return { ...d, unread: it.unread, time: it.time, cls: it.unread ? 'nt un fade' : 'nt fade', wcls: it.unread ? '' : 'rd',
+        hasAct: !!d.act, actCls: it.done ? 'act done' : 'act', actLabel: it.done ? d.done : d.act,
+        act: (e) => { if (e && e.stopPropagation) e.stopPropagation(); if (!it.done) this.patch(it.id, { done: true, unread: false }); },
+        read: () => it.unread && this.patch(it.id, { unread: false }),
+        remove: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ items: this.state.items.filter((x) => x.id !== it.id) }); } };
+    });
+    const unread = s.items.filter((x) => x.unread).length;
+    const bn = s.banner ? T[s.banner.t] : T.streak;
+    return {
+      legend: Object.values(T),
+      typeChips: Object.keys(T).map((k) => ({ name: T[k].name, on: s.type === k, cls: s.type === k ? 'chip on' : 'chip', pick: () => this.setState({ type: k }) })),
+      send: () => this.send(),
+      banner: !!s.banner, bn,
+      openBanner: () => { if (s.banner) this.patch(s.banner.id, { unread: false }); clearTimeout(this.bt); this.setState({ banner: null }); },
+      inbox, empty: inbox.length === 0, unread, hasUnread: unread > 0, unreadTxt: unread > 9 ? '9+' : String(unread),
+      readAll: () => this.setState({ items: s.items.map((x) => ({ ...x, unread: false })) })
+    };
+  }
+}
+</script>
+</body>
+</html>

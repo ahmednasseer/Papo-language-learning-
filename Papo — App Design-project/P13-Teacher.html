@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papo · إنت مدرّس؟</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+/* Papo app screen (390×844): teacher join flow + teacher board. Same light app look and color roles as the rest of Papo («أدوار الألوان»). */
+:root{--brand:#4B3FD8;--brand-d:#2E2690;--ink:#1E1B2E;--muted:#5E5A6E;--line:#ECE7F3;--soft:#F1EEFA;--ok:#0F7B5F;--ok-bg:#D5F2E8;--warm:#8A4508;--warm-bg:#FFF4E8;--bad:#C2410C;--bad-bg:#FFE4D6;--bg:#FFFBF5;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.6 Rubik,system-ui,sans-serif}
+.app{max-width:390px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+.top{display:flex;align-items:center;gap:8px;padding:10px 12px 4px}
+.ib{width:48px;height:48px;border:0;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;flex:none}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;font:800 22px/1.35 Rubik,sans-serif;flex:1;text-wrap:balance}
+h2{margin:6px 0 0;font:700 17px Rubik,sans-serif}
+.seg{display:flex;gap:4px;margin:6px 16px 0;padding:4px;border-radius:14px;background:#EFEBF5}
+.seg button{flex:1;height:44px;border:0;border-radius:10px;background:none;font:600 15px Rubik,sans-serif;color:var(--muted);cursor:pointer}
+.seg button[aria-selected="true"]{background:#fff;color:#3A30B0;box-shadow:0 1px 0 #E3DEF0}
+.body{flex:1;overflow:auto;padding:12px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.hero{background:var(--ink);color:#fff;border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.hero p{margin:0;color:#D9D5FF}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fact{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.fact b{display:block;font:800 20px Rubik,sans-serif;color:#3A30B0}
+.fact span{font-size:14px;color:var(--muted);line-height:1.35;display:block}
+label.f{display:flex;flex-direction:column;gap:6px;font:500 15px Rubik,sans-serif;color:#3F3B52}
+input.t{height:52px;border-radius:14px;border:2px solid #E3DEF0;background:#fff;padding:0 14px;font:400 16px Rubik,sans-serif;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font:500 15px Rubik,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--brand);background:var(--soft);color:#3A30B0;font-weight:700}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:16px;border:0;font:700 17px Rubik,sans-serif;cursor:pointer;text-decoration:none}
+.bp{background:var(--brand);color:#fff;box-shadow:0 4px 0 var(--brand-d)}
+.bp:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-d)}
+.bs{background:#fff;color:#3A30B0;border:2px solid #E3DEF0;box-shadow:0 4px 0 #E3DEF0}
+.sm{height:44px;width:auto;padding:0 14px;font-size:15px}
+.who{display:flex;gap:12px;align-items:flex-start}
+.av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:700 17px Rubik,sans-serif;flex:none}
+.err{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:4px 0;border-top:1px solid var(--line)}
+.err:first-of-type{border-top:0}
+.de{direction:ltr;unicode-bidi:isolate}
+.cnt{font:600 14px Rubik,sans-serif;color:var(--warm);white-space:nowrap}
+.tag{display:inline-block;font:600 14px Rubik,sans-serif;padding:3px 10px;border-radius:999px}
+.row2{display:flex;gap:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font:500 15px Rubik,sans-serif;max-width:340px;text-align:center}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="ib" href="P10-Live.dc.html" aria-label="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    <h1 id="ttl">إنت مدرّس ألماني؟</h1>
+  </div>
+  <div class="seg" role="tablist" aria-label="صفحات المدرّس">
+    <button role="tab" id="t-join" aria-selected="true">اشتغل مع Papo</button>
+    <button role="tab" id="t-board" aria-selected="false">لوحتي</button>
+  </div>
+
+  <!-- JOIN: «منافسنا السنتر ومعهد Goethe» / «النمو من غير إعلانات» — teachers are partners, not competitors -->
+  <main class="body" id="v-join">
+    <section class="hero">
+      <b style="font:700 19px Rubik,sans-serif">حصصك + Papo AI بين الحصص</b>
+      <p>إنت بتدّي الحصة، وPapo AI بيدّي طلابك وقت كلام أكتر بين حصصك. الحصة بتروح للكلام والنطق، مش للشرح من الأول.</p>
+    </section>
+    <div class="facts">
+      <div class="fact"><b>6</b><span>طلاب بالكتير في الحصة</span></div>
+      <div class="fact"><b>45</b><span>دقيقة الحصة</span></div>
+      <div class="fact"><b>✓</b><span>لوحة بغلطات كل طالب</span></div>
+    </div>
+    <h2>قدّم في 3 خطوات</h2>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <label class="f">اسمك<input class="t" id="tname" autocomplete="name" placeholder="مثلاً: سارة علي"></label>
+      <div class="f" style="display:flex;flex-direction:column;gap:6px;font:500 15px Rubik,sans-serif;color:#3F3B52">بتدرّس أنهي مستوى؟
+        <div class="chips" id="lv"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;font:500 15px Rubik,sans-serif;color:#3F3B52">نوع الحصص
+        <div class="chips" id="kind"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;font:500 15px Rubik,sans-serif;color:#3F3B52">شهادتك في الألماني
+        <div class="chips" id="cert"></div>
+      </div>
+      <div style="font-size:15px;color:var(--muted);line-height:1.6">بعد ما تقدّم: مكالمة 15 دقيقة مع فريق Papo، وحصة تجريبية قصيرة. ردّنا في خلال 3 أيام.</div>
+      <button class="b bp" id="apply">قدّم</button>
+    </div>
+    <div class="card" style="background:var(--soft);border-color:var(--soft);font-size:15px;line-height:1.6">
+      <b>إنت كمان بتراجع الشرح</b><br>شرح القواعد للعرب في Papo بيكتبه أو بيراجعه مدرّس، والتصحيحات اللي الطلاب بيعترضوا عليها بتوصلك تراجعها.
+    </div>
+  </main>
+
+  <!-- BOARD: «اللايف 6 بالكتير» — each learner's recurring mistakes; «مراجعة تانية للتصحيح» / «خبير يراجع شرح القواعد» — teacher reviews disputed corrections -->
+  <main class="body" id="v-board" hidden>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag" style="background:var(--soft);color:#3A30B0">بكرة · 6:00 مساءً</span><span style="font-size:15px;color:var(--muted)">4 من 6</span></div>
+      <b style="font:700 18px Rubik,sans-serif">دايرة كلام: عرّف نفسك · A1</b>
+      <div style="background:var(--warm-bg);border-radius:14px;padding:10px 12px;color:#5A2E06;font-size:15px;line-height:1.6"><b>اقتراح للحصة:</b> 3 من 4 بيغلطوا في مكان الفعل (V2). خليها أول 10 دقايق.</div>
+      <a class="b bp" href="P11-LiveRoom.dc.html">ادخل الحصة</a>
+    </div>
+    <h2>غلطات طلابك اللي بتتكرر</h2>
+    <div id="learners" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div style="font-size:14px;color:var(--muted)">بتشوف نص الغلطة بس. صوت الطلاب مش بيتحفظ عندك.</div>
+    <h2>تصحيحات محتاجة رأيك <span class="tag" style="background:var(--bad-bg);color:var(--bad)" id="qcount">2</span></h2>
+    <div id="queue" style="display:flex;flex-direction:column;gap:10px"></div>
+    <h2>بعد الحصة</h2>
+    <div class="card" style="font-size:15px;line-height:1.6">علّم على أهم غلطة لكل طالب، وهي هتدخل مراجعته مع Papo AI.
+      <button class="b bs" id="after" style="margin-top:10px">علّم على غلطات حصة امبارح</button>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const toast = (m) => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2400); };
+function chips(el, items, multi) {
+  const box = $(el); const sel = new Set(multi ? [] : [0]);
+  items.forEach((t, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = t; b.setAttribute('aria-pressed', sel.has(i));
+    b.onclick = () => { if (multi) { sel.has(i) ? sel.delete(i) : sel.add(i); } else { sel.clear(); sel.add(i); } [...box.children].forEach((c, k) => c.setAttribute('aria-pressed', sel.has(k))); };
+    box.append(b); });
+  return sel;
+}
+const lv = chips('lv', ['A1', 'A2', 'B1', 'B2', 'تحضير Goethe'], true);
+chips('kind', ['دايرة كلام', 'حصة قواعد', 'كورس كامل']);
+chips('cert', ['C1', 'C2', 'لغة أم', 'غير كده']);
+$('apply').onclick = () => {
+  if (!$('tname').value.trim()) { toast('اكتب اسمك الأول'); $('tname').focus(); return; }
+  if (!lv.size) { toast('اختار مستوى واحد على الأقل'); return; }
+  toast('طلبك اتبعت. هنرد عليك في خلال 3 أيام.');
+};
+
+const learners = [
+  { n: 'يوسف', c: '#4B3FD8', errs: [['السن بـ haben', 'ich habe 20 Jahre', 5], ['نطق ü', 'müde → mude', 3]] },
+  { n: 'منى', c: '#B4380B', errs: [['مكان الفعل (V2)', 'Heute ich gehe', 4]] },
+  { n: 'كريم', c: '#0B6B52', errs: [['مكان الفعل (V2)', 'Morgen ich habe Zeit', 3], ['der/die/das', 'die Kaffee', 2]] },
+  { n: 'نور', c: '#A9530A', errs: [['مكان الفعل (V2)', 'Dann wir essen', 2]] }
+];
+learners.forEach((l) => {
+  const d = document.createElement('div'); d.className = 'card who';
+  d.innerHTML = `<span class="av" style="background:${l.c}">${l.n[0]}</span><div style="flex:1;min-width:0"><b>${l.n}</b>${l.errs.map(([k, ex, n]) => `<div class="err"><span>${k}<br><span class="de" dir="ltr" lang="de" style="color:var(--muted)">${ex}</span></span><span class="cnt">${n} مرات</span></div>`).join('')}</div>`;
+  $('learners').append(d);
+});
+
+const queue = [
+  { s: 'Ich bin müde.', fix: 'Ich habe müde.', note: 'Papo AI صحّح جملة صح، والطالب اعترض.' },
+  { s: 'Ich wohne in Kairo.', fix: 'Ich wohne im Kairo.', note: 'تصحيح ممكن يكون غلط في حرف الجر.' }
+];
+function renderQueue() {
+  $('queue').innerHTML = ''; $('qcount').textContent = queue.length;
+  if (!queue.length) { $('queue').innerHTML = '<div class="card" style="color:var(--muted)">مفيش تصحيحات مستنياك.</div>'; return; }
+  queue.forEach((q, i) => {
+    const d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = `<div style="font-size:14px;color:var(--muted)">${q.note}</div>
+      <div class="err"><span>الطالب كتب</span><span class="de" dir="ltr" lang="de"><b>${q.s}</b></span></div>
+      <div class="err"><span>Papo AI صحّحها</span><span class="de" dir="ltr" lang="de"><b>${q.fix}</b></span></div>
+      <div class="row2" style="margin-top:8px"><button class="b bs sm" style="flex:1">التصحيح غلط</button><button class="b bs sm" style="flex:1">التصحيح صح</button></div>`;
+    const [no, yes] = d.querySelectorAll('button');
+    no.onclick = () => { queue.splice(i, 1); renderQueue(); toast('اتلغى التصحيح، والطالب هيوصله إن جملته كانت صح'); };
+    yes.onclick = () => { queue.splice(i, 1); renderQueue(); toast('التصحيح اتأكد'); };
+    $('queue').append(d);
+  });
+}
+renderQueue();
+$('after').onclick = () => toast('اختار غلطة لكل طالب، وهتدخل مراجعته مع Papo AI');
+
+function show(v) {
+  const board = v === 'board';
+  $('v-join').hidden = board; $('v-board').hidden = !board;
+  $('t-join').setAttribute('aria-selected', !board); $('t-board').setAttribute('aria-selected', board);
+  $('ttl').textContent = board ? 'لوحة المدرّس' : 'إنت مدرّس ألماني؟';
+}
+$('t-join').onclick = () => { location.hash = 'join'; };
+$('t-board').onclick = () => { location.hash = 'board'; };
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

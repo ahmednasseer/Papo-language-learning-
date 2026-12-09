@@ -1,0 +1,31 @@
+{
+  "name": "papo-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Papo backend on AWS serverless free tier (ADR-0006, ADR-0007).",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "synth": "cdk synth",
+    "deploy:dev": "cdk deploy PapoDev --context env=dev",
+    "deploy:prod": "cdk deploy PapoProd --context env=prod"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1178.0",
+    "@aws-sdk/client-dynamodb": "^3.700.0",
+    "@aws-sdk/client-ssm": "^3.1178.0",
+    "@aws-sdk/lib-dynamodb": "^3.700.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.145",
+    "@types/node": "^22.10.0",
+    "aws-cdk": "^2.170.0",
+    "aws-cdk-lib": "^2.170.0",
+    "constructs": "^10.4.0",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

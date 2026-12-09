@@ -1,0 +1,14 @@
+{
+  "app": "npx tsx bin/papo.ts",
+  "context": {
+    "region": "eu-central-1",
+    "firebaseProjectId": "papo-7acc7",
+    "budgetEmail": "REPLACE_WITH_OWNER_EMAIL",
+    "aiEnabled": "true",
+    "aiProvider": "groq",
+    "aiDailyTurns": 20,
+    "aiGlobalDailyTurns": 2000,
+    "androidPackage": "app.papo",
+    "minSupportedBuild": 1
+  }
+}

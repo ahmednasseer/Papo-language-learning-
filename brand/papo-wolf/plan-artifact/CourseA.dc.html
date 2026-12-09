@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Papo — خطة التعلم: الرسم</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4B3FD8}a:hover{color:#2E2690}
+.ls{background:#fff;border:2px solid #E3DEF0;border-bottom-width:5px;border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:64px 1fr 300px;gap:18px;font-size:15px;line-height:1.6}
+.num{width:56px;height:56px;border-radius:16px;background:#4B3FD8;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ls h3{margin:0 0 4px;font-size:20px}
+.ls ol{margin:0;padding-inline-start:20px}
+.side{background:#F1EEFA;border-radius:14px;padding:12px 14px;color:#2E2690;font-size:14px;display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div dir="rtl" style="width:1440px;height:2000px;box-sizing:border-box;padding:56px 64px;background:#FFFBF5;font-family:Rubik,sans-serif;color:#1E1B2E;display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0;font-size:40px;font-weight:800">6أ. خطة التعلم: الرسم (الدروس 1–7)</h1>
+<p style="margin:0;font-size:17px;color:#5E5A6E;line-height:1.6">كل درس: الهدف، وتدوس فين بالظبط، وتمرين، وإمتى يبقى خلص. بعد كل درس ابعتلي صورة شاشة أو فيديو 10 ثواني، وأنا براجع. لو حاجة في الواجهة مش لاقيها، ابعتلي صورة الشاشة وأنا أوريك مكانها.</p>
+
+<div class="ls"><div class="num">1</div><div><h3>جولة في Rive (يوم 1)</h3><ol>
+<li>افتح rive.app واعمل حساب، وبعدين <b>New File</b>.</li>
+<li>من أداة الـ <b>Artboard</b> في شريط الأدوات فوق، ارسم مربع، ومن الـ <b>Inspector</b> على اليمين خلّي مقاسه 512×512 وسمّيه <span dir="ltr">Papo</span>.</li>
+<li>اتعرف على الأجزاء: <b>Hierarchy</b> على الشمال (ترتيب الطبقات)، و<b>Inspector</b> على اليمين (خصايص اللي مختاره)، و<b>Design / Animate</b> فوق على اليمين (وضع الرسم ووضع التحريك).</li>
+<li>جرّب الزوم بعجلة الماوس، والتحريك في الشاشة بمسطرة المسافة (Space) وانت ساحب.</li>
+</ol></div><div class="side"><b>تمرين:</b> 3 Artboards فاضيين بأسماء مختلفة.<b>خلص لما:</b> تعرف تروح وتيجي بين Design وAnimate من غير ما تدوّر.</div></div>
+
+<div class="ls"><div class="num">2</div><div><h3>الأشكال والقلم (Pen)</h3><ol>
+<li>أداة الـ <b>Ellipse</b>: اسحب وانت ضاغط Shift علشان دايرة مظبوطة.</li>
+<li>أداة الـ <b>Pen</b>: كل ضغطة نقطة، واسحب علشان تعمل منحنى. اضغط على النقطة الأولى علشان تقفل الشكل.</li>
+<li>دبل كليك على أي شكل علشان تعدّل نقطه، وجرّب أنواع النقط من الـ Inspector (مستقيمة، ومتناظرة، ومنفصلة).</li>
+<li>أي دايرة عايز تعدّل شكلها: كليك يمين ← <b>Convert to Custom Path</b>.</li>
+</ol></div><div class="side"><b>تمرين:</b> ارسم نقطة مية، وقلب، وودن مثلثة بالـ Pen.<b>خلص لما:</b> المنحنيات ناعمة ومفيش «كسرة» في أي نقطة.</div></div>
+
+<div class="ls"><div class="num">3</div><div><h3>اللون والتظليل بتلات درجات</h3><ol>
+<li>من الـ Inspector ← <b>Fill</b>: حط اللون الأساسي من لوحة الألوان في البريف.</li>
+<li>ارسم شكل الضل (هلال على اليمين وتحت) بلون أغمق من نفس العيلة، واللمعة (بيضاوي صغير فوق على الشمال) بلون أفتح.</li>
+<li>علشان الضل ما يخرجش برا الجسم: اختار الضل ← <b>Clipping</b> في الـ Inspector ← اختار الجسم كشكل القص.</li>
+<li>من غير Stroke خالص. الحدود من فرق الألوان.</li>
+</ol></div><div class="side"><b>تمرين:</b> كورة بنفسجي بتلات درجات وضل على الأرض.<b>خلص لما:</b> تبان مدوّرة وضوءها جاي من فوق على الشمال.</div></div>
+
+<div class="ls"><div class="num">4</div><div><h3>تركيب الراس والوش من القطع</h3><ol>
+<li>حوّل صورة القطع لـ SVG على vectorizer.ai، واسحب الملف جوه Rive.</li>
+<li>حط الصورة الأم تحت كمرجع شفاف، وركّب كل قطعة مكانها عليها.</li>
+<li>كل عين جروب (<span dir="ltr">Ctrl/Cmd + G</span>) اسمه EyeL فيه: Iris وShine1 وShine2 وLid، والأسماء من لوحة 5 بالظبط.</li>
+<li>الودن الشمال والودن اليمين كل واحدة جروب لوحدها (EarL وEarR)، والأنف والبق قطع منفصلة.</li>
+</ol></div><div class="side"><b>تمرين:</b> الراس كاملة بالودان والعيون والأنف والبق.<b>خلص لما:</b> تعدّي اختبار 48px من البريف.</div></div>
+
+<div class="ls"><div class="num">5</div><div><h3>تركيب الجسم ولوحة الدوران</h3><ol>
+<li>ركّب الهودي والدراعين والرجلين والديل وفرو الصدر من القطع على الصورة الأم.</li>
+<li>اعمل 3 Artboards تانيين للمرجع: <span dir="ltr">Turn_Front</span> و<span dir="ltr">Turn_34</span> و<span dir="ltr">Turn_Side</span>، وحط فيهم صورة الدوران كمرجع (لما نحتاج Papo من جنب).</li>
+<li>خليهم جنب بعض على نفس الخطوط الأفقية: الراس والكتف والرجلين على نفس الارتفاع.</li>
+</ol></div><div class="side"><b>تمرين:</b> لوحة الدوران كاملة.<b>خلص لما:</b> الأحجام ثابتة في الزوايا التلاتة.</div></div>
+
+<div class="ls"><div class="num">6</div><div><h3>الترتيب ونقط الدوران (Origins)</h3><ol>
+<li>رتّب الـ Hierarchy زي الشجرة في لوحة 5 بالظبط، وكل الأسماء إنجليزي.</li>
+<li>كل جزء بيلف لازم نقطة دورانه تبقى في المفصل: الراس عند الرقبة، والودن عند قاعدتها، والدراع عند الكتف، والديل عند أوله. من الـ Inspector حرّك الـ <b>Origin</b> للمكان ده (ولو مش لاقيه ابعتلي صورة).</li>
+<li>جرّب تلف كل جزء بالـ Rotate وشوف إنه بيلف من مفصله.</li>
+</ol></div><div class="side"><b>تمرين:</b> لف الراس 15° والودن 30°.<b>خلص لما:</b> مفيش جزء بيتفصل عن الجسم وهو بيلف.</div></div>
+
+<div class="ls"><div class="num">7</div><div><h3>مراجعة الجاذبية (Appeal)</h3><ol>
+<li>اعمل الاختبارات الأربعة من البريف: الضل، و48px، والإحساس، والتلات ثواني.</li>
+<li>دوّر على «التماس»: خطين بيلمسوا بعض من غير ما يتداخلوا بيبانوا غلط، فإما يتداخلوا بوضوح أو يبعدوا.</li>
+<li>خط الحركة: الجسم مايل لقدام شوية؟ الراس والودان أكبر من الجسم؟ العيون فيها لمعتين؟</li>
+</ol></div><div class="side"><b>تمرين:</b> ابعتلي Papo مع نسخة سودا منه ونسخة 48px.<b>خلص لما:</b> أنا وانت نوافق على الشكل، وبعدها بس نبدأ تحريك.</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

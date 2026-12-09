@@ -1,0 +1,13 @@
+{
+  "name": "Papo",
+  "avoid": ["Make Star", "MakeStar", "نوفا", "Nova"],
+  "domains": [],
+  "colors": ["#7B5CFF", "#FF5FA2", "#FF4D8D", "#B79CFF", "#9B7BFF", "#9B85FF"],
+  "palette": {
+    "primary": "#4B3FD8", "primary-dark": "#2E2690", "primary-soft": "#8B80F0",
+    "accent": "#F28C28", "accent-deep": "#E8590C", "gold": "#F5B83D",
+    "ink": "#1E1B2E", "night": "#120F1C", "night-2": "#1F1B2E", "night-3": "#2A2640",
+    "cream": "#FFFBF5", "muted": "#5E5A6E", "border": "#ECE7F3", "success": "#10B981"
+  },
+  "font": "Rubik"
+}

@@ -1,0 +1,13 @@
+feature,area,priority,original,clone,notes
+Voice-first call screen with animated tutor,call,must,yes,no,Papo character instead of their orb
+Pull-up transcript of the call,call,must,yes,no,
+Translate and listen on each AI line,call,must,yes,no,«سرعة كلام Papo AI»
+Speed controls (slower / again / show text / translate),call,must,no,no,ours: «سرعة كلام Papo AI»
+Mark lines that have a mistake,call,should,yes,no,quiet marker only; no rewrite mid-call
+Live style suggestions mid-call,call,skip,yes,skip,conflicts «Papo AI ما بيقاطعش» and «نصحّح الغلط بس»
+Plan of chapters with objectives,plan,must,yes,no,situations from «مواقف العرب في ألمانيا»
+Situation cards,plan,must,yes,no,
+Goal and success conditions before a call,plan,must,no,no,ours
+After-call top 3 mistakes review,review,must,no,no,ours: self-correct first then rule in Arabic
+Progress bento (level / new words / chapters),progress,should,yes,no,no big streak number
+Voice vocab review card,practice,could,yes,no,lives in تدريب tab already

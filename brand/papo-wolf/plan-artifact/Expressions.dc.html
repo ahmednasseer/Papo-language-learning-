@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Papo — الوشوش العشرين</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4B3FD8}a:hover{color:#2E2690}
+.cell{background:#fff;border:2px solid #E3DEF0;border-bottom-width:5px;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55}
+.cell b.n{font-size:18px}
+.k{color:#5E5A6E}
+</style>
+</helmet>
+<div dir="rtl" style="width:1800px;height:1760px;box-sizing:border-box;padding:56px 64px;background:#F7F3EC;font-family:Rubik,sans-serif;color:#1E1B2E;display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:0;font-size:40px;font-weight:800">3. الوشوش العشرين (Expression sheet)</h1>
+<p style="margin:0;font-size:17px;color:#5E5A6E;line-height:1.6">الرقم = قيمة <span dir="ltr">mood</span> في ملف Rive، والاسم الإنجليزي = الاسم اللي في الكود. القاعدة الذهبية: الإحساس بيتقري من <b>الودان والجفن والحاجب</b> الأول، وبعدين البق، وبعدين وقفة الجسم. كل وش لازم يتفهم لو غطيت البق. المرجع المرسوم: لوحة 2.</p>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+<sc-for list="{{ moods }}" as="m" hint-placeholder-count="20">
+<div class="cell">
+<div style="display:flex;align-items:center;gap:12px">
+<svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="{{ m.ar }}">
+<path d="M14 40L18 2L42 22ZM86 40L82 2L58 22Z" fill="#8085DD"/><path d="M20 30L22 12L34 24ZM80 30L78 12L66 24Z" fill="#FFF4E2"/>
+<path d="M50 14C78 14 90 32 90 52C90 74 72 90 50 90C28 90 10 74 10 52C10 32 22 14 50 14Z" fill="#8085DD"/>
+<ellipse cx="50" cy="54" rx="31" ry="24" fill="#FFF3E0"/>
+<path d="{{ m.fill }}" fill="#2E2690"/>
+<path d="{{ m.line }}" fill="none" stroke="#2E2690" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="{{ m.brow }}" fill="none" stroke="#4B3FD8" stroke-width="3.4" stroke-linecap="round"/>
+<ellipse cx="50" cy="59" rx="5" ry="3.5" fill="#3B1C7A"/>
+<path d="{{ m.mouth }}" fill="#7A2A08"/>
+<path d="{{ m.fx }}" fill="{{ m.fxc }}"/>
+<path d="{{ m.fxl }}" fill="none" stroke="{{ m.fxc }}" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
+<div style="display:flex;flex-direction:column;gap:2px"><b class="n">{{ m.ar }}</b><span class="k" dir="ltr" style="text-align:right">{{ m.id }} · {{ m.en }}</span></div>
+</div>
+<div><span class="k">العين والجفن:</span> {{ m.eye }}</div>
+<div><span class="k">البق:</span> {{ m.bk }}</div>
+<div><span class="k">الجسم:</span> {{ m.body }}</div>
+<div><span class="k">إمتى:</span> {{ m.use }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1800,"height":1760}}'>
+class Component extends DCLogic {
+renderVals() {
+const E = (cx, cy, rx, ry) => 'M' + (cx - rx) + ' ' + cy + 'a' + rx + ' ' + ry + ' 0 1 0 ' + (2 * rx) + ' 0a' + rx + ' ' + ry + ' 0 1 0 ' + (-2 * rx) + ' 0Z';
+const two = (rx, ry, dy) => E(40, 50 + (dy || 0), rx, ry) + E(60, 50 + (dy || 0), rx, ry);
+const closedUp = 'M34 52Q40 45 46 52M54 52Q60 45 66 52';
+const flat = 'M34 51H46M54 51H66';
+const bkClosed = 'M44 60Q50 55 56 60Q55 68 50 71Q50 65 44 63Z';
+const bkOpen = 'M43 59Q50 54 57 59Q56 64 50 65Q46 64 43 59Z';
+const mOpen = 'M44 64Q50 76 56 64Q50 67 44 64Z';
+const mWide = 'M42 63Q50 82 58 63Q50 67 42 63Z';
+const mO = E(50, 68, 4, 5);
+const brN = 'M33 40Q40 37 46 40M54 40Q60 37 67 40';
+const brUp = 'M33 36Q40 32 46 36M54 36Q60 32 67 36';
+const brSad = 'M33 41L45 36M55 36L67 41';
+const brMad = 'M34 36L46 42M54 42L66 36';
+const heart = (x, y, s) => 'M' + x + ' ' + (y + s) + 'C' + (x - 2 * s) + ' ' + (y - 0.2 * s) + ' ' + (x - s) + ' ' + (y - 1.4 * s) + ' ' + x + ' ' + (y - 0.5 * s) + 'C' + (x + s) + ' ' + (y - 1.4 * s) + ' ' + (x + 2 * s) + ' ' + (y - 0.2 * s) + ' ' + x + ' ' + (y + s) + 'Z';
+const m = (id, en, ar, o) => Object.assign({ id: id, en: en, ar: ar, fill: '', line: '', brow: brN, beak: bkClosed, mouth: '', fx: '', fxl: '', fxc: '#F28C28' }, o);
+const moods = [
+m(0, 'idle', 'هادي', { fill: two(5, 7), eye: 'مفتوحة عادي، الجفن فوق القزحية بشعرة، رمش كل 3–5 ثواني.', bk: 'مقفول.', body: 'تنفس خفيف، الراس بتتمايل 2°.', use: 'الوضع الأساسي في كل شاشة.' }),
+m(1, 'happy', 'فرحان', { line: closedUp, brow: brUp, beak: bkOpen, mouth: mOpen, eye: 'هلالين لفوق (العين بتضحك).', bk: 'مفتوح بابتسامة.', body: 'نطة صغيرة وإيدين لفوق شوية والودان تقف.', use: 'إجابة صح، ودخول الدرس.' }),
+m(2, 'sad', 'زعلان', { fill: two(4.5, 6, 2), brow: brSad, eye: 'أصغر وواطية، الجفن نازل نص.', bk: 'مقفول ومايل لتحت.', body: 'الكتاف نازلة والودان نايمة.', use: 'المتعلم بيحكي حاجة وحشة في Papo AI.' }),
+m(3, 'think', 'بيفكر', { fill: E(40, 50, 5, 7) + E(60, 49, 5, 4), brow: 'M33 41Q40 39 46 41M54 34Q60 31 67 35', fx: E(80, 22, 3, 3) + E(86, 14, 4, 4), fxc: '#C9C3F5', eye: 'عين مفتوحة وعين مزنّقة، والبص لفوق.', bk: 'مقفول ومزقوق لجنب.', body: 'إيد على الدقن.', use: 'وقت كتابة الإجابة، والـ AI بيفكر.' }),
+m(4, 'celebrate', 'بيحتفل', { line: closedUp, brow: brUp, beak: bkOpen, mouth: mWide, fx: 'M14 14h5v5h-5zM82 10h5v5h-5zM86 70h4v4h-4zM10 66h4v4h-4z', eye: 'مقفولة من الفرحة.', bk: 'مفتوح على آخره.', body: 'نطة عالية، الإيدين لفوق، الودان واقفة.', use: 'نهاية الدرس، والمحطات.' }),
+m(5, 'wave', 'بيسلّم', { fill: two(5, 7), brow: brUp, beak: bkOpen, mouth: mOpen, fxl: 'M84 40Q92 34 90 24M88 50Q98 44 97 32', fxc: '#6A5CF0', eye: 'مفتوحة ولامعة.', bk: 'بيقول «أهلًا».', body: 'إيد بتهز يمين وشمال 3 مرات.', use: 'فتح Papo AI، وأول التطبيق.' }),
+m(6, 'shy', 'مكسوف', { fill: two(4.5, 5, 4), brow: 'M34 40Q40 38 46 41M54 41Q60 38 66 40', fx: E(28, 64, 7, 4) + E(72, 64, 7, 4), fxc: '#FFB35C', eye: 'بتبص لتحت ولجنب.', bk: 'مقفول صغير.', body: 'إيد ورا الراس، والجسم بيتلوى.', use: 'لما المتعلم يمدحه.' }),
+m(7, 'sleep', 'نايم', { line: flat, brow: 'M34 43Q40 42 46 43M54 43Q60 42 66 43', fxl: 'M74 16h8l-8 8h8M86 6h6l-6 6h6', fxc: '#5E5A6E', eye: 'خطين مقفولين.', bk: 'مقفول.', body: 'تنفس بطيء كبير، والراس مايلة.', use: 'وضع الويدجت بالليل (من غير ذنب).' }),
+m(8, 'listen', 'بيسمع', { fill: E(42, 47, 5, 7) + E(62, 47, 5, 7), brow: brUp, fxl: 'M86 44Q92 50 86 56M91 39Q100 50 91 61', fxc: '#4B3FD8', eye: 'بتبص لفوق لجنب كأنه بيركّز.', bk: 'مقفول.', body: 'الراس مايلة ناحية الصوت.', use: 'وانت بتسجّل صوتك.' }),
+m(9, 'laugh', 'بيضحك', { line: 'M35 47L44 51L35 55M65 47L56 51L65 55', brow: brUp, beak: bkOpen, mouth: mWide, eye: 'علامة > < من الضحك.', bk: 'مفتوح على آخره.', body: 'بيتهز لقدام ولورا.', use: 'Papo AI بيضحك على نكتة.' }),
+m(10, 'dance', 'بيرقص', { line: closedUp, brow: brUp, beak: bkOpen, mouth: mOpen, fx: E(84, 30, 3, 2.4) + E(16, 34, 3, 2.4), fxl: 'M87 30V18L92 16M19 34V22', fxc: '#4B3FD8', eye: 'مقفولة ومستمتع.', bk: 'مبتسم.', body: 'لوب رقص 2 ثانية: يمين شمال ونطة.', use: 'سلسلة 7 أيام، وأحداث.' }),
+m(11, 'proud', 'فخور', { fill: 'M35 50h10a5 4 0 0 1-10 0zM55 50h10a5 4 0 0 1-10 0z', brow: brUp, beak: bkOpen, mouth: mOpen, eye: 'نص مقفولة لفوق (رضا).', bk: 'ابتسامة واثقة.', body: 'صدر لقدام وإيدين على الوسط.', use: '«بقيت تقدر»، ولقب اليوم.' }),
+m(12, 'love', 'بيحب', { fill: heart(40, 50, 6) + heart(60, 50, 6), brow: brUp, beak: bkOpen, mouth: mOpen, fx: heart(82, 20, 4), fxc: '#C2410C', eye: 'قلوب.', bk: 'مبتسم.', body: 'بيتمايل والقلوب طالعة.', use: 'المتعلم بيقول كلام حلو لـ Papo.' }),
+m(13, 'wow', 'متفاجئ', { fill: E(40, 49, 7, 9) + E(60, 49, 7, 9), brow: 'M33 34Q40 29 46 34M54 34Q60 29 67 34', beak: bkOpen, mouth: mO, eye: 'كبيرة جدًا، والقزحية صغرت.', bk: 'مفتوح دايرة.', body: 'يتنفض لورا والودان تقف.', use: 'رجوع بعد غياب، ونتيجة كبيرة.' }),
+m(14, 'cry', 'بيعيط', { fill: two(4.5, 6, 2), brow: brSad, beak: bkOpen, mouth: mOpen, fx: 'M36 60q-3 8 0 12q3-4 0-12zM64 60q-3 8 0 12q3-4 0-12z', fxc: '#3B82F6', eye: 'مليانة دموع ولامعة.', bk: 'بيرتعش.', body: 'كتاف بتتهز.', use: 'بيعيط مع المتعلم في موقف صعب، مش عليه.' }),
+m(15, 'angry', 'متنرفز هزار', { fill: two(5, 6, 1), brow: brMad, fx: E(16, 20, 5, 4) + E(84, 20, 5, 4), fxc: '#C9C3F5', eye: 'الجفن مكشّر من فوق.', bk: 'مزموم.', body: 'بيخبط رجله مرتين، والودان تقف.', use: 'نفس الغلطة للمرة الخامسة (هزار، مش لوم).' }),
+m(16, 'sleepy', 'نعسان', { fill: 'M35 51h10a5 3 0 0 1-10 0zM55 51h10a5 3 0 0 1-10 0z', brow: 'M34 43Q40 42 46 43M54 43Q60 42 66 43', beak: bkOpen, mouth: mO, eye: 'نص مقفولة لتحت.', bk: 'بيتاوب.', body: 'بيترنح ببطء.', use: 'درس متأخر بالليل.' }),
+m(17, 'hug', 'بيحضن', { line: closedUp, brow: brUp, beak: bkOpen, mouth: mOpen, fxl: 'M14 60Q6 78 26 84M86 60Q94 78 74 84', fxc: '#3E33B8', eye: 'مقفولة من الدفا.', bk: 'مبتسم.', body: 'الإيدين بيلفوا قدام وبيضغط على الشاشة.', use: 'رجعت يا أحمد.' }),
+m(18, 'comfort', 'بيواسي', { fill: two(5, 6, 1), brow: 'M34 40L45 37M55 37L66 40', beak: bkOpen, mouth: mOpen, fx: heart(80, 22, 3.5), fxc: '#F28C28', eye: 'دافية ونص نازلة.', bk: 'ابتسامة صغيرة.', body: 'إيد على كتف المتعلم (ناحية الشاشة).', use: 'بعد غلط كتير، وقبل تمرين الكلام.' }),
+m(19, 'oops', 'غلط وبيضحك', { fill: E(40, 50, 5, 7), line: 'M55 51Q60 47 65 51', brow: brUp, beak: bkOpen, mouth: mOpen, fx: 'M76 28q-4 7 0 10q4-3 0-10z', fxc: '#3B82F6', eye: 'غمزة.', bk: 'بيطلّع لسانه شوية.', body: 'بيحك راسه بإيده.', use: 'Papo نفسه غلط في نطق كلمة.' })
+];
+return { moods: moods };
+}
+}
+</script>
+</body>
+</html>

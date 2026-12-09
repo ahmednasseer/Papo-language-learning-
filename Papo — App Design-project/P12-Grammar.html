@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papo · درس القواعد وقواعدي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+/* Papo app screen (390×844): grammar card lesson for «sein» + «قواعدي» list. Light app look, colors from «أدوار الألوان». */
+:root{--brand:#4B3FD8;--brand-d:#2E2690;--ink:#1E1B2E;--muted:#5E5A6E;--line:#ECE7F3;--soft:#F1EEFA;--ok:#0F7B5F;--ok-bg:#D5F2E8;--bad:#C2410C;--bad-bg:#FFE4D6;--bg:#FFFBF5;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.6 Rubik,system-ui,sans-serif}
+.app{max-width:390px;height:100%;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.x{width:48px;height:48px;border:0;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;text-decoration:none}
+.x svg,.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar{flex:1;height:14px;border-radius:7px;background:#E9E6EF;overflow:hidden;display:flex}
+.bar span{background:var(--brand);border-radius:7px;transition:width .3s}
+.body{flex:1;overflow:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font:700 22px/1.4 Rubik,sans-serif;text-wrap:balance}
+.step{font:600 14px Rubik,sans-serif;color:var(--brand)}
+.de{direction:ltr;text-align:left;unicode-bidi:isolate}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.say{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:2px solid var(--line);border-radius:16px;background:#fff;padding:8px 14px;cursor:pointer;font:500 18px Rubik,sans-serif;color:var(--ink)}
+.say mark{background:#FFE9A8;color:var(--ink);border-radius:4px;padding:0 3px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td{padding:8px 6px;border-bottom:1px solid var(--line)}
+td.de b{color:var(--brand)}
+.note{background:#FFF4E8;border-radius:16px;padding:12px 14px;color:#5A2E06;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{min-height:56px;border-radius:16px;border:2px solid var(--line);background:#fff;font:500 18px Rubik,sans-serif;color:var(--ink);cursor:pointer;padding:0 16px;text-align:right;box-shadow:0 3px 0 var(--line)}
+.opt.on{border-color:var(--brand);background:var(--soft);box-shadow:0 3px 0 #C9C3F5}
+.opt:focus-visible,.b:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input.t{width:100%;height:56px;border-radius:16px;border:2px solid #E3DEF0;background:#fff;padding:0 14px;font:500 19px Rubik,sans-serif;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
+.chip{min-height:48px;padding:0 16px;border-radius:14px;border:2px solid #E3DEF0;background:#fff;font:600 18px Rubik,sans-serif;cursor:pointer;box-shadow:0 3px 0 #E3DEF0}
+.chip[disabled]{opacity:.3;cursor:default}
+.answer{min-height:64px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;direction:ltr;align-content:flex-start}
+.foot{padding:12px 16px 20px}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:16px;border:0;font:700 17px Rubik,sans-serif;cursor:pointer;text-decoration:none}
+.bp{background:var(--brand);color:#fff;box-shadow:0 4px 0 var(--brand-d)}
+.bp:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-d)}
+.bp[disabled]{background:#E9E6EF;color:var(--muted);box-shadow:none;cursor:default}
+.bs{background:#fff;color:#3A30B0;border:2px solid #E3DEF0;box-shadow:0 4px 0 #E3DEF0}
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:18px 16px 22px;border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:8px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet .h{display:flex;align-items:center;gap:10px;font:800 20px Rubik,sans-serif}
+.mk{width:34px;height:34px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:800 19px Rubik,sans-serif;flex:none}
+.why{background:#fff;border-radius:14px;padding:10px 12px;color:#3F3B52;font-size:16px}
+.parts{display:flex;gap:6px;margin-top:8px}
+.parts span{flex:1;text-align:center;font:600 14px Rubik,sans-serif;padding:6px 0;border-radius:8px;background:#E9E6EF;color:var(--muted)}
+.parts span.d{background:var(--ok-bg);color:#0B5A45}
+.parts span.h{background:var(--soft);color:#3A30B0}
+.tag{font:600 14px Rubik,sans-serif;padding:4px 10px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content; };
+const speak = (txt, slow) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'de-DE'; u.rate = slow ? .6 : .9; speechSynthesis.speak(u); } catch (e) {} };
+const norm = (s) => s.toLowerCase().replace(/[.,!?]/g, '').replace(/ae/g, 'ä').replace(/\s+/g, ' ').trim();
+const de = (s) => `<span class="de" dir="ltr" lang="de">${s}</span>`;
+const ICON_X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ICON_SPK = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg>';
+
+// «شكل درس القواعد»: intro → rule → comprehension → guided production (ladder, «سلّم المهارة الجديدة») → free production → mixed check
+const steps = [
+  { kind: 'intro' },
+  { kind: 'rule' },
+  { kind: 'choice', label: 'فهم', q: `${de('<b>Wir sind</b> in Berlin.')}<br>مين اللي في برلين؟`, opts: ['أنا', 'إحنا', 'هم'], ok: 1,
+    hint: 'بص على الفعل: sind بييجي مع wir أو sie.', why: 'wir sind = إحنا نكون. الفعل بيقولك مين الفاعل.', tip: 'لما تشوف sind، دوّر على wir أو sie قبله.' },
+  { kind: 'choice', label: 'فهم', q: `${de('<b>Bist</b> du müde?')}<br>السؤال ده لمين؟`, opts: ['لواحد بتكلمه', 'لنفسي', 'لمجموعة'], ok: 0,
+    hint: 'bist بييجي مع حاجة واحدة بس في الجدول.', why: 'du bist = إنت تكون. بنستخدمها مع شخص واحد بنكلمه.', tip: 'bist = du دايماً.' },
+  { kind: 'choice', label: 'اختار', q: `كمّل: ${de('Du ___ nett.')}`, opts: ['bin', 'bist', 'ist'], ok: 1, de: true,
+    hint: 'الفاعل هنا du. شوف الجدول.', why: 'du بتاخد bist.', tip: 'اربط كل ضمير بفعله: ich bin، du bist.' },
+  { kind: 'type', label: 'اكتب', q: `اكتب الفعل الناقص: ${de('Er ___ Lehrer.')}`, ans: ['ist'],
+    hint: 'er = هو. دوّر عليه في الجدول، فعله 3 حروف.', why: 'er / sie / es بياخدوا ist.', tip: 'er، sie، es كلهم ist.' },
+  { kind: 'order', label: 'رتّب', q: 'رتّب الجملة: «أنا تعبان»', words: ['müde', 'Ich', 'bin'], ans: 'Ich bin müde',
+    hint: 'في الألماني الفعل بييجي تاني كلمة.', why: 'الفاعل الأول، وبعده الفعل، وبعده الباقي: Ich bin müde.', tip: 'لو الجملة تقيلة، ابدأ بالفاعل وبعده bin.' },
+  { kind: 'type', label: 'قولها بنفسك', q: 'ترجم: «أنا من مصر»', ans: ['ich bin aus ägypten', 'ich bin aus aegypten'],
+    hint: 'ابدأ بـ Ich bin… ومن = aus.', why: 'Ich bin aus Ägypten. في العربي مفيش فعل، في الألماني لازم bin.', tip: 'ما تنساش bin حتى لو العربي ما فيهوش فعل.' },
+  { kind: 'choice', label: 'مراجعة مخلوطة', q: `كمّل: ${de('___ Kaffee ist heiß.')}`, opts: ['Der', 'Die', 'Das'], ok: 0, de: true,
+    hint: 'افتكر الكلمة من الوحدة 1: قهوة مذكرة.', why: 'der Kaffee، مذكر.', tip: 'احفظ الكلمة دايماً مع أداتها.' },
+  { kind: 'done' }
+];
+
+let st = { i: 0, sel: -1, typed: '', placed: [], fb: null, hinted: {}, mine: location.hash === '#mine' };
+
+function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  if (st.mine) return renderMine(app);
+  const s = steps[st.i], total = steps.length - 1;
+  const top = $(`<div class="top"><a class="x" href="P2-Learn.dc.html" aria-label="اقفل الدرس">${ICON_X}</a><div class="bar" role="progressbar" aria-valuenow="${st.i}" aria-valuemax="${total}"><span style="width:${Math.round(st.i / total * 100)}%"></span></div></div>`);
+  app.append(top);
+  const body = document.createElement('div'); body.className = 'body'; app.append(body);
+  const foot = document.createElement('div'); foot.className = 'foot'; app.append(foot);
+
+  if (s.kind === 'intro') {
+    body.append($(`<div class="step">درس قواعد · فعل ${de('sein')}</div><h1>اسمع الجمل دي. خد بالك من الكلمة المميزة.</h1>`));
+    [['Ich <mark>bin</mark> Karim.', 'Ich bin Karim.', 'أنا كريم.'], ['<mark>Bist</mark> du müde?', 'Bist du müde?', 'إنت تعبان؟'], ['Lina <mark>ist</mark> Ärztin.', 'Lina ist Ärztin.', 'لينا دكتورة.']].forEach(([h, t, ar]) => {
+      const b = $(`<button class="say">${ICON_SPK}<span style="flex:1;display:flex;flex-direction:column;align-items:flex-start"><span class="de" dir="ltr" lang="de">${h}</span><span style="font-size:15px;color:var(--muted)">${ar}</span></span></button>`);
+      b.firstElementChild.onclick = () => speak(t); body.append(b);
+    });
+    foot.append(btn('فهمت، كمّل', next));
+  } else if (s.kind === 'rule') {
+    body.append($(`<div class="step">القاعدة</div><h1>${de('sein')} يعني «يكون»</h1>
+      <div class="card"><table>${[['ich <b>bin</b>', 'أنا'], ['du <b>bist</b>', 'إنت / إنتي'], ['er / sie / es <b>ist</b>', 'هو / هي'], ['wir <b>sind</b>', 'إحنا'], ['ihr <b>seid</b>', 'إنتوا'], ['sie / Sie <b>sind</b>', 'هم / حضرتك']].map(([d, a]) => `<tr><td class="de" dir="ltr" lang="de">${d}</td><td>${a}</td></tr>`).join('')}</table></div>
+      <div class="note"><b>الفرق عن العربي:</b> بنقول «أنا تعبان» من غير فعل. في الألماني لازم الفعل: ${de('Ich <b>bin</b> müde')}، مش ${de('Ich müde')}.</div>`));
+    foot.append(btn('يلا نتمرن', next));
+  } else if (s.kind === 'done') {
+    body.append($(`<div style="height:24px"></div><h1 style="text-align:center;color:#3A30B0;font-size:28px">خلصت درس القواعد!</h1>
+      <div class="card" style="background:var(--soft);border-color:var(--soft)"><b style="color:#3A30B0">بقيت تقدر:</b><div style="font-size:18px">تقول إنت مين، ومنين، وحالك إيه.</div><div class="de" dir="ltr" lang="de" style="color:#3F3B52">Ich bin Karim. Ich bin aus Ägypten.</div></div>
+      <div class="card"><b>القاعدة دي اتضافت لـ«قواعدي»</b><div style="color:var(--muted)">هترجعلك في مراجعة بعد يومين، علشان تثبت.</div></div>`));
+    foot.append(btn('شوف قواعدي', () => { st.mine = true; location.hash = 'mine'; render(); }));
+    const back = $(`<a class="b bs" href="P2-Learn.dc.html" style="margin-top:10px">ارجع للمسار</a>`); foot.append(back);
+  } else {
+    body.append($(`<div class="step">${s.label}</div><h1>${s.q}</h1>`));
+    if (s.kind === 'choice') {
+      const o = document.createElement('div'); o.className = 'opts'; o.setAttribute('role', 'radiogroup');
+      s.opts.forEach((t, k) => { const b = document.createElement('button'); b.className = 'opt' + (st.sel === k ? ' on' : ''); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', st.sel === k); if (s.de) { b.dir = 'ltr'; b.lang = 'de'; b.style.textAlign = 'left'; } b.textContent = t; b.onclick = () => { if (st.fb) return; st.sel = k; render(); }; o.append(b); });
+      body.append(o);
+    } else if (s.kind === 'type') {
+      const inp = $(`<input class="t" id="typed" dir="ltr" lang="de" autocomplete="off" placeholder="اكتب بالألماني…" aria-label="إجابتك">`).firstElementChild;
+      inp.value = st.typed; inp.oninput = (e) => { st.typed = e.target.value; chk.disabled = !st.typed.trim(); };
+      body.append(inp);
+      const um = $(`<div class="chips">${['ä', 'ö', 'ü', 'ß'].map((c) => `<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>`);
+      um.querySelectorAll('button').forEach((b) => b.onclick = () => { st.typed += b.dataset.c; render(); });
+      body.append(um);
+    } else if (s.kind === 'order') {
+      const ans = document.createElement('div'); ans.className = 'answer'; ans.setAttribute('aria-label', 'إجابتك');
+      st.placed.forEach((wi, pi) => { const b = document.createElement('button'); b.className = 'chip'; b.lang = 'de'; b.textContent = s.words[wi]; b.onclick = () => { if (st.fb) return; st.placed.splice(pi, 1); render(); }; ans.append(b); });
+      const bank = document.createElement('div'); bank.className = 'chips';
+      s.words.forEach((w, wi) => { const b = document.createElement('button'); b.className = 'chip'; b.lang = 'de'; b.textContent = w; b.disabled = st.placed.includes(wi); b.onclick = () => { if (st.fb) return; st.placed.push(wi); render(); }; bank.append(b); });
+      body.append(ans, bank);
+    }
+    const has = s.kind === 'choice' ? st.sel >= 0 : s.kind === 'type' ? !!st.typed.trim() : st.placed.length === s.words.length;
+    var chk = btn('تحقق', check); chk.disabled = !has; foot.append(chk);
+    if (st.fb) renderSheet(app, s);
+    if (s.kind === 'type') setTimeout(() => { const el = document.getElementById('typed'); if (el && !st.fb) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 0);
+  }
+}
+
+function btn(label, fn) { const b = document.createElement('button'); b.className = 'b bp'; b.textContent = label; b.onclick = fn; return b; }
+
+function check() {
+  const s = steps[st.i];
+  let ok;
+  if (s.kind === 'choice') ok = st.sel === s.ok;
+  else if (s.kind === 'type') ok = s.ans.includes(norm(st.typed));
+  else ok = st.placed.map((k) => s.words[k]).join(' ') === s.ans;
+  if (ok) st.fb = 'ok';
+  else if (!st.hinted[st.i]) { st.hinted[st.i] = true; st.fb = 'hint'; }   // «تلميح قبل الإجابة»: hint first
+  else st.fb = 'bad';                                                      // then answer + why + next step
+  render();
+}
+
+function renderSheet(app, s) {
+  const ok = st.fb === 'ok', hint = st.fb === 'hint';
+  const ans = s.kind === 'choice' ? s.opts[s.ok] : s.kind === 'type' ? (s.i === 7 ? 'Ich bin aus Ägypten.' : s.ans[0]) : s.ans + '.';
+  const shownAns = s.kind === 'type' && s.ans[0].startsWith('ich bin aus') ? 'Ich bin aus Ägypten.' : ans;
+  const sh = $(`<section class="sheet" role="alert" style="background:${ok ? 'var(--ok-bg)' : 'var(--bad-bg)'};color:${ok ? '#0B5A45' : '#7A2A08'}">
+    <div class="h"><span class="mk" style="background:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✓' : '✗'}</span>${ok ? 'برافو! إجابة صح' : hint ? 'مش مظبوطة لسه' : 'قربت جداً!'}</div>
+    ${hint ? `<div>تلميح: ${s.hint}</div>` : ''}
+    ${!ok && !hint ? `<div>الإجابة الصح:</div><div class="de" dir="ltr" lang="de" style="font:700 19px Rubik,sans-serif">${shownAns}</div><div class="why"><b>ليه؟</b> ${s.why}<br><b>المرة الجاية:</b> ${s.tip}</div>` : ''}
+    ${ok ? `<div>${s.why}</div>` : ''}
+  </section>`).firstElementChild;
+  const b = btn(ok ? 'كمّل' : hint ? 'جرّب تاني' : 'فهمت، كمّل', () => { if (hint) { st.fb = null; render(); } else next(); });
+  b.style.background = ok ? 'var(--ok)' : 'var(--bad)'; b.style.boxShadow = '0 4px 0 ' + (ok ? '#0A5A45' : '#8A2E08');
+  sh.append(b); app.append(sh);
+}
+
+function next() { st.i = Math.min(st.i + 1, steps.length - 1); st.sel = -1; st.typed = ''; st.placed = []; st.fb = null; render(); }
+
+// «كارت لكل قاعدة»: every grammar point is a card with its own review schedule and mastery per part (form / meaning / use)
+function renderMine(app) {
+  const cards = [
+    { de: 'sein', ar: 'فعل «يكون»', state: 'اتعلمتها النهارده', when: 'المراجعة بعد يومين', parts: ['d', 'd', 'h'], c: '#3A30B0', bg: 'var(--soft)' },
+    { de: 'der / die / das', ar: 'أداة الاسم وجنسه', state: 'جه ميعاد مراجعتها', when: 'راجعها النهارده', parts: ['d', 'h', ''], c: '#8A4508', bg: '#FFF4E8', due: true },
+    { de: 'ein / kein', ar: 'الأداة غير المعرّفة والنفي', state: 'متقنة', when: 'المراجعة بعد 16 يوم', parts: ['d', 'd', 'd'], c: '#0B5A45', bg: 'var(--ok-bg)' },
+    { de: 'ich mache, du machst', ar: 'نهايات الأفعال في المضارع', state: 'في الوحدة 2', when: 'لسه ما اتفتحتش', parts: ['', '', ''], c: 'var(--muted)', bg: '#E9E6EF' }
+  ];
+  app.append($(`<div class="top"><a class="x" href="P3-Hub.dc.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a><h1 style="flex:1">قواعدي</h1><span style="color:var(--muted);font-size:14px">4 قواعد</span></div>`));
+  const body = document.createElement('div'); body.className = 'body'; app.append(body);
+  body.append($(`<div style="color:var(--muted)">كل قاعدة ليها مراجعة في ميعادها، زي الكلمات بالظبط. الأخضر = اتقنت الجزء ده.</div>`));
+  cards.forEach((k) => {
+    const el = $(`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b class="de" dir="ltr" lang="de" style="font-size:19px">${k.de}</b><span class="tag" style="background:${k.bg};color:${k.c}">${k.state}</span></div>
+      <div>${k.ar}</div>
+      <div class="parts">${['الشكل', 'المعنى', 'الاستخدام'].map((p, i) => `<span class="${k.parts[i]}">${p}</span>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--muted);font-size:14px"><span>${k.when}</span>${k.due ? '<a class="b bp" href="P2-Learn.dc.html" style="width:auto;height:44px;padding:0 16px;font-size:15px">راجع</a>' : ''}</div></div>`);
+    body.append(el);
+  });
+  const f = document.createElement('div'); f.className = 'foot';
+  f.append(btn('ابدأ درس sein من الأول', () => { st = { i: 0, sel: -1, typed: '', placed: [], fb: null, hinted: {}, mine: false }; history.replaceState(null, '', location.pathname); render(); }));
+  app.append(f);
+}
+
+window.addEventListener('hashchange', () => { st.mine = location.hash === '#mine'; render(); });
+render();
+</script>
+</body>
+</html>

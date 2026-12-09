@@ -1,0 +1,241 @@
+{
+  "artboards": [
+    {
+      "file": "V2-Map.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1640,
+      "h": 1060,
+      "title": "خريطة الشاشات",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "V2-Onboarding.dc.html",
+      "x": 470,
+      "y": 1440,
+      "w": 390,
+      "h": 844,
+      "title": "0 · التهيئة",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "V2-Home.dc.html",
+      "x": 0,
+      "y": 1440,
+      "w": 390,
+      "h": 844,
+      "title": "1 · الرئيسية",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "A-Map.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1240,
+      "title": "خريطة التطبيق والبار",
+      "is_interactive": true
+    },
+    {
+      "file": "P2-Learn.dc.html",
+      "x": 0,
+      "y": 1640,
+      "w": 390,
+      "h": 844,
+      "title": "تاب 1 · الرئيسية والدرس",
+      "is_interactive": true
+    },
+    {
+      "file": "P3-Hub.dc.html",
+      "x": 470,
+      "y": 1640,
+      "w": 390,
+      "h": 844,
+      "title": "تاب 2 · تدريب (والدوري جواه)",
+      "is_interactive": true
+    },
+    {
+      "file": "P9-AiChat.dc.html",
+      "x": 940,
+      "y": 1640,
+      "w": 390,
+      "h": 844,
+      "title": "تاب 3 · Papo AI",
+      "is_interactive": true
+    },
+    {
+      "file": "P10-Live.dc.html",
+      "x": 1410,
+      "y": 1640,
+      "w": 390,
+      "h": 844,
+      "title": "تاب 4 · حصص لايف",
+      "is_interactive": true
+    },
+    {
+      "file": "P4-Account.dc.html",
+      "x": 1880,
+      "y": 1640,
+      "w": 390,
+      "h": 844,
+      "title": "تاب 5 · حسابي والإعدادات",
+      "is_interactive": true
+    },
+    {
+      "file": "P1-Auth.dc.html",
+      "x": 0,
+      "y": 2884,
+      "w": 390,
+      "h": 844,
+      "title": "التهيئة والدخول",
+      "is_interactive": true
+    },
+    {
+      "file": "P5-Stories.dc.html",
+      "x": 610,
+      "y": 2884,
+      "w": 390,
+      "h": 844,
+      "title": "القصص",
+      "is_interactive": true
+    },
+    {
+      "file": "P6-Shop.dc.html",
+      "x": 1080,
+      "y": 2884,
+      "w": 390,
+      "h": 844,
+      "title": "السلسلة والمتجر والصندوق",
+      "is_interactive": true
+    },
+    {
+      "file": "P7-Social.dc.html",
+      "x": 1550,
+      "y": 2884,
+      "w": 390,
+      "h": 844,
+      "title": "الأصدقاء والأوسمة والإشعارات",
+      "is_interactive": true
+    },
+    {
+      "file": "P8-Goethe.dc.html",
+      "x": 2020,
+      "y": 2884,
+      "w": 390,
+      "h": 844,
+      "title": "اختبار المستوى وGoethe",
+      "is_interactive": true
+    },
+    {
+      "file": "P11-LiveRoom.dc.html",
+      "x": 0,
+      "y": 4128,
+      "w": 390,
+      "h": 844,
+      "title": "غرفة اللايف",
+      "is_interactive": true
+    },
+    {
+      "file": "C-LiveMini.dc.html",
+      "x": 470,
+      "y": 4128,
+      "w": 1280,
+      "h": 960,
+      "title": "Component · اللايف المصغّر",
+      "is_interactive": true
+    },
+    {
+      "file": "C-Notification.dc.html",
+      "x": 0,
+      "y": 5372,
+      "w": 1280,
+      "h": 1400,
+      "title": "Component · الإشعارات",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "n0",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 1280,
+      "text": "Papo — المعمارية",
+      "kind": "title1"
+    },
+    {
+      "id": "n1",
+      "x": 0,
+      "y": 1380,
+      "w": 240,
+      "maxW": 2270,
+      "text": "التابات الأساسية · البار اللي تحت",
+      "kind": "title1"
+    },
+    {
+      "id": "n2",
+      "x": 0,
+      "y": 2624,
+      "w": 240,
+      "maxW": 390,
+      "text": "التهيئة",
+      "kind": "title1"
+    },
+    {
+      "id": "n3",
+      "x": 610,
+      "y": 2624,
+      "w": 240,
+      "maxW": 1800,
+      "text": "شاشات فرعية · من غير بار",
+      "kind": "title1"
+    },
+    {
+      "id": "n5",
+      "x": 0,
+      "y": 3868,
+      "w": 240,
+      "maxW": 1750,
+      "text": "غرفة اللايف",
+      "kind": "title1"
+    },
+    {
+      "id": "v2a",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 1640,
+      "text": "Papo v2 · الخريطة",
+      "kind": "title1",
+      "page": "v2"
+    },
+    {
+      "id": "v2b",
+      "x": 0,
+      "y": 1180,
+      "w": 240,
+      "maxW": 1640,
+      "text": "الشاشات · صفحة صفحة",
+      "kind": "title1",
+      "page": "v2"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "v2"
+  },
+  "pages": [
+    {
+      "id": "v1",
+      "name": "النسخة الأولى"
+    },
+    {
+      "id": "v2",
+      "name": "Papo v2"
+    }
+  ]
+}

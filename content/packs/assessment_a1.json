@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "version": 1,
+  "status": "draft",
+  "provenance": { "author": "model", "model": "claude-opus-5-5", "template": "papo-assessment-v1", "reviewers": [] },
+  "note": "Held-out items, never used in practice («بطاقة بيانات السؤال», «بوابة المستوى»). Our own items in Goethe's format, not copied from any Modellsatz.",
+  "placement": [
+    { "id": "pl-1", "level": "A1", "questionAr": "معنى الجملة دي إيه؟", "questionDe": "Ich heiße Sara.", "options": ["اسمي سارة.", "أنا من سارة.", "سارة تعبانة."], "correct": 0 },
+    { "id": "pl-2", "level": "A1", "questionAr": "كمّل الجملة:", "questionDe": "Wir ___ aus Ägypten.", "options": ["bin", "sind", "ist"], "correct": 1, "optionsDe": true },
+    { "id": "pl-3", "level": "A2", "questionAr": "كمّل الجملة:", "questionDe": "Gestern ___ ich ins Kino gegangen.", "options": ["habe", "bin", "war"], "correct": 1, "optionsDe": true },
+    { "id": "pl-4", "level": "A2", "questionAr": "أنهي جملة صح؟", "options": ["Ich gebe dem Kind das Buch.", "Ich gebe das Kind dem Buch.", "Ich gebe der Kind das Buch."], "correct": 0, "optionsDe": true },
+    { "id": "pl-5", "level": "B1", "questionAr": "كمّل الجملة:", "questionDe": "Ich lerne Deutsch, ___ ich in Deutschland arbeiten möchte.", "options": ["weil", "denn", "deshalb"], "correct": 0, "optionsDe": true },
+    { "id": "pl-6", "level": "B1", "questionAr": "كمّل الجملة:", "questionDe": "Wenn ich mehr Zeit ___, würde ich öfter reisen.", "options": ["habe", "hätte", "hatte"], "correct": 1, "optionsDe": true }
+  ],
+  "mock": {
+    "exam": "A1",
+    "titleDe": "Start Deutsch 1 · Übungstest",
+    "passPercent": 60,
+    "examWords": [
+      { "de": "ankreuzen", "ar": "علّم بعلامة ✗" },
+      { "de": "ergänzen", "ar": "كمّل" },
+      { "de": "zuordnen", "ar": "وصّل" },
+      { "de": "der Antwortbogen", "ar": "ورقة الإجابة" }
+    ],
+    "parts": [
+      {
+        "skill": "hoeren", "teil": 1, "minutes": 20,
+        "instructionsAr": "هتسمع كل إعلان مرتين بس، زي الامتحان الحقيقي. علّم الإجابة الصح.",
+        "items": [
+          { "id": "mh-1", "type": "listenChoice", "audioDe": "Achtung bitte: Der Zug nach Berlin fährt heute von Gleis sieben, nicht von Gleis drei.", "plays": 2, "questionDe": "Von welchem Gleis fährt der Zug nach Berlin?", "options": ["Gleis drei", "Gleis sieben", "Gleis zehn"], "correct": 1, "whyAr": "الإعلان قال von Gleis sieben وبعدها nicht von Gleis drei. في Hören خد بالك من النفي، الامتحان بيحط الرقم الغلط كفخ." },
+          { "id": "mh-2", "type": "listenChoice", "audioDe": "Hallo, hier ist Anna. Wir treffen uns morgen um acht Uhr im Café am Markt.", "plays": 2, "questionDe": "Wann treffen sie sich?", "options": ["Um sechs Uhr", "Um acht Uhr", "Um neun Uhr"], "correct": 1, "whyAr": "Anna قالت um acht Uhr." }
+        ]
+      },
+      {
+        "skill": "lesen", "teil": 1, "minutes": 25,
+        "instructionsAr": "اقرا النص وعلّم: صح ولا غلط؟",
+        "items": [
+          { "id": "ml-1", "type": "readChoice", "textDe": "Liebe Mona, ich kann heute nicht kommen. Ich bin krank. Wir sehen uns am Freitag. Viele Grüße, Karim", "questionDe": "Karim kommt heute.", "options": ["Richtig", "Falsch"], "correct": 1, "whyAr": "Karim كتب ich kann heute nicht kommen." },
+          { "id": "ml-2", "type": "readChoice", "textDe": "Bäckerei Schmidt. Öffnungszeiten: Montag bis Samstag 7 bis 18 Uhr. Sonntag geschlossen.", "questionDe": "Die Bäckerei ist am Sonntag offen.", "options": ["Richtig", "Falsch"], "correct": 1, "whyAr": "Sonntag geschlossen يعني الحد قافل." }
+        ]
+      },
+      {
+        "skill": "schreiben", "teil": 1, "minutes": 20,
+        "instructionsAr": "كمّل الاستمارة بالمعلومات اللي في النص.",
+        "items": [
+          { "id": "ms-1", "type": "form", "textDe": "Ahmed Ali kommt aus Ägypten. Er wohnt in Köln. Er ist 28 Jahre alt.", "fields": [
+            { "labelDe": "Name", "accepted": ["Ahmed Ali", "Ali"] },
+            { "labelDe": "Herkunftsland", "accepted": ["Ägypten", "Aegypten"] },
+            { "labelDe": "Wohnort", "accepted": ["Köln", "Koeln"] },
+            { "labelDe": "Alter", "accepted": ["28", "achtundzwanzig"] }
+          ] }
+        ]
+      },
+      {
+        "skill": "sprechen", "teil": 1, "minutes": 15,
+        "instructionsAr": "قدّم نفسك بصوتك. بعدها علّم على اللي قلته.",
+        "items": [
+          { "id": "msp-1", "type": "speakChecklist", "promptDe": "Stellen Sie sich vor.", "checklist": ["Name", "Alter", "Land", "Wohnort", "Sprachen", "Beruf"] }
+        ]
+      }
+    ]
+  }
+}

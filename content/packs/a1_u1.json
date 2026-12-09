@@ -1,0 +1,1377 @@
+{
+  "packId": "a1-u1",
+  "version": 1,
+  "schema": 1,
+  "level": "A1",
+  "unit": 1,
+  "titleAr": "التحيات والتعارف",
+  "titleDe": "Begrüßungen",
+  "handlungsfeld": "Unterricht",
+  "provenance": {
+    "author": "model",
+    "model": "claude-opus-5-5",
+    "template": "papo-unit-v1",
+    "reviewers": []
+  },
+  "status": "draft",
+  "path": [
+    "a1-u1-l1",
+    "a1-u1-l2",
+    "a1-u1-l3",
+    "a1-u1-l4"
+  ],
+  "grammarLesson": "a1-u1-g1",
+  "chest": {
+    "gems": 20,
+    "freezes": 1
+  },
+  "next": {
+    "unit": 2,
+    "titleAr": "في الكافيه",
+    "titleDe": "Im Café"
+  },
+  "words": [
+    {
+      "id": "w-hallo",
+      "de": "Hallo",
+      "ar": "أهلاً",
+      "pos": "phrase",
+      "lesson": "a1-u1-l1",
+      "example": "Hallo, ich heiße Lina."
+    },
+    {
+      "id": "w-guten-morgen",
+      "de": "Guten Morgen",
+      "ar": "صباح الخير",
+      "pos": "phrase",
+      "lesson": "a1-u1-l1",
+      "example": "Guten Morgen, Karim!"
+    },
+    {
+      "id": "w-kaffee",
+      "de": "Kaffee",
+      "article": "der",
+      "plural": "die Kaffees",
+      "ar": "قهوة",
+      "pos": "noun",
+      "lesson": "a1-u1-l1",
+      "example": "Der Kaffee ist heiß."
+    },
+    {
+      "id": "w-danke",
+      "de": "danke",
+      "ar": "شكراً",
+      "pos": "phrase",
+      "lesson": "a1-u1-l1",
+      "example": "Danke, Lina!"
+    },
+    {
+      "id": "w-bitte",
+      "de": "bitte",
+      "ar": "من فضلك / العفو",
+      "pos": "phrase",
+      "lesson": "a1-u1-l1",
+      "example": "Einen Kaffee, bitte."
+    },
+    {
+      "id": "w-tschuess",
+      "de": "Tschüss",
+      "ar": "مع السلامة",
+      "pos": "phrase",
+      "lesson": "a1-u1-l1",
+      "example": "Tschüss, bis morgen!"
+    },
+    {
+      "id": "w-ja",
+      "de": "ja",
+      "ar": "أيوه",
+      "pos": "phrase",
+      "lesson": "a1-u1-l1",
+      "example": "Ja, gern."
+    },
+    {
+      "id": "w-moechte",
+      "de": "möchte",
+      "ar": "عايز / حابب",
+      "pos": "verb",
+      "lesson": "a1-u1-l1",
+      "example": "Ich möchte einen Kaffee."
+    },
+    {
+      "id": "w-name",
+      "de": "Name",
+      "article": "der",
+      "plural": "die Namen",
+      "ar": "اسم",
+      "pos": "noun",
+      "lesson": "a1-u1-l2",
+      "example": "Mein Name ist Karim."
+    },
+    {
+      "id": "w-heissen",
+      "de": "heißen",
+      "ar": "اسمه",
+      "pos": "verb",
+      "lesson": "a1-u1-l2",
+      "example": "Ich heiße Lina."
+    },
+    {
+      "id": "w-kommen",
+      "de": "kommen",
+      "ar": "ييجي",
+      "pos": "verb",
+      "lesson": "a1-u1-l2",
+      "example": "Ich komme aus Ägypten."
+    },
+    {
+      "id": "w-woher",
+      "de": "woher",
+      "ar": "منين",
+      "pos": "question",
+      "lesson": "a1-u1-l2",
+      "example": "Woher kommst du?"
+    },
+    {
+      "id": "w-aus",
+      "de": "aus",
+      "ar": "من",
+      "pos": "preposition",
+      "lesson": "a1-u1-l2",
+      "example": "Ich bin aus Kairo."
+    },
+    {
+      "id": "w-aegypten",
+      "de": "Ägypten",
+      "ar": "مصر",
+      "pos": "country",
+      "lesson": "a1-u1-l2",
+      "example": "Ich komme aus Ägypten."
+    },
+    {
+      "id": "w-deutschland",
+      "de": "Deutschland",
+      "ar": "ألمانيا",
+      "pos": "country",
+      "lesson": "a1-u1-l2",
+      "example": "Lina kommt aus Deutschland."
+    },
+    {
+      "id": "w-eins",
+      "de": "eins",
+      "ar": "1",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "eins, zwei, drei"
+    },
+    {
+      "id": "w-zwei",
+      "de": "zwei",
+      "ar": "2",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "zwei Kaffee, bitte"
+    },
+    {
+      "id": "w-drei",
+      "de": "drei",
+      "ar": "3",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "Ich habe drei Brüder."
+    },
+    {
+      "id": "w-vier",
+      "de": "vier",
+      "ar": "4",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "vier Tage"
+    },
+    {
+      "id": "w-fuenf",
+      "de": "fünf",
+      "ar": "5",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "fünf Minuten"
+    },
+    {
+      "id": "w-sechs",
+      "de": "sechs",
+      "ar": "6",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "sechs Uhr"
+    },
+    {
+      "id": "w-sieben",
+      "de": "sieben",
+      "ar": "7",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "sieben Tage"
+    },
+    {
+      "id": "w-acht",
+      "de": "acht",
+      "ar": "8",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "acht Uhr"
+    },
+    {
+      "id": "w-neun",
+      "de": "neun",
+      "ar": "9",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "neun Euro"
+    },
+    {
+      "id": "w-zehn",
+      "de": "zehn",
+      "ar": "10",
+      "pos": "number",
+      "lesson": "a1-u1-l3",
+      "example": "zehn Minuten"
+    },
+    {
+      "id": "w-wie-gehts",
+      "de": "Wie geht's?",
+      "ar": "عامل إيه؟",
+      "pos": "phrase",
+      "lesson": "a1-u1-l4",
+      "example": "Hallo Lina, wie geht's?"
+    },
+    {
+      "id": "w-gut",
+      "de": "gut",
+      "ar": "كويس",
+      "pos": "adjective",
+      "lesson": "a1-u1-l4",
+      "example": "Gut, danke!"
+    },
+    {
+      "id": "w-sehr",
+      "de": "sehr",
+      "ar": "جداً",
+      "pos": "adverb",
+      "lesson": "a1-u1-l4",
+      "example": "Sehr gut!"
+    },
+    {
+      "id": "w-und",
+      "de": "und",
+      "ar": "و",
+      "pos": "conjunction",
+      "lesson": "a1-u1-l4",
+      "example": "Und dir?"
+    },
+    {
+      "id": "w-es-geht",
+      "de": "Es geht.",
+      "ar": "ماشي الحال",
+      "pos": "phrase",
+      "lesson": "a1-u1-l4",
+      "example": "Wie geht's? – Es geht."
+    },
+    {
+      "id": "w-ohne",
+      "de": "ohne",
+      "ar": "من غير",
+      "pos": "preposition",
+      "lesson": "st-a1-cafe",
+      "example": "Kaffee ohne Milch, bitte."
+    },
+    {
+      "id": "w-mit",
+      "de": "mit",
+      "ar": "مع / بـ",
+      "pos": "preposition",
+      "lesson": "st-a1-cafe",
+      "example": "Mit Milch?"
+    },
+    {
+      "id": "w-trinken",
+      "de": "trinken",
+      "ar": "يشرب",
+      "pos": "verb",
+      "lesson": "st-a1-cafe",
+      "example": "Was möchtest du trinken?"
+    },
+    {
+      "id": "w-milch",
+      "de": "Milch",
+      "article": "die",
+      "plural": "—",
+      "ar": "لبن",
+      "pos": "noun",
+      "lesson": "st-a1-cafe",
+      "example": "Kaffee mit Milch."
+    },
+    {
+      "id": "w-wasser",
+      "de": "Wasser",
+      "article": "das",
+      "plural": "die Wasser",
+      "ar": "مية",
+      "pos": "noun",
+      "lesson": "st-a1-cafe",
+      "example": "Ein Wasser, bitte."
+    },
+    {
+      "id": "w-schoen",
+      "de": "schön",
+      "ar": "حلو / جميل",
+      "pos": "adjective",
+      "lesson": "st-a1-cafe",
+      "example": "Einen schönen Tag!"
+    }
+  ],
+  "grammarCards": [
+    {
+      "id": "g-sein",
+      "de": "sein",
+      "ar": "فعل «يكون»",
+      "unit": 1,
+      "lesson": "a1-u1-g1"
+    },
+    {
+      "id": "g-artikel",
+      "de": "der / die / das",
+      "ar": "أداة الاسم وجنسه",
+      "unit": 2,
+      "lesson": null
+    },
+    {
+      "id": "g-ein-kein",
+      "de": "ein / kein",
+      "ar": "الأداة غير المعرّفة والنفي",
+      "unit": 2,
+      "lesson": null
+    },
+    {
+      "id": "g-praesens",
+      "de": "ich mache, du machst",
+      "ar": "نهايات الأفعال في المضارع",
+      "unit": 2,
+      "lesson": null
+    }
+  ],
+  "lessons": [
+    {
+      "id": "a1-u1-l1",
+      "kind": "vocabulary",
+      "titleAr": "أهلاً وقهوة",
+      "titleDe": "Hallo und Kaffee",
+      "minutes": 5,
+      "canDoAr": "تطلب قهوة، وتقول صباح الخير، وتقول اسمك.",
+      "canDoDe": "Ich kann jetzt einen Kaffee bestellen.",
+      "tomorrowAr": "بكرة: درس قواعد قصير عن فعل sein.",
+      "newWords": [
+        "w-hallo",
+        "w-guten-morgen",
+        "w-kaffee",
+        "w-danke",
+        "w-bitte"
+      ],
+      "items": [
+        {
+          "id": "a1-u1-l1-t1",
+          "type": "listenExamples",
+          "version": 1,
+          "titleAr": "اسمع الكلمات دي. دوس على أي سطر تسمعه تاني.",
+          "lines": [
+            {
+              "de": "Hallo!",
+              "ar": "أهلاً!"
+            },
+            {
+              "de": "Guten Morgen!",
+              "ar": "صباح الخير!"
+            },
+            {
+              "de": "der Kaffee",
+              "ar": "القهوة",
+              "highlight": "der"
+            }
+          ]
+        },
+        {
+          "id": "a1-u1-l1-e1",
+          "type": "pickImage",
+          "version": 1,
+          "kc": [
+            "Kaffee.N.M"
+          ],
+          "promptDe": "der Kaffee",
+          "correct": "kaffee",
+          "options": [
+            {
+              "id": "kaffee",
+              "ar": "قهوة",
+              "asset": "images/kaffee.svg"
+            },
+            {
+              "id": "wasser",
+              "ar": "مية",
+              "asset": "images/wasser.svg",
+              "why": "das Wasser: مشروب تاني، بيتلخبط مع القهوة على السفرة"
+            },
+            {
+              "id": "brot",
+              "ar": "عيش",
+              "asset": "images/brot.svg",
+              "why": "حاجة بتتاكل الصبح مع القهوة"
+            },
+            {
+              "id": "apfel",
+              "ar": "تفاحة",
+              "asset": "images/apfel.svg",
+              "why": "der Apfel مذكر زي der Kaffee، والأداة لوحدها مش كفاية"
+            }
+          ],
+          "hint": "اسمع الكلمة تاني: نطقها قريب من كلمة عربية بنشربها الصبح.",
+          "answer": "der Kaffee = قهوة",
+          "reason": "Kaffee كلمة مذكرة (der)، وشبه كلمة «قهوة» في النطق.",
+          "nextTime": "اسمع الكلمة قبل ما تختار الصورة.",
+          "l1Note": "الكلمة شبه العربي في النطق، بس جنسها مذكر وبتتكتب بحرف كبير."
+        },
+        {
+          "id": "a1-u1-l1-e2",
+          "type": "wordBank",
+          "version": 1,
+          "kc": [
+            "V2",
+            "Kaffee.N.M.ACC"
+          ],
+          "labelAr": "ترجم",
+          "promptAr": "أنا عايز قهوة، من فضلك.",
+          "bank": [
+            "Tee",
+            "möchte",
+            "bitte",
+            "Ich",
+            "ein",
+            "Kaffee",
+            "einen",
+            "habe"
+          ],
+          "correct": [
+            "Ich",
+            "möchte",
+            "einen",
+            "Kaffee",
+            "bitte"
+          ],
+          "targeted": [
+            {
+              "ifContains": "ein",
+              "ifMissing": "einen",
+              "reason": "Kaffee مذكر (der). لما يبقى مفعول به، ein بتبقى einen."
+            }
+          ],
+          "hint": "الفعل möchte بييجي تاني كلمة في الجملة. وKaffee مذكر، فـ ein هنا محتاجة تتغير.",
+          "answer": "Ich möchte einen Kaffee, bitte.",
+          "reason": "في الألماني الفعل (möchte) دايماً في المكان التاني بعد الفاعل.",
+          "nextTime": "حط الفاعل الأول، والفعل تاني، وبعدين الباقي.",
+          "l1Note": "في العربي «أنا عايز» من غير أداة؛ في الألماني لازم einen قبل Kaffee."
+        },
+        {
+          "id": "a1-u1-l1-e3",
+          "type": "listenType",
+          "version": 1,
+          "kc": [
+            "Guten Morgen.PHR"
+          ],
+          "expected": "Guten Morgen",
+          "meaningAr": "صباح الخير",
+          "hint": "دي تحية بنقولها الصبح، وهي كلمتين.",
+          "answer": "Guten Morgen = صباح الخير",
+          "reason": "Morgen يعني الصبح. وكل الأسماء في الألماني بتبدأ بحرف كبير.",
+          "nextTime": "دوس «بطيء» واكتب كل كلمة لوحدها."
+        },
+        {
+          "id": "a1-u1-l1-e4",
+          "type": "speak",
+          "version": 1,
+          "kc": [
+            "heißen.V.1SG"
+          ],
+          "promptDe": "Wie heißt du?",
+          "promptAr": "اسمك إيه؟",
+          "targetDe": "Ich heiße Karim.",
+          "hint": "",
+          "answer": "Ich heiße Karim.",
+          "reason": "heißen = اسمه. ich heiße = اسمي.",
+          "nextTime": "قول اسمك إنت بدل Karim."
+        },
+        {
+          "id": "a1-u1-l1-e5",
+          "type": "match",
+          "version": 1,
+          "kc": [
+            "Grüße.PHR"
+          ],
+          "pairs": [
+            {
+              "ar": "أهلاً",
+              "de": "Hallo"
+            },
+            {
+              "ar": "شكراً",
+              "de": "Danke"
+            },
+            {
+              "ar": "مع السلامة",
+              "de": "Tschüss"
+            },
+            {
+              "ar": "من فضلك",
+              "de": "Bitte"
+            },
+            {
+              "ar": "أيوه",
+              "de": "Ja"
+            }
+          ],
+          "germanOrder": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "hint": "",
+          "answer": "Hallo · Danke · Tschüss · Bitte · Ja",
+          "reason": "",
+          "nextTime": ""
+        }
+      ]
+    },
+    {
+      "id": "a1-u1-g1",
+      "kind": "grammar",
+      "titleAr": "فعل sein",
+      "titleDe": "sein",
+      "minutes": 10,
+      "grammarCard": "g-sein",
+      "canDoAr": "تقول إنت مين، ومنين، وحالك إيه.",
+      "canDoDe": "Ich bin Karim. Ich bin aus Ägypten.",
+      "tomorrowAr": "بكرة: هتسأل حد اسمه إيه ومنين.",
+      "newWords": [],
+      "items": [
+        {
+          "id": "a1-u1-g1-t1",
+          "type": "listenExamples",
+          "version": 1,
+          "titleAr": "اسمع الجمل دي. خد بالك من الكلمة المميزة.",
+          "lines": [
+            {
+              "de": "Ich bin Karim.",
+              "ar": "أنا كريم.",
+              "highlight": "bin"
+            },
+            {
+              "de": "Bist du müde?",
+              "ar": "إنت تعبان؟",
+              "highlight": "Bist"
+            },
+            {
+              "de": "Lina ist Ärztin.",
+              "ar": "لينا دكتورة.",
+              "highlight": "ist"
+            }
+          ]
+        },
+        {
+          "id": "a1-u1-g1-t2",
+          "type": "ruleTable",
+          "version": 1,
+          "titleDe": "sein",
+          "titleAr": "يعني «يكون»",
+          "rows": [
+            {
+              "de": "ich bin",
+              "ar": "أنا",
+              "highlight": "bin"
+            },
+            {
+              "de": "du bist",
+              "ar": "إنت / إنتي",
+              "highlight": "bist"
+            },
+            {
+              "de": "er / sie / es ist",
+              "ar": "هو / هي",
+              "highlight": "ist"
+            },
+            {
+              "de": "wir sind",
+              "ar": "إحنا",
+              "highlight": "sind"
+            },
+            {
+              "de": "ihr seid",
+              "ar": "إنتوا",
+              "highlight": "seid"
+            },
+            {
+              "de": "sie / Sie sind",
+              "ar": "هم / حضرتك",
+              "highlight": "sind"
+            }
+          ],
+          "noteAr": "الفرق عن العربي: بنقول «أنا تعبان» من غير فعل. في الألماني لازم الفعل: Ich bin müde، مش Ich müde."
+        },
+        {
+          "id": "a1-u1-g1-e1",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "sein.1PL"
+          ],
+          "labelAr": "فهم",
+          "rung": "recognise",
+          "questionAr": "مين اللي في برلين؟",
+          "questionDe": "Wir sind in Berlin.",
+          "options": [
+            "أنا",
+            "إحنا",
+            "هم"
+          ],
+          "correct": 1,
+          "why": [
+            "ich bin، مش sind",
+            "",
+            "sie sind ممكنة، بس هنا الجملة بتبدأ بـ wir"
+          ],
+          "hint": "بص على الفعل: sind بييجي مع wir أو sie.",
+          "answer": "إحنا",
+          "reason": "wir sind = إحنا نكون. الفعل بيقولك مين الفاعل.",
+          "nextTime": "لما تشوف sind، دوّر على wir أو sie قبله."
+        },
+        {
+          "id": "a1-u1-g1-e2",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "sein.2SG"
+          ],
+          "labelAr": "فهم",
+          "rung": "recognise",
+          "questionAr": "السؤال ده لمين؟",
+          "questionDe": "Bist du müde?",
+          "options": [
+            "لواحد بتكلمه",
+            "لنفسي",
+            "لمجموعة"
+          ],
+          "correct": 0,
+          "hint": "bist بييجي مع حاجة واحدة بس في الجدول.",
+          "answer": "لواحد بتكلمه",
+          "reason": "du bist = إنت تكون. بنستخدمها مع شخص واحد بنكلمه.",
+          "nextTime": "bist = du دايماً."
+        },
+        {
+          "id": "a1-u1-g1-e3",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "sein.2SG"
+          ],
+          "labelAr": "اختار",
+          "questionAr": "كمّل الجملة:",
+          "questionDe": "Du ___ nett.",
+          "options": [
+            "bin",
+            "bist",
+            "ist"
+          ],
+          "correct": 1,
+          "optionsDe": true,
+          "why": [
+            "bin مع ich بس",
+            "",
+            "ist مع er/sie/es"
+          ],
+          "hint": "الفاعل هنا du. شوف الجدول.",
+          "answer": "Du bist nett.",
+          "reason": "du بتاخد bist.",
+          "nextTime": "اربط كل ضمير بفعله: ich bin، du bist."
+        },
+        {
+          "id": "a1-u1-g1-e4",
+          "type": "type",
+          "version": 1,
+          "kc": [
+            "sein.3SG"
+          ],
+          "labelAr": "اكتب",
+          "questionAr": "اكتب الفعل الناقص:",
+          "questionDe": "Er ___ Lehrer.",
+          "accepted": [
+            "ist"
+          ],
+          "hint": "er = هو. دوّر عليه في الجدول، فعله 3 حروف.",
+          "answer": "Er ist Lehrer.",
+          "reason": "er / sie / es بياخدوا ist.",
+          "nextTime": "er، sie، es كلهم ist."
+        },
+        {
+          "id": "a1-u1-g1-e5",
+          "type": "wordBank",
+          "version": 1,
+          "kc": [
+            "sein.1SG",
+            "V2"
+          ],
+          "labelAr": "رتّب",
+          "promptAr": "رتّب الجملة: «أنا تعبان»",
+          "bank": [
+            "müde",
+            "Ich",
+            "bin"
+          ],
+          "correct": [
+            "Ich",
+            "bin",
+            "müde"
+          ],
+          "hint": "في الألماني الفعل بييجي تاني كلمة.",
+          "answer": "Ich bin müde.",
+          "reason": "الفاعل الأول، وبعده الفعل، وبعده الباقي: Ich bin müde.",
+          "nextTime": "لو الجملة تقيلة، ابدأ بالفاعل وبعده bin."
+        },
+        {
+          "id": "a1-u1-g1-e6",
+          "type": "type",
+          "version": 1,
+          "kc": [
+            "sein.1SG",
+            "aus.PREP"
+          ],
+          "labelAr": "قولها بنفسك",
+          "rung": "produce",
+          "questionAr": "ترجم: «أنا من مصر»",
+          "accepted": [
+            "Ich bin aus Ägypten",
+            "Ich komme aus Ägypten"
+          ],
+          "hint": "ابدأ بـ Ich bin… ومن = aus.",
+          "answer": "Ich bin aus Ägypten.",
+          "reason": "في العربي مفيش فعل، في الألماني لازم bin.",
+          "nextTime": "ما تنساش bin حتى لو العربي ما فيهوش فعل."
+        },
+        {
+          "id": "a1-u1-g1-e7",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "Kaffee.N.M"
+          ],
+          "labelAr": "مراجعة مخلوطة",
+          "questionAr": "كمّل الجملة:",
+          "questionDe": "___ Kaffee ist heiß.",
+          "options": [
+            "Der",
+            "Die",
+            "Das"
+          ],
+          "correct": 0,
+          "optionsDe": true,
+          "why": [
+            "",
+            "الغلطة المشهورة: القهوة مؤنثة في العربي، بس في الألماني مذكر",
+            "das للمحايد"
+          ],
+          "hint": "افتكر الكلمة من الوحدة 1: قهوة مذكرة.",
+          "answer": "Der Kaffee ist heiß.",
+          "reason": "der Kaffee، مذكر.",
+          "nextTime": "احفظ الكلمة دايماً مع أداتها."
+        }
+      ]
+    },
+    {
+      "id": "a1-u1-l2",
+      "kind": "vocabulary",
+      "titleAr": "اسمك إيه؟ ومنين؟",
+      "titleDe": "Wie heißt du? Woher kommst du?",
+      "minutes": 6,
+      "canDoAr": "تسأل حد اسمه إيه ومنين، وتجاوب عن نفسك.",
+      "canDoDe": "Ich komme aus Ägypten. Und du?",
+      "tomorrowAr": "بكرة: هتتعلم تعد من 1 لـ 10.",
+      "newWords": [
+        "w-name",
+        "w-heissen",
+        "w-kommen",
+        "w-woher",
+        "w-aus",
+        "w-aegypten",
+        "w-deutschland"
+      ],
+      "items": [
+        {
+          "id": "a1-u1-l2-t1",
+          "type": "listenExamples",
+          "version": 1,
+          "titleAr": "اسمع لينا وكريم بيتعرفوا على بعض.",
+          "lines": [
+            {
+              "de": "Wie heißt du?",
+              "ar": "اسمك إيه؟",
+              "highlight": "heißt"
+            },
+            {
+              "de": "Ich heiße Lina.",
+              "ar": "اسمي لينا.",
+              "highlight": "heiße"
+            },
+            {
+              "de": "Woher kommst du?",
+              "ar": "إنت منين؟",
+              "highlight": "Woher"
+            },
+            {
+              "de": "Ich komme aus Ägypten.",
+              "ar": "أنا من مصر.",
+              "highlight": "aus"
+            }
+          ]
+        },
+        {
+          "id": "a1-u1-l2-e1",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "woher.Q"
+          ],
+          "labelAr": "فهم",
+          "rung": "recognise",
+          "questionAr": "السؤال ده معناه إيه؟",
+          "questionDe": "Woher kommst du?",
+          "options": [
+            "إنت منين؟",
+            "اسمك إيه؟",
+            "عامل إيه؟"
+          ],
+          "correct": 0,
+          "why": [
+            "",
+            "ده Wie heißt du?",
+            "ده Wie geht's?"
+          ],
+          "hint": "woher فيها «her»، يعني من فين.",
+          "answer": "إنت منين؟",
+          "reason": "woher = منين، وkommen = ييجي.",
+          "nextTime": "wie = إزاي، woher = منين."
+        },
+        {
+          "id": "a1-u1-l2-e2",
+          "type": "wordBank",
+          "version": 1,
+          "kc": [
+            "heißen.V.1SG"
+          ],
+          "labelAr": "ترجم",
+          "promptAr": "اسمي لينا.",
+          "bank": [
+            "heiße",
+            "Ich",
+            "Lina",
+            "bin",
+            "heißt"
+          ],
+          "correct": [
+            "Ich",
+            "heiße",
+            "Lina"
+          ],
+          "targeted": [
+            {
+              "ifContains": "heißt",
+              "ifMissing": "heiße",
+              "reason": "heißt مع du. مع ich بتبقى heiße."
+            }
+          ],
+          "hint": "ابدأ بـ Ich، والفعل بعده على طول.",
+          "answer": "Ich heiße Lina.",
+          "reason": "ich heiße = اسمي. الفعل بييجي تاني كلمة.",
+          "nextTime": "ich ← heiße، du ← heißt."
+        },
+        {
+          "id": "a1-u1-l2-e3",
+          "type": "type",
+          "version": 1,
+          "kc": [
+            "aus.PREP",
+            "Deutschland.N"
+          ],
+          "labelAr": "اكتب",
+          "questionAr": "اكتب بالألماني: «من ألمانيا»",
+          "accepted": [
+            "aus Deutschland"
+          ],
+          "hint": "من = كلمة من 3 حروف، وألمانيا بتبدأ بـ D.",
+          "answer": "aus Deutschland",
+          "reason": "aus = من (البلد اللي جاي منها).",
+          "nextTime": "aus + اسم البلد، من غير أداة."
+        },
+        {
+          "id": "a1-u1-l2-e4",
+          "type": "listenType",
+          "version": 1,
+          "kc": [
+            "woher.Q"
+          ],
+          "expected": "Woher kommst du",
+          "meaningAr": "إنت منين؟",
+          "hint": "سؤال من 3 كلمات بيبدأ بـ Wo…",
+          "answer": "Woher kommst du? = إنت منين؟",
+          "reason": "woher في الأول، وبعدها الفعل kommst، وبعدها du.",
+          "nextTime": "في السؤال الفعل بييجي بعد كلمة السؤال على طول."
+        },
+        {
+          "id": "a1-u1-l2-e5",
+          "type": "speak",
+          "version": 1,
+          "kc": [
+            "kommen.V.1SG",
+            "aus.PREP"
+          ],
+          "promptDe": "Woher kommst du?",
+          "promptAr": "إنت منين؟",
+          "targetDe": "Ich komme aus Ägypten.",
+          "hint": "",
+          "answer": "Ich komme aus Ägypten.",
+          "reason": "ich komme aus … = أنا من …",
+          "nextTime": "قول بلدك إنت أو مدينتك."
+        },
+        {
+          "id": "a1-u1-l2-e6",
+          "type": "match",
+          "version": 1,
+          "kc": [
+            "L2.VOC"
+          ],
+          "pairs": [
+            {
+              "ar": "اسم",
+              "de": "der Name"
+            },
+            {
+              "ar": "منين",
+              "de": "woher"
+            },
+            {
+              "ar": "من",
+              "de": "aus"
+            },
+            {
+              "ar": "ألمانيا",
+              "de": "Deutschland"
+            },
+            {
+              "ar": "مصر",
+              "de": "Ägypten"
+            }
+          ],
+          "germanOrder": [
+            3,
+            0,
+            4,
+            1,
+            2
+          ],
+          "hint": "",
+          "answer": "der Name · woher · aus · Deutschland · Ägypten",
+          "reason": "",
+          "nextTime": ""
+        }
+      ]
+    },
+    {
+      "id": "a1-u1-l3",
+      "kind": "vocabulary",
+      "titleAr": "الأرقام من 1 لـ 10",
+      "titleDe": "Zahlen 1–10",
+      "minutes": 6,
+      "canDoAr": "تعد من 1 لـ 10، وتفهم الرقم لما تسمعه.",
+      "canDoDe": "Ich kann von eins bis zehn zählen.",
+      "tomorrowAr": "بكرة: هتسأل حد عامل إيه.",
+      "newWords": [
+        "w-eins",
+        "w-zwei",
+        "w-drei",
+        "w-vier",
+        "w-fuenf",
+        "w-sechs",
+        "w-sieben",
+        "w-acht",
+        "w-neun",
+        "w-zehn"
+      ],
+      "items": [
+        {
+          "id": "a1-u1-l3-t1",
+          "type": "listenExamples",
+          "version": 1,
+          "titleAr": "اسمع الأرقام. دوس على أي سطر تسمعه تاني.",
+          "lines": [
+            {
+              "de": "eins, zwei, drei",
+              "ar": "1، 2، 3"
+            },
+            {
+              "de": "vier, fünf, sechs, sieben",
+              "ar": "4، 5، 6، 7"
+            },
+            {
+              "de": "acht, neun, zehn",
+              "ar": "8، 9، 10"
+            }
+          ]
+        },
+        {
+          "id": "a1-u1-l3-e1",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "drei.NUM"
+          ],
+          "labelAr": "فهم",
+          "rung": "recognise",
+          "questionAr": "الرقم ده كام؟",
+          "questionDe": "drei",
+          "options": [
+            "3",
+            "2",
+            "8"
+          ],
+          "correct": 0,
+          "why": [
+            "",
+            "zwei فيها z، وdrei فيها dr",
+            "acht = 8"
+          ],
+          "hint": "drei قريبة من الإنجليزي three.",
+          "answer": "drei = 3",
+          "reason": "drei = 3.",
+          "nextTime": "ركّز على أول حرفين: dr = 3، zw = 2."
+        },
+        {
+          "id": "a1-u1-l3-e2",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "sieben.NUM"
+          ],
+          "labelAr": "اختار",
+          "questionAr": "7 بالألماني إيه؟",
+          "options": [
+            "sieben",
+            "sechs",
+            "zehn"
+          ],
+          "correct": 0,
+          "optionsDe": true,
+          "why": [
+            "",
+            "sechs = 6، والاتنين بيبدأوا بـ s",
+            "zehn = 10"
+          ],
+          "hint": "الكلمة فيها «ie» ومن 6 حروف.",
+          "answer": "sieben = 7",
+          "reason": "sieben = 7، وsechs = 6.",
+          "nextTime": "sechs قصيرة (6)، sieben أطول (7)."
+        },
+        {
+          "id": "a1-u1-l3-e3",
+          "type": "listenType",
+          "version": 1,
+          "kc": [
+            "fünf.NUM"
+          ],
+          "expected": "fünf",
+          "meaningAr": "5",
+          "hint": "الرقم فيه ü، ولو مش لاقيها اكتب ue.",
+          "answer": "fünf = 5",
+          "reason": "fünf بالـ ü، وبتتنطق بشفايف مدورة.",
+          "nextTime": "استخدم زرار ü تحت الخانة."
+        },
+        {
+          "id": "a1-u1-l3-e4",
+          "type": "type",
+          "version": 1,
+          "kc": [
+            "zehn.NUM"
+          ],
+          "labelAr": "اكتب",
+          "questionAr": "اكتب 10 بالألماني:",
+          "accepted": [
+            "zehn"
+          ],
+          "hint": "بتبدأ بـ z وفيها h ساكتة.",
+          "answer": "zehn",
+          "reason": "zehn = 10. الـ h بتطوّل الـ e.",
+          "nextTime": "الـ h بعد حرف متحرك بتطوّله ومش بتتنطق."
+        },
+        {
+          "id": "a1-u1-l3-e5",
+          "type": "speak",
+          "version": 1,
+          "kc": [
+            "NUM.1-5"
+          ],
+          "promptDe": "Zähl von eins bis fünf!",
+          "promptAr": "عِد من 1 لـ 5!",
+          "targetDe": "eins, zwei, drei, vier, fünf",
+          "hint": "",
+          "answer": "eins, zwei, drei, vier, fünf",
+          "reason": "",
+          "nextTime": "جرّب بعدها لحد zehn."
+        },
+        {
+          "id": "a1-u1-l3-e6",
+          "type": "match",
+          "version": 1,
+          "kc": [
+            "NUM.1-10"
+          ],
+          "pairs": [
+            {
+              "ar": "1",
+              "de": "eins"
+            },
+            {
+              "ar": "2",
+              "de": "zwei"
+            },
+            {
+              "ar": "4",
+              "de": "vier"
+            },
+            {
+              "ar": "8",
+              "de": "acht"
+            },
+            {
+              "ar": "9",
+              "de": "neun"
+            }
+          ],
+          "germanOrder": [
+            2,
+            4,
+            0,
+            3,
+            1
+          ],
+          "hint": "",
+          "answer": "eins · zwei · vier · acht · neun",
+          "reason": "",
+          "nextTime": ""
+        }
+      ]
+    },
+    {
+      "id": "a1-u1-l4",
+      "kind": "vocabulary",
+      "titleAr": "عامل إيه؟",
+      "titleDe": "Wie geht's?",
+      "minutes": 5,
+      "canDoAr": "تسأل حد عامل إيه، وترد عليه.",
+      "canDoDe": "Wie geht's? – Gut, danke! Und dir?",
+      "tomorrowAr": "بكرة: صندوق الوحدة، وبعده الوحدة 2 في الكافيه.",
+      "newWords": [
+        "w-wie-gehts",
+        "w-gut",
+        "w-sehr",
+        "w-und",
+        "w-es-geht"
+      ],
+      "items": [
+        {
+          "id": "a1-u1-l4-t1",
+          "type": "listenExamples",
+          "version": 1,
+          "titleAr": "اسمع إزاي بنسأل «عامل إيه» وبنرد.",
+          "lines": [
+            {
+              "de": "Wie geht's?",
+              "ar": "عامل إيه؟",
+              "highlight": "geht's"
+            },
+            {
+              "de": "Gut, danke! Und dir?",
+              "ar": "كويس، شكراً! وإنت؟",
+              "highlight": "Und dir"
+            },
+            {
+              "de": "Es geht.",
+              "ar": "ماشي الحال.",
+              "highlight": "Es geht"
+            }
+          ]
+        },
+        {
+          "id": "a1-u1-l4-e1",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "Wie geht's.PHR"
+          ],
+          "labelAr": "فهم",
+          "rung": "recognise",
+          "questionAr": "السؤال ده معناه إيه؟",
+          "questionDe": "Wie geht's?",
+          "options": [
+            "عامل إيه؟",
+            "إنت منين؟",
+            "اسمك إيه؟"
+          ],
+          "correct": 0,
+          "why": [
+            "",
+            "ده Woher kommst du?",
+            "ده Wie heißt du?"
+          ],
+          "hint": "geht من gehen يعني «يمشي»: الحال ماشي إزاي؟",
+          "answer": "عامل إيه؟",
+          "reason": "Wie geht's? = إزي الحال / عامل إيه.",
+          "nextTime": "Wie + geht's = سؤال عن الحال."
+        },
+        {
+          "id": "a1-u1-l4-e2",
+          "type": "wordBank",
+          "version": 1,
+          "kc": [
+            "Und dir.PHR"
+          ],
+          "labelAr": "ترجم",
+          "promptAr": "كويس، شكراً. وإنت؟",
+          "bank": [
+            "dir",
+            "Gut",
+            "du",
+            "und",
+            "danke"
+          ],
+          "correct": [
+            "Gut",
+            "danke",
+            "und",
+            "dir"
+          ],
+          "targeted": [
+            {
+              "ifContains": "du",
+              "ifMissing": "dir",
+              "reason": "بعد Und في الرد بنقول dir، مش du: Und dir?"
+            }
+          ],
+          "hint": "الرد بيبدأ بـ Gut، والسؤال اللي بعده كلمتين.",
+          "answer": "Gut, danke! Und dir?",
+          "reason": "Und dir? = وإنت؟ بعد ما ترد على Wie geht's?.",
+          "nextTime": "احفظها حتة واحدة: Und dir?"
+        },
+        {
+          "id": "a1-u1-l4-e3",
+          "type": "choice",
+          "version": 1,
+          "kc": [
+            "Es geht.PHR"
+          ],
+          "labelAr": "اختار",
+          "questionAr": "لو حالك «مش أوي»، تقول إيه؟",
+          "options": [
+            "Es geht.",
+            "Sehr gut!",
+            "Tschüss!"
+          ],
+          "correct": 0,
+          "optionsDe": true,
+          "why": [
+            "",
+            "Sehr gut = كويس جداً",
+            "Tschüss = مع السلامة"
+          ],
+          "hint": "الرد ده معناه «ماشي الحال».",
+          "answer": "Es geht.",
+          "reason": "Es geht. = ماشي الحال، لا كويس أوي ولا وحش.",
+          "nextTime": "رتّب الردود: Sehr gut ← Gut ← Es geht."
+        },
+        {
+          "id": "a1-u1-l4-e4",
+          "type": "listenType",
+          "version": 1,
+          "kc": [
+            "sehr gut.PHR"
+          ],
+          "expected": "Sehr gut",
+          "meaningAr": "كويس جداً",
+          "hint": "كلمتين، والتانية معناها كويس.",
+          "answer": "Sehr gut = كويس جداً",
+          "reason": "sehr = جداً، gut = كويس.",
+          "nextTime": "الـ s في أول الكلمة بتتنطق زي الـ «ز»."
+        },
+        {
+          "id": "a1-u1-l4-e5",
+          "type": "speak",
+          "version": 1,
+          "kc": [
+            "Wie geht's.PHR"
+          ],
+          "promptDe": "Hallo! Wie geht's?",
+          "promptAr": "أهلاً! عامل إيه؟",
+          "targetDe": "Gut, danke! Und dir?",
+          "hint": "",
+          "answer": "Gut, danke! Und dir?",
+          "reason": "",
+          "nextTime": "جرّب ترد بـ Es geht. كمان."
+        },
+        {
+          "id": "a1-u1-l4-e6",
+          "type": "match",
+          "version": 1,
+          "kc": [
+            "L4.VOC"
+          ],
+          "pairs": [
+            {
+              "ar": "كويس",
+              "de": "gut"
+            },
+            {
+              "ar": "جداً",
+              "de": "sehr"
+            },
+            {
+              "ar": "و",
+              "de": "und"
+            },
+            {
+              "ar": "ماشي الحال",
+              "de": "Es geht."
+            },
+            {
+              "ar": "عامل إيه؟",
+              "de": "Wie geht's?"
+            }
+          ],
+          "germanOrder": [
+            4,
+            2,
+            0,
+            3,
+            1
+          ],
+          "hint": "",
+          "answer": "gut · sehr · und · Es geht. · Wie geht's?",
+          "reason": "",
+          "nextTime": ""
+        }
+      ]
+    }
+  ]
+}

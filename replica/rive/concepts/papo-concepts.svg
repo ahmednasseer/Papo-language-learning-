@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 720" width="2000" height="720">
+  <rect width="2000" height="720" fill="#FFFBF5"/>
+
+  <!-- ================= A · "Bean" — very simple and round (closest to Duolingo-level simplicity) ================= -->
+  <g transform="translate(0,40)">
+    <ellipse cx="250" cy="565" rx="125" ry="13" fill="#1E1B2E" opacity="0.12"/>
+    <ellipse cx="208" cy="556" rx="28" ry="13" fill="#FF9F1C"/><ellipse cx="292" cy="556" rx="28" ry="13" fill="#FF9F1C"/>
+    <path d="M238 128 C226 84 258 50 296 62 C274 72 266 92 274 124 Z" fill="#E8503D"/>
+    <path d="M222 132 C206 104 214 76 238 70 C230 92 236 112 246 130 Z" fill="#FF6B57"/>
+    <path d="M250 118 C374 118 424 186 424 324 C424 474 372 552 250 552 C128 552 76 474 76 324 C76 186 126 118 250 118 Z" fill="#FF6B57"/>
+    <path d="M414 380 C404 494 354 552 250 552 C178 552 128 520 102 470 C160 522 304 530 364 470 C394 440 408 410 414 380 Z" fill="#E8503D"/>
+    <ellipse cx="250" cy="438" rx="98" ry="92" fill="#FFD8A8"/>
+    <ellipse cx="88" cy="384" rx="30" ry="58" transform="rotate(18 88 384)" fill="#E8503D"/>
+    <ellipse cx="412" cy="384" rx="30" ry="58" transform="rotate(-18 412 384)" fill="#E8503D"/>
+    <circle cx="192" cy="262" r="56" fill="#FFFFFF"/><circle cx="308" cy="262" r="56" fill="#FFFFFF"/>
+    <circle cx="202" cy="270" r="32" fill="#1E1B2E"/><circle cx="298" cy="270" r="32" fill="#1E1B2E"/>
+    <circle cx="214" cy="256" r="11" fill="#FFFFFF"/><circle cx="310" cy="256" r="11" fill="#FFFFFF"/>
+    <ellipse cx="146" cy="328" rx="24" ry="13" fill="#FF3D6E" opacity="0.35"/><ellipse cx="354" cy="328" rx="24" ry="13" fill="#FF3D6E" opacity="0.35"/>
+    <path d="M222 308 C232 292 268 292 278 308 C274 336 260 352 250 356 C240 352 226 336 222 308 Z" fill="#FFC43D"/>
+    <path d="M230 330 C240 342 260 342 270 330 C264 346 256 354 250 356 C244 354 236 346 230 330 Z" fill="#F0A520"/>
+  </g>
+
+  <!-- ================= B · Cockatoo — white with a big yellow crest ================= -->
+  <g transform="translate(500,40)">
+    <ellipse cx="250" cy="565" rx="120" ry="13" fill="#1E1B2E" opacity="0.12"/>
+    <path d="M206 548 l-10 14 h28 z M294 548 l10 14 h-28 z" fill="#8A8FA0"/>
+    <g fill="#FFD23F">
+      <path d="M232 170 C196 120 170 60 182 20 C206 60 228 110 252 160 Z"/>
+      <path d="M248 162 C232 100 238 40 266 6 C276 56 272 110 266 160 Z" fill="#FFC21A"/>
+      <path d="M262 164 C276 104 306 58 344 40 C330 88 304 130 280 172 Z"/>
+      <path d="M276 176 C306 138 346 116 384 116 C356 146 322 168 290 190 Z" fill="#FFC21A"/>
+    </g>
+    <path d="M250 150 C366 150 420 230 420 346 C420 480 360 556 250 556 C140 556 80 480 80 346 C80 230 134 150 250 150 Z" fill="#FAFAF5"/>
+    <path d="M404 300 C428 400 400 520 310 548 C380 500 404 420 392 330 Z" fill="#DDE3EE"/>
+    <path d="M90 380 C70 440 90 510 140 530 C126 490 120 440 128 400 Z" fill="#E6EBF3"/>
+    <path d="M410 380 C430 440 410 510 360 530 C374 490 380 440 372 400 Z" fill="#D2D9E6"/>
+    <circle cx="196" cy="290" r="46" fill="#9FDCFF"/><circle cx="304" cy="290" r="46" fill="#9FDCFF"/>
+    <circle cx="198" cy="292" r="31" fill="#1E1B2E"/><circle cx="302" cy="292" r="31" fill="#1E1B2E"/>
+    <circle cx="209" cy="279" r="10" fill="#FFFFFF"/><circle cx="313" cy="279" r="10" fill="#FFFFFF"/>
+    <ellipse cx="148" cy="352" rx="28" ry="18" fill="#FFB547" opacity="0.6"/><ellipse cx="352" cy="352" rx="28" ry="18" fill="#FFB547" opacity="0.6"/>
+    <path d="M220 336 C228 314 272 314 280 336 C286 370 268 400 246 412 C254 388 248 370 226 362 C218 356 216 346 220 336 Z" fill="#3A3F4B"/>
+    <path d="M232 330 C242 320 262 320 270 330 C256 328 244 330 236 338 Z" fill="#6B7180"/>
+  </g>
+
+  <!-- ================= C · Budgie — small, round, sky blue with a white face ================= -->
+  <g transform="translate(1000,40)">
+    <ellipse cx="250" cy="565" rx="115" ry="13" fill="#1E1B2E" opacity="0.12"/>
+    <path d="M214 548 l-12 14 h30 z M286 548 l12 14 h-30 z" fill="#E8A0A8"/>
+    <path d="M250 150 C372 150 428 240 428 360 C428 480 360 556 250 556 C140 556 72 480 72 360 C72 240 128 150 250 150 Z" fill="#5DB7F0"/>
+    <path d="M412 300 C436 410 404 520 300 550 C376 500 404 420 396 330 Z" fill="#3F98D6"/>
+    <path d="M250 150 C320 150 372 186 396 238 C352 214 300 206 250 206 C200 206 148 214 104 238 C128 186 180 150 250 150 Z" fill="#F6FBFF"/>
+    <path d="M120 220 q20 -12 40 0 q20 -12 40 0 q20 -12 40 0 q20 -12 40 0 q20 -12 40 0 q20 -12 40 0 M150 186 q20 -12 40 0 q20 -12 40 0 q20 -12 40 0 q20 -12 40 0 q20 -12 40 0" fill="none" stroke="#1E1B2E" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+    <path d="M118 250 C150 222 200 212 250 212 C300 212 350 222 382 250 C386 330 330 386 250 388 C170 386 114 330 118 250 Z" fill="#F6FBFF"/>
+    <ellipse cx="136" cy="354" rx="22" ry="30" fill="#7B6CF0"/><ellipse cx="364" cy="354" rx="22" ry="30" fill="#7B6CF0"/>
+    <circle cx="214" cy="398" r="9" fill="#1E1B2E"/><circle cx="250" cy="404" r="9" fill="#1E1B2E"/><circle cx="286" cy="398" r="9" fill="#1E1B2E"/>
+    <circle cx="196" cy="290" r="40" fill="#FFFFFF"/><circle cx="304" cy="290" r="40" fill="#FFFFFF"/>
+    <circle cx="200" cy="294" r="28" fill="#1E1B2E"/><circle cx="300" cy="294" r="28" fill="#1E1B2E"/>
+    <circle cx="210" cy="282" r="9" fill="#FFFFFF"/><circle cx="310" cy="282" r="9" fill="#FFFFFF"/>
+    <circle cx="190" cy="304" r="4" fill="#FFFFFF"/><circle cx="290" cy="304" r="4" fill="#FFFFFF"/>
+    <path d="M232 318 C238 308 262 308 268 318 Z" fill="#4D8DF0"/>
+    <path d="M230 322 C238 312 262 312 270 322 C268 344 258 358 250 362 C242 358 232 344 230 322 Z" fill="#F2C14E"/>
+    <ellipse cx="96" cy="430" rx="34" ry="70" transform="rotate(14 96 430)" fill="#3F98D6"/>
+    <ellipse cx="404" cy="430" rx="34" ry="70" transform="rotate(-14 404 430)" fill="#3F98D6"/>
+  </g>
+
+  <!-- ================= D · Learner macaw — red, with headphones and a German pin ================= -->
+  <g transform="translate(1500,40)">
+    <ellipse cx="250" cy="565" rx="120" ry="13" fill="#1E1B2E" opacity="0.12"/>
+    <ellipse cx="210" cy="556" rx="26" ry="12" fill="#6E6585"/><ellipse cx="290" cy="556" rx="26" ry="12" fill="#6E6585"/>
+    <path d="M230 140 C214 96 232 58 270 50 C254 70 252 100 262 134 Z" fill="#FFC43D"/>
+    <path d="M254 136 C258 92 288 64 326 68 C302 82 288 108 284 140 Z" fill="#3D7DFF"/>
+    <path d="M250 128 C368 128 422 200 422 330 C422 474 366 552 250 552 C134 552 78 474 78 330 C78 200 132 128 250 128 Z" fill="#E63946"/>
+    <path d="M410 380 C402 494 350 552 250 552 C180 552 130 520 104 470 C162 522 300 530 360 470 C390 440 404 410 410 380 Z" fill="#C42B38"/>
+    <path d="M80 360 C60 420 74 500 130 528 C120 480 124 430 140 390 Z" fill="#FFC43D"/><path d="M84 470 C92 500 110 520 130 528 C124 506 122 486 124 466 Z" fill="#3D7DFF"/>
+    <path d="M420 360 C440 420 426 500 370 528 C380 480 376 430 360 390 Z" fill="#FFC43D"/><path d="M416 470 C408 500 390 520 370 528 C376 506 378 486 376 466 Z" fill="#3D7DFF"/>
+    <path d="M140 270 C140 220 178 200 214 202 C236 204 248 214 250 226 C252 214 264 204 286 202 C322 200 360 220 360 270 C360 330 318 356 250 356 C182 356 140 330 140 270 Z" fill="#FFF7F2"/>
+    <circle cx="204" cy="272" r="44" fill="#FFFFFF"/><circle cx="296" cy="272" r="44" fill="#FFFFFF"/>
+    <circle cx="210" cy="278" r="27" fill="#1E1B2E"/><circle cx="290" cy="278" r="27" fill="#1E1B2E"/>
+    <circle cx="219" cy="266" r="9" fill="#FFFFFF"/><circle cx="299" cy="266" r="9" fill="#FFFFFF"/>
+    <path d="M224 312 C232 296 268 296 276 312 C282 346 264 374 244 384 C250 362 246 344 228 336 C220 330 220 320 224 312 Z" fill="#2B2640"/>
+    <path d="M70 250 C70 140 150 92 250 92 C350 92 430 140 430 250" fill="none" stroke="#2EC4B6" stroke-width="18" stroke-linecap="round"/>
+    <rect x="52" y="234" width="46" height="84" rx="22" fill="#2EC4B6"/><rect x="402" y="234" width="46" height="84" rx="22" fill="#2EC4B6"/>
+    <rect x="62" y="246" width="26" height="60" rx="13" fill="#1E9E93"/><rect x="412" y="246" width="26" height="60" rx="13" fill="#1E9E93"/>
+    <g transform="translate(300 430)"><rect x="0" y="0" width="42" height="30" rx="6" fill="#1E1B2E"/><rect x="0" y="10" width="42" height="10" fill="#DD2C2C"/><rect x="0" y="20" width="42" height="10" rx="0" fill="#F5C400"/></g>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#1E1B2E" text-anchor="middle">
+    <text x="250" y="700">A · Bean</text>
+    <text x="750" y="700">B · Cockatoo</text>
+    <text x="1250" y="700">C · Budgie</text>
+    <text x="1750" y="700">D · Learner Macaw</text>
+  </g>
+</svg>

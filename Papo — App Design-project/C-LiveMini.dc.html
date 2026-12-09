@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Papo mini live</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sec{font:700 14px Rubik,sans-serif;color:#5E5A6E;letter-spacing:.02em;margin:0 0 12px}
+.chip{height:34px;padding:0 12px;border-radius:12px;border:2px solid #ECE7F3;background:#fff;color:#3F3B52;font:600 14px Rubik,sans-serif;cursor:pointer;box-shadow:0 3px 0 #ECE7F3;white-space:nowrap}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 #ECE7F3}
+.chip.on{background:#4B3FD8;border-color:#4B3FD8;color:#fff;box-shadow:0 3px 0 #2E2690}
+.card{background:#fff;border:2px solid #ECE7F3;border-radius:20px;box-shadow:0 4px 0 #ECE7F3}
+/* ---- the component ---- */
+.lm{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 8px 8px 10px;border-radius:20px;background:#fff;border:2px solid #ECE7F3;box-shadow:0 4px 0 #E3DEF0,0 12px 26px rgba(30,27,46,.16);animation:lmIn .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes lmIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.lm-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:none;padding:0;cursor:pointer;text-decoration:none;color:#1E1B2E;text-align:right;font-family:Rubik,sans-serif}
+.lm-av{position:relative;width:46px;height:46px;flex:none}
+.lm-av img{width:46px;height:46px;border-radius:50%;display:block;box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #E8590C}
+.lm-av.talk:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2.5px solid #34D399;animation:lmRing 1.4s ease-out infinite}
+@keyframes lmRing{from{transform:scale(.92);opacity:1}to{transform:scale(1.18);opacity:0}}
+.lm-eq{position:absolute;bottom:-3px;left:-3px;display:flex;align-items:flex-end;gap:1.5px;height:16px;padding:2px 4px;border-radius:8px;background:#0B8A63;border:2px solid #fff}
+.lm-eq b{width:2.5px;border-radius:2px;background:#fff;animation:lmEq .7s ease-in-out infinite}
+.lm-eq b:nth-child(1){height:5px;animation-delay:-.2s}.lm-eq b:nth-child(2){height:9px;animation-delay:-.45s}.lm-eq b:nth-child(3){height:6px;animation-delay:-.1s}
+@keyframes lmEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.15)}}
+.lm-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lm-top{display:flex;align-items:center;gap:6px;min-width:0}
+.lm-top b{font:700 14px Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-live{display:inline-flex;align-items:center;gap:4px;height:17px;padding:0 6px;border-radius:6px;background:#C2410C;color:#fff;font:700 10px Rubik,sans-serif;font-style:normal;letter-spacing:.03em;flex:none}
+.lm-live em{width:5px;height:5px;border-radius:50%;background:#fff;animation:lmBl 1.2s ease-in-out infinite}
+@keyframes lmBl{50%{opacity:.25}}
+.lm-txt small{font:500 12px Rubik,sans-serif;color:#5E5A6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-btn{width:38px;height:38px;border-radius:12px;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.lm-btn:active{transform:translateY(2px)}
+.lm-mic{background:#0B8A63;color:#fff;box-shadow:0 3px 0 #0B6B52}
+.lm-mic.off{background:#1E1B2E;box-shadow:0 3px 0 #000}
+.lm-hand{background:#FFF4E8;color:#8A4508;box-shadow:0 3px 0 #FDE2C4;font-size:18px}
+.lm-sum{width:auto;padding:0 12px;background:#4B3FD8;color:#fff;box-shadow:0 3px 0 #2E2690;font:700 14px Rubik,sans-serif}
+.lm-x{width:30px;height:30px;border-radius:10px;border:0;background:#F1EEFA;color:#5E5A6E;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.lm.ended .lm-av img{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #C9C2EE;filter:grayscale(.4)}
+/* bubble */
+.lb{position:relative;width:72px;height:72px;flex:none}
+.lb a{position:absolute;inset:0;border-radius:50%;display:block}
+.lb img{width:72px;height:72px;border-radius:50%;display:block;box-shadow:0 0 0 3px #fff,0 0 0 6px #E8590C,0 6px 0 6px #F5C98F,0 14px 24px rgba(30,27,46,.2)}
+.lb .lm-live{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%)}
+.lb .lb-x{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#1E1B2E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lb.talk:after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid #34D399;animation:lmRing 1.4s ease-out infinite;pointer-events:none}
+/* phone mock */
+.ph{position:relative;width:340px;height:640px;border-radius:36px;background:#FFFBF5;border:8px solid #1E1B2E;overflow:hidden;box-shadow:0 20px 40px rgba(30,27,46,.18);flex:none}
+.ph-row{height:62px;margin:0 14px 10px;border-radius:16px;background:#fff;border:2px solid #ECE7F3;box-shadow:0 3px 0 #ECE7F3}
+.ph-tab{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:2px solid #ECE7F3;display:flex;justify-content:space-around;align-items:center}
+.ph-tab span{width:28px;height:6px;border-radius:3px;background:#E3DEF0}
+.ph-tab span.on{background:#4B3FD8}
+.spec{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.6 Rubik,sans-serif;color:#3F3B52}
+.spec b{flex:none;width:26px;height:26px;border-radius:8px;background:#F1EEFA;color:#3A30B0;display:flex;align-items:center;justify-content:center;font:700 14px Rubik,sans-serif}
+.lbl{font:600 12px Rubik,sans-serif;color:#77738A;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:150ms !important;animation-iteration-count:1 !important;transition-duration:150ms !important;scroll-behavior:auto !important}}
+</style>
+</helmet>
+<div dir="rtl" style="width:1280px;height:960px;box-sizing:border-box;background:#FFFBF5;font-family:Rubik,sans-serif;color:#1E1B2E;padding:44px 48px;display:flex;flex-direction:column;gap:26px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+    <div>
+      <div style="font:600 14px Rubik,sans-serif;color:#3A30B0">Component · Mini live</div>
+      <h1 style="margin:4px 0 6px;font:800 34px Rubik,sans-serif">اللايف المصغّر</h1>
+      <p style="margin:0;font:400 16px/1.6 Rubik,sans-serif;color:#5E5A6E;max-width:640px">لما الطالب يدوس "تصغير" في غرفة اللايف، الحصة بتفضل شغالة ويرجع للتطبيق. الكارت ده بيفضل طاير فوق أي صفحة لحد ما يرجع للحصة أو يقفلها.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:460px">
+      <sc-for list="{{modes}}" as="m" hint-placeholder-count="5"><button class="{{m.cls}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:40px;flex:1;min-height:0">
+    <!-- live demo on a phone -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div class="ph">
+        <div style="padding:22px 18px 12px;font:800 22px Rubik,sans-serif">حصص لايف</div>
+        <div class="ph-row" style="height:150px;background:#1E1B2E;border-color:#1E1B2E;box-shadow:0 3px 0 #000"></div>
+        <div class="ph-row"></div><div class="ph-row"></div><div class="ph-row"></div><div class="ph-row"></div>
+        <div class="ph-tab"><span></span><span></span><span></span><span class="on"></span><span></span></div>
+
+        <sc-if value="{{showCard}}" hint-placeholder-val="{{true}}">
+          <div style="position:absolute;left:10px;right:10px;{{posStyle}}">
+            <div class="{{lmCls}}" role="region" aria-label="الحصة اللايف">
+              <a class="lm-open" href="P11-LiveRoom.dc.html" aria-label="ارجع للحصة">
+                <span class="{{avCls}}"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""><sc-if value="{{showEq}}" hint-placeholder-val="{{true}}"><i class="lm-eq" aria-hidden="true"><b></b><b></b><b></b></i></sc-if></span>
+                <span class="lm-txt"><span class="lm-top"><sc-if value="{{isLive}}" hint-placeholder-val="{{true}}"><i class="lm-live"><em></em>LIVE</i></sc-if><b>حصة A1 · في المطعم</b></span><small>{{sub}}</small></span>
+              </a>
+              <sc-if value="{{showMic}}" hint-placeholder-val="{{false}}"><button class="{{micCls}}" onClick="{{toggleMic}}" aria-label="{{micAria}}"><svg class="i" viewBox="0 0 24 24"><path d="{{micPath}}"></path></svg></button></sc-if>
+              <sc-if value="{{showHand}}" hint-placeholder-val="{{false}}"><button class="lm-btn lm-hand" onClick="{{lowerHand}}" aria-label="نزّل إيدك">✋</button></sc-if>
+              <sc-if value="{{showSum}}" hint-placeholder-val="{{false}}"><a class="lm-btn lm-sum" href="P9-AiChat.dc.html" style="text-decoration:none">الملخص</a></sc-if>
+              <button class="lm-x" onClick="{{close}}" aria-label="اقفل اللايف المصغّر"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{showBubble}}" hint-placeholder-val="{{false}}">
+          <div style="position:absolute;left:18px;{{posStyle}}">
+            <div class="{{lbCls}}"><a href="P11-LiveRoom.dc.html" aria-label="ارجع للحصة"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""></a><i class="lm-live"><em></em>LIVE</i><button class="lb-x" onClick="{{close}}" aria-label="اقفل"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{closed}}" hint-placeholder-val="{{false}}">
+          <div style="position:absolute;left:14px;right:14px;bottom:76px;padding:10px 12px;border-radius:14px;background:#1E1B2E;color:#fff;font:500 14px Rubik,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:8px">خرجت من الحصة<button onClick="{{reopen}}" style="border:0;background:none;color:#FDBA74;font:700 14px Rubik,sans-serif;cursor:pointer">رجّعها</button></div>
+        </sc-if>
+      </div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{sizes}}" as="s" hint-placeholder-count="2"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for>
+        <sc-for list="{{places}}" as="s" hint-placeholder-count="2"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for>
+      </div>
+    </div>
+
+    <!-- states + specs -->
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:22px">
+      <div>
+        <h2 class="sec">الحالات</h2>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+          <div><div class="lbl">المدرّسة بتتكلم</div>
+            <div class="lm" style="animation:none"><span class="lm-open"><span class="lm-av talk"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""><i class="lm-eq" aria-hidden="true"><b></b><b></b><b></b></i></span><span class="lm-txt"><span class="lm-top"><i class="lm-live"><em></em>LIVE</i><b>حصة A1 · في المطعم</b></span><small>م. سارة بتتكلم…</small></span></span><span class="lm-x"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></div></div>
+          <div><div class="lbl">إنت على المايك</div>
+            <div class="lm" style="animation:none"><span class="lm-open"><span class="lm-av"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""></span><span class="lm-txt"><span class="lm-top"><i class="lm-live"><em></em>LIVE</i><b>حصة A1 · في المطعم</b></span><small>إنت على المنصة · المايك مفتوح</small></span></span><span class="lm-btn lm-mic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span></div></div>
+          <div><div class="lbl">المايك مقفول</div>
+            <div class="lm" style="animation:none"><span class="lm-open"><span class="lm-av"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""></span><span class="lm-txt"><span class="lm-top"><i class="lm-live"><em></em>LIVE</i><b>حصة A1 · في المطعم</b></span><small>إنت على المنصة · المايك مقفول</small></span></span><span class="lm-btn lm-mic off"><svg class="i" viewBox="0 0 24 24"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5 2M15 9.3V6a3 3 0 0 0-6-.6M5 11a7 7 0 0 0 11 5.5M12 18v3"></path></svg></span></div></div>
+          <div><div class="lbl">إيده مرفوعة</div>
+            <div class="lm" style="animation:none"><span class="lm-open"><span class="lm-av"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""></span><span class="lm-txt"><span class="lm-top"><i class="lm-live"><em></em>LIVE</i><b>حصة A1 · في المطعم</b></span><small>إيدك مرفوعة · مستني دورك</small></span></span><span class="lm-btn lm-hand">✋</span></div></div>
+          <div><div class="lbl">الحصة خلصت</div>
+            <div class="lm ended" style="animation:none"><span class="lm-open"><span class="lm-av"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""></span><span class="lm-txt"><span class="lm-top"><b>حصة A1 · في المطعم</b></span><small>الحصة خلصت · +30 XP</small></span></span><span class="lm-btn lm-sum">الملخص</span></div></div>
+          <div><div class="lbl">فقاعة (لما تسحبه للجنب)</div>
+            <div style="display:flex;align-items:center;gap:22px;padding:10px 14px">
+              <div class="lb talk"><img src="./assets/7d3cc3dcf3d59fe6e9464b5eaa4eb338.png" alt=""><i class="lm-live"><em></em>LIVE</i><span class="lb-x"><svg class="i" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></div>
+              <div style="font:400 14px/1.6 Rubik,sans-serif;color:#5E5A6E">بتاخد مكان أقل. الحلقة الخضرا بتنوّر لما حد بيتكلم.</div>
+            </div></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+        <h2 class="sec" style="margin:0">المواصفات</h2>
+        <div class="spec"><b>1</b><span>الكارت عرضه الشاشة ناقص 12 من كل جنب، وارتفاعه 64، وبيقف فوق البار اللي تحت بـ 12. ركن مدوّر 20، وحافة 2 بلون <span dir="ltr" lang="de">#ECE7F3</span>، وظل تحت <span dir="ltr" lang="de">#E3DEF0</span>.</span></div>
+        <div class="spec"><b>2</b><span>الدوسة على الصورة أو الاسم بترجّعك للغرفة. زرار ✕ بيخرجك من الحصة، ويطلع تنبيه فيه "رجّعها".</span></div>
+        <div class="spec"><b>3</b><span>الزرار اللي على الشمال بيتغير حسب حالتك: مايك أخضر لو إنت على المنصة، وأسود لو مقفول، و✋ لو إيدك مرفوعة، و"الملخص" لما الحصة تخلص.</span></div>
+        <div class="spec"><b>4</b><span>بيتسحب فوق أو تحت. ولو اتسحب للجنب بيتحول لفقاعة 72.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'speak', mic: true, size: 'card', pos: 'bottom', closed: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const M = [['speak', 'المدرّسة بتتكلم'], ['mine', 'إنت على المايك'], ['hand', 'إيدك مرفوعة'], ['ended', 'الحصة خلصت']];
+    const sub = { speak: 'م. سارة بتتكلم…', mine: s.mic ? 'إنت على المنصة · المايك مفتوح' : 'إنت على المنصة · المايك مقفول', hand: 'إيدك مرفوعة · مستني دورك', ended: 'الحصة خلصت · +30 XP' }[s.mode];
+    const card = s.size === 'card' && !s.closed, bubble = s.size === 'bubble' && !s.closed;
+    return {
+      modes: M.map(([k, label]) => ({ label, cls: s.mode === k ? 'chip on' : 'chip', pick: () => this.setState({ mode: k, closed: false, mic: true }) })),
+      sizes: [['card', 'كارت'], ['bubble', 'فقاعة']].map(([k, label]) => ({ label, cls: s.size === k ? 'chip on' : 'chip', pick: () => this.setState({ size: k, closed: false }) })),
+      places: [['bottom', 'تحت'], ['top', 'فوق']].map(([k, label]) => ({ label, cls: s.pos === k ? 'chip on' : 'chip', pick: () => this.setState({ pos: k }) })),
+      showCard: card, showBubble: bubble, closed: s.closed,
+      posStyle: s.pos === 'bottom' ? 'bottom:74px' : 'top:72px',
+      lmCls: 'lm' + (s.mode === 'ended' ? ' ended' : ''),
+      avCls: 'lm-av' + (s.mode === 'speak' ? ' talk' : ''), lbCls: 'lb' + (s.mode === 'speak' ? ' talk' : ''),
+      showEq: s.mode === 'speak', isLive: s.mode !== 'ended', sub,
+      showMic: s.mode === 'mine', micCls: 'lm-btn lm-mic' + (s.mic ? '' : ' off'), micAria: s.mic ? 'اقفل المايك' : 'افتح المايك',
+      micPath: s.mic ? 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3' : 'M3 3l18 18M9 9v3a3 3 0 0 0 5 2M15 9.3V6a3 3 0 0 0-6-.6M5 11a7 7 0 0 0 11 5.5M12 18v3',
+      toggleMic: () => this.setState({ mic: !s.mic }),
+      showHand: s.mode === 'hand', lowerHand: () => this.setState({ mode: 'speak' }),
+      showSum: s.mode === 'ended',
+      close: () => this.setState({ closed: true }), reopen: () => this.setState({ closed: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

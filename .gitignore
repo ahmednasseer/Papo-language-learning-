@@ -1,0 +1,34 @@
+# Papo: what never goes to GitHub («الكود على GitHub», ADR-0033).
+
+# Secrets and owner-only files
+.env
+*.env
+!.env.example
+**/android/key.properties
+**/*.jks
+**/*.keystore
+cdk.context.local.json
+.claude/settings.local.json
+
+# Build output and dependencies
+build/
+**/build/
+node_modules/
+cdk.out/
+.dart_tool/
+__pycache__/
+*.pyc
+target/
+
+# Separate repositories kept inside tools/
+tools/co-rive/
+tools/rive-rs-cli/
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Third-party Rive editor binaries (50+ MB each); reinstall, do not version
+tools/rive/

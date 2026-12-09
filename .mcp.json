@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "rive": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "F:/New folder/tools/rive-mcp/node_modules/rive-mcp-server/dist/index.js"
+      ],
+      "env": {}
+    }
+  }
+}

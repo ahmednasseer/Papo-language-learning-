@@ -1,0 +1,4147 @@
+{
+  "@@locale": "ar",
+  "appTitle": "Papo",
+  "@appTitle": {
+    "description": "App name in the task switcher."
+  },
+  "homeUnitLabel": "الوحدة {unit} · {level}",
+  "@homeUnitLabel": {
+    "description": "Unit number and CEFR level above the unit title on home.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "Unit number, e.g. 1."
+      },
+      "level": {
+        "type": "String",
+        "description": "CEFR level, e.g. A1."
+      }
+    }
+  },
+  "homeLessonsDone": "{done} من {total} دروس",
+  "@homeLessonsDone": {
+    "description": "Lessons finished in the current unit.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Finished lessons."
+      },
+      "total": {
+        "type": "int",
+        "description": "Lessons in the unit."
+      }
+    }
+  },
+  "homeNodeStart": "ابدأ",
+  "@homeNodeStart": {
+    "description": "Bubble above the current lesson node."
+  },
+  "homeNodeDone": "درس {number}، خلص. دوس تعيده",
+  "@homeNodeDone": {
+    "description": "Screen reader label of a finished lesson node.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "Lesson number in the unit."
+      }
+    }
+  },
+  "homeNodeCurrent": "درس {number}، ابدأ",
+  "@homeNodeCurrent": {
+    "description": "Screen reader label of the next lesson node.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "Lesson number in the unit."
+      }
+    }
+  },
+  "homeNodeLocked": "درس {number}، بيتفتح بعد الدرس اللي قبله",
+  "@homeNodeLocked": {
+    "description": "Screen reader label of a locked lesson node.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "Lesson number in the unit."
+      }
+    }
+  },
+  "homeNodeSoon": "درس {number}، جاي قريب",
+  "@homeNodeSoon": {
+    "description": "Lesson whose content is not in this version yet.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "Lesson number in the unit."
+      }
+    }
+  },
+  "homeChest": "صندوق الوحدة: {gems} جوهرة و{freezes} تجميدة. بيتفتح لما تخلص الوحدة",
+  "@homeChest": {
+    "description": "Chest node, locked.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      },
+      "freezes": {
+        "type": "int",
+        "description": "freezes"
+      }
+    }
+  },
+  "streakDays": "{count, plural, =0{السلسلة: ولا يوم لسه} =1{السلسلة: يوم واحد} =2{السلسلة: يومين} few{السلسلة: {count} أيام} many{السلسلة: {count} يوم} other{السلسلة: {count} يوم}}",
+  "@streakDays": {
+    "description": "Streak count for screen readers and the lesson-end card.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Days in a row."
+      }
+    },
+    "x-register": "voice"
+  },
+  "gemsCount": "{count, plural, =0{مفيش جواهر لسه} =1{جوهرة واحدة} =2{جوهرتين} few{{count} جواهر} many{{count} جوهرة} other{{count} جوهرة}}",
+  "@gemsCount": {
+    "description": "Gems balance for screen readers.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Gems owned."
+      }
+    }
+  },
+  "xpCount": "{count} XP",
+  "@xpCount": {
+    "description": "XP total.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "description": "XP, already formatted with «شكل الأرقام متثبّت» digits."
+      }
+    }
+  },
+  "pendingSync": "لسه بيتأكد",
+  "@pendingSync": {
+    "description": "Shown next to XP and streak until the server confirms them."
+  },
+  "lessonClose": "اخرج من الدرس",
+  "@lessonClose": {
+    "description": "Close button label in the lesson top bar."
+  },
+  "lessonProgress": "خلصت {done} من {total}",
+  "@lessonProgress": {
+    "description": "Screen reader value of the lesson progress bar.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "Exercises done."
+      },
+      "total": {
+        "type": "int",
+        "description": "Exercises in this lesson, including retries."
+      }
+    }
+  },
+  "lessonRetryBadge": "سؤال غلطت فيه قبل كده",
+  "@lessonRetryBadge": {
+    "description": "Badge on an exercise that comes back at the end."
+  },
+  "exPickImageTitle": "اختر الصورة الصحيحة",
+  "@exPickImageTitle": {
+    "description": "Instruction (base layer, «طبقتين لغة»، «شكل الفصحى البيضاء»)."
+  },
+  "exWordBankTitle": "ترجم هذه الجملة",
+  "@exWordBankTitle": {
+    "description": "Instruction (base layer)."
+  },
+  "exWordBankEmpty": "اضغط على الكلمات بالأسفل لتكوين الجملة",
+  "@exWordBankEmpty": {
+    "description": "Instruction (base layer)."
+  },
+  "exWordBankRemove": "شيل {word}",
+  "@exWordBankRemove": {
+    "description": "Screen reader label to remove a placed word.",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "description": "German word."
+      }
+    }
+  },
+  "exListenTitle": "اكتب ما تسمعه",
+  "@exListenTitle": {
+    "description": "Instruction (base layer)."
+  },
+  "exListenPlay": "اسمع",
+  "@exListenPlay": {
+    "description": "Play audio button."
+  },
+  "exListenSlow": "بطيء",
+  "@exListenSlow": {
+    "description": "Play audio slowly button."
+  },
+  "exListenField": "إجابتك بالألمانية",
+  "@exListenField": {
+    "description": "Field (base layer)."
+  },
+  "exListenCantHear": "مش قادر أسمع دلوقتي",
+  "@exListenCantHear": {
+    "description": "Learner cannot listen now; shows the sentence written instead."
+  },
+  "exListenWritten": "اكتب هذه الجملة:",
+  "@exListenWritten": {
+    "description": "Instruction (base layer)."
+  },
+  "exListenAudioMissing": "لم يُحمَّل صوت هذا الدرس بعد، فاقرأ الجملة واكتبها.",
+  "@exListenAudioMissing": {
+    "description": "Audio missing (base layer)."
+  },
+  "check": "تحقّق",
+  "@check": {
+    "description": "Button (base layer)."
+  },
+  "continueAction": "متابعة",
+  "@continueAction": {
+    "description": "Button (base layer)."
+  },
+  "tryAgain": "جرّب تاني",
+  "@tryAgain": {
+    "description": "Try the same exercise again after a hint."
+  },
+  "fbCorrectTitle": "برافو! إجابة صح",
+  "@fbCorrectTitle": {
+    "description": "Feedback title, correct answer.",
+    "x-register": "voice"
+  },
+  "fbCorrectMeaning": "معناها:",
+  "@fbCorrectMeaning": {
+    "description": "Label before the answer meaning.",
+    "x-register": "voice"
+  },
+  "fbHintTitle": "مش مظبوطة لسه",
+  "@fbHintTitle": {
+    "description": "Feedback title, first wrong attempt («تلميح قبل الإجابة»).",
+    "x-register": "voice"
+  },
+  "fbHintLabel": "تلميح:",
+  "@fbHintLabel": {
+    "description": "Label before the hint.",
+    "x-register": "voice"
+  },
+  "fbNearMissTitle": "قرّبت أوي!",
+  "@fbNearMissTitle": {
+    "description": "Feedback title when the typed answer is one letter off; a free second look, not a mistake («تلميح قبل الإجابة»).",
+    "x-register": "voice"
+  },
+  "fbNearMissBody": "فيه حرف واحد مختلف. بص على الكلمة تاني وصلّحه.",
+  "@fbNearMissBody": {
+    "description": "Feedback line under «قرّبت أوي!».",
+    "x-register": "voice"
+  },
+  "lessonInARow": "{count, plural, =0{لسه مفيش صح ورا بعض} =1{صح واحدة} =2{صحّين ورا بعض} few{{count} صح ورا بعض} many{{count} صح ورا بعض} other{{count} صح ورا بعض}}",
+  "@lessonInARow": {
+    "description": "Small counter over the lesson progress bar, shown from 3 right first tries in a row («احتفال قصير»).",
+    "x-register": "voice",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "doneNextTalkTitle": "اتكلم مع Papo عن اللي اتعلمته",
+  "@doneNextTalkTitle": {
+    "description": "Lesson-end card that opens Papo AI.",
+    "x-register": "voice"
+  },
+  "doneNextTalkBody": "جرّب الكلمات الجديدة في كلام حقيقي، وPapo بيصحح غلطة واحدة في المرة.",
+  "@doneNextTalkBody": {
+    "description": "Body of the Papo AI card at lesson end («Papo صاحبك مش أداة»).",
+    "x-register": "voice"
+  },
+  "doneNextLiveTitle": "حصة لايف مع مدرّس",
+  "@doneNextLiveTitle": {
+    "description": "Lesson-end card that opens the live classes tab.",
+    "x-register": "voice"
+  },
+  "doneNextLiveBody": "6 متعلمين بالكتير، والمدرّس عارف غلطاتك.",
+  "@doneNextLiveBody": {
+    "description": "Body of the live card at lesson end («اللايف 6 بالكتير»).",
+    "x-register": "voice"
+  },
+  "fbRevealTitle": "قربت جداً!",
+  "@fbRevealTitle": {
+    "description": "Feedback title, second wrong attempt; shows the answer.",
+    "x-register": "voice"
+  },
+  "fbRevealAnswer": "الإجابة الصح:",
+  "@fbRevealAnswer": {
+    "description": "Label before the correct answer.",
+    "x-register": "voice"
+  },
+  "fbWhy": "ليه؟",
+  "@fbWhy": {
+    "description": "Label before the one-line reason.",
+    "x-register": "voice"
+  },
+  "fbNextTime": "المرة الجاية:",
+  "@fbNextTime": {
+    "description": "Label before the next-step tip («التصحيح بيقول الخطوة الجاية»).",
+    "x-register": "voice"
+  },
+  "fbComesBack": "هنرجعله تاني في آخر الدرس.",
+  "@fbComesBack": {
+    "description": "The missed exercise comes back once at the end.",
+    "x-register": "voice"
+  },
+  "quitTitle": "تحب توقف هنا؟",
+  "@quitTitle": {
+    "description": "Dialog title when leaving a lesson.",
+    "x-register": "voice"
+  },
+  "quitBody": "{count, plural, =0{خلصت كل الأسئلة.} =1{فاضلك سؤال واحد. تقدر تكمّله دلوقتي أو في أي وقت تاني.} =2{فاضلك سؤالين. تقدر تكمّلهم دلوقتي أو في أي وقت تاني.} few{فاضلك {count} أسئلة. تقدر تكمّلهم دلوقتي أو في أي وقت تاني.} many{فاضلك {count} سؤال. تقدر تكمّلهم دلوقتي أو في أي وقت تاني.} other{فاضلك {count} سؤال. تقدر تكمّلهم دلوقتي أو في أي وقت تاني.}}",
+  "@quitBody": {
+    "description": "Calm leave dialog; no guilt («ممنوع العداد وبيع حماية السلسلة», «Papo عمره ما يحسّس بالذنب»).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "Exercises left."
+      }
+    },
+    "x-register": "voice"
+  },
+  "quitContinue": "كمّل الدرس",
+  "@quitContinue": {
+    "description": "Stay in the lesson.",
+    "x-register": "voice"
+  },
+  "quitExit": "اخرج",
+  "@quitExit": {
+    "description": "Leave the lesson.",
+    "x-register": "voice"
+  },
+  "doneTitle": "{perfect, select, true{خلصت الدرس من غير ولا غلطة!} other{خلصت الدرس!}}",
+  "@doneTitle": {
+    "description": "Lesson-end title.",
+    "placeholders": {
+      "perfect": {
+        "type": "String",
+        "description": "'true' when no answer had to be revealed."
+      }
+    },
+    "x-register": "voice"
+  },
+  "doneCanNow": "{gender, select, female{بقيتي تقدري:} male{بقيت تقدر:} other{بقيت تقدر:}}",
+  "@doneCanNow": {
+    "description": "Lead-in of the can-do line («بداية ونهاية حلوة»). Gender select per «select على النوع».",
+    "placeholders": {
+      "gender": {
+        "type": "String",
+        "description": "female, male or other."
+      }
+    },
+    "x-register": "voice"
+  },
+  "doneXp": "+{xp} XP",
+  "@doneXp": {
+    "description": "XP earned in this lesson.",
+    "placeholders": {
+      "xp": {
+        "type": "int",
+        "description": "XP for the lesson."
+      }
+    },
+    "x-register": "voice"
+  },
+  "doneWords": "{count, plural, =0{مفيش كلمات جديدة} =1{+كلمة واحدة تقدر تستخدمها} =2{+كلمتين تقدر تستخدمهم} few{+{count} كلمات تقدر تستخدمها} many{+{count} كلمة تقدر تستخدمها} other{+{count} كلمة تقدر تستخدمها}}",
+  "@doneWords": {
+    "description": "New usable words after the lesson («احتفال قصير»).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "New words."
+      }
+    },
+    "x-register": "voice"
+  },
+  "donePendingNote": "الـ XP والسلسلة بيتأكدوا أول ما يبقى فيه نت.",
+  "@donePendingNote": {
+    "description": "Device numbers are confirmed by the server later («رقم السيرفر يكسب»).",
+    "x-register": "voice"
+  },
+  "doneOk": "تمام",
+  "@doneOk": {
+    "description": "Close the lesson-end screen.",
+    "x-register": "voice"
+  },
+  "failureStorage": "تعذّر الحفظ على الهاتف الآن. أغلق التطبيق وافتحه مجددًا، وتقدّمك السابق محفوظ.",
+  "@failureStorage": {
+    "description": "Error (base layer)."
+  },
+  "failureContent": "هذا الدرس غير موجود على هاتفك بعد.",
+  "@failureContent": {
+    "description": "Error (base layer)."
+  },
+  "failureOffline": "لا يوجد اتصال بالإنترنت الآن. الدروس تعمل دون إنترنت.",
+  "@failureOffline": {
+    "description": "Error (base layer)."
+  },
+  "failureAudio": "لم يُحمَّل الصوت بعد.",
+  "@failureAudio": {
+    "description": "Error (base layer)."
+  },
+  "failureUnexpected": "حدث خطأ غير متوقع من جهتنا، وليس منك. حاول مرة أخرى.",
+  "@failureUnexpected": {
+    "description": "Error (base layer, «أخطاء AppFailure»)."
+  },
+  "retry": "حاول مرة أخرى",
+  "@retry": {
+    "description": "Button (base layer)."
+  },
+  "backHome": "العودة إلى الرئيسية",
+  "@backHome": {
+    "description": "Button (base layer)."
+  },
+  "tabHome": "الرئيسية",
+  "@tabHome": {
+    "description": "Tab bar: home."
+  },
+  "tabPractice": "تدريب",
+  "@tabPractice": {
+    "description": "Tab bar: practice."
+  },
+  "tabAi": "Papo AI",
+  "@tabAi": {
+    "description": "Tab bar: AI chat."
+  },
+  "tabLive": "لايف",
+  "@tabLive": {
+    "description": "Tab bar: live classes."
+  },
+  "tabMe": "حسابي",
+  "@tabMe": {
+    "description": "Tab bar: account."
+  },
+  "homeCourseLabel": "الكورس: ألماني. المستوى وتحضير Goethe",
+  "@homeCourseLabel": {
+    "description": "Course flag counter."
+  },
+  "plusTitle": "Papo Plus",
+  "@plusTitle": {
+    "description": "Plus subscription."
+  },
+  "homeLevelPercent": "{percent}% من طريقك لـ {level}",
+  "@homeLevelPercent": {
+    "description": "Share of the level done.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "description": "percent"
+      },
+      "level": {
+        "type": "String",
+        "description": "level"
+      }
+    }
+  },
+  "homeLevelUnderOne": "أول خطوة في طريقك لـ {level}",
+  "@homeLevelUnderOne": {
+    "description": "Under 1% of the level done.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "level"
+      }
+    }
+  },
+  "homeTodayMinutes": "النهارده {done} من {goal} دقايق",
+  "@homeTodayMinutes": {
+    "description": "Today's minutes against the daily goal («بداية ونهاية حلوة»).",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "done"
+      },
+      "goal": {
+        "type": "int",
+        "description": "goal"
+      }
+    }
+  },
+  "homeGuide": "دليل الوحدة {unit}",
+  "@homeGuide": {
+    "description": "Unit guide button.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "homeGrammarLabel": "درس قواعد:",
+  "@homeGrammarLabel": {
+    "description": "Grammar card label."
+  },
+  "homeGrammarWhy": "{minutes} دقايق · ليه بنقول Ich bin müde",
+  "@homeGrammarWhy": {
+    "description": "Grammar card detail.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "homeGrammarDone": "خلصته · اتضاف لـ«قواعدي»",
+  "@homeGrammarDone": {
+    "description": "Grammar card when finished."
+  },
+  "homeGrammarCard": "درس قواعد {title}، {minutes} دقايق",
+  "@homeGrammarCard": {
+    "description": "Grammar card label for screen readers.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "description": "title"
+      },
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "homeNextOpen": "اتفتحت!",
+  "@homeNextOpen": {
+    "description": "Next unit is open."
+  },
+  "homeNextLocked": "بتتفتح بعد الوحدة دي",
+  "@homeNextLocked": {
+    "description": "Next unit is locked."
+  },
+  "homeChestReady": "صندوق الوحدة جاهز: {gems} جوهرة و{freezes} تجميدة. دوس تفتحه",
+  "@homeChestReady": {
+    "description": "Chest node, ready.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      },
+      "freezes": {
+        "type": "int",
+        "description": "freezes"
+      }
+    }
+  },
+  "homeChestReward": "{gems} جوهرة + {freezes} تجميدة",
+  "@homeChestReward": {
+    "description": "Chest bubble: fixed reward («الصندوق محتواه باين»).",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      },
+      "freezes": {
+        "type": "int",
+        "description": "freezes"
+      }
+    }
+  },
+  "lessonPlayLine": "اسمع: {meaning}",
+  "@lessonPlayLine": {
+    "description": "Play a German line; label carries its Arabic meaning.",
+    "placeholders": {
+      "meaning": {
+        "type": "String",
+        "description": "meaning"
+      }
+    }
+  },
+  "lessonRuleLabel": "القاعدة",
+  "@lessonRuleLabel": {
+    "description": "Label (base layer)."
+  },
+  "lessonGotIt": "فهمت، كمّل",
+  "@lessonGotIt": {
+    "description": "Leave a teaching step."
+  },
+  "lessonLetsPractice": "يلا نتمرن",
+  "@lessonLetsPractice": {
+    "description": "Leave the rule table."
+  },
+  "reviewNothingDue": "مفيش كلمات محتاجة مراجعة دلوقتي. كلماتك ثابتة، وهترجعلك لما ييجي ميعادها.",
+  "@reviewNothingDue": {
+    "description": "Review opened with nothing due («كل حالة مكتوبة»).",
+    "x-register": "voice"
+  },
+  "exSpeakTitle": "أجب بصوتك",
+  "@exSpeakTitle": {
+    "description": "Instruction (base layer)."
+  },
+  "exSpeakPlayPrompt": "اسمع سؤال Papo: {meaning}",
+  "@exSpeakPlayPrompt": {
+    "description": "Play Papo's question.",
+    "placeholders": {
+      "meaning": {
+        "type": "String",
+        "description": "meaning"
+      }
+    }
+  },
+  "exSpeakPromptMeaning": "{meaning} (دوس تسمع)",
+  "@exSpeakPromptMeaning": {
+    "description": "Meaning under Papo's German question.",
+    "placeholders": {
+      "meaning": {
+        "type": "String",
+        "description": "meaning"
+      }
+    }
+  },
+  "exSpeakSay": "قول:",
+  "@exSpeakSay": {
+    "description": "Label before the sentence to say."
+  },
+  "exSpeakHearModel": "اسمع الجملة",
+  "@exSpeakHearModel": {
+    "description": "Hear the model sentence."
+  },
+  "exSpeakMicWhy": "محتاجين الميكروفون علشان نسمع نطقك",
+  "@exSpeakMicWhy": {
+    "description": "Why the microphone is needed («الصلاحية في وقتها»).",
+    "x-register": "voice"
+  },
+  "exSpeakReassure": "الغلط هنا طبيعي ومفيد، ومحدش سامعك غيري. صوتك بيتحفظ على موبايلك بس.",
+  "@exSpeakReassure": {
+    "description": "Calm line before speaking («طمأنة قبل الكلام»).",
+    "x-register": "voice"
+  },
+  "exSpeakMicAllow": "تمام، افتح الميكروفون",
+  "@exSpeakMicAllow": {
+    "description": "Allow microphone."
+  },
+  "exSpeakMicLater": "بعدين",
+  "@exSpeakMicLater": {
+    "description": "Not now: speaking becomes tap-only."
+  },
+  "exSpeakSilentHelp": "من غير ميكروفون: اسمع الجملة وقولها في سرّك، وبعدين دوس.",
+  "@exSpeakSilentHelp": {
+    "description": "Silent speaking mode."
+  },
+  "exSpeakHearSentence": "اسمع الجملة",
+  "@exSpeakHearSentence": {
+    "description": "Play the sentence in silent mode."
+  },
+  "exSpeakSaidIt": "قلتها",
+  "@exSpeakSaidIt": {
+    "description": "Learner said the sentence silently."
+  },
+  "exSpeakRecord": "سجّل صوتك",
+  "@exSpeakRecord": {
+    "description": "Start recording."
+  },
+  "exSpeakStop": "وقّف التسجيل",
+  "@exSpeakStop": {
+    "description": "Stop recording."
+  },
+  "exSpeakRecording": "بسمعك… دوس تاني لما تخلص",
+  "@exSpeakRecording": {
+    "description": "While recording."
+  },
+  "exSpeakTapToTalk": "دوس على المايك وقول الجملة",
+  "@exSpeakTapToTalk": {
+    "description": "Before recording."
+  },
+  "exMatchTitle": "صِل كل كلمة بمعناها",
+  "@exMatchTitle": {
+    "description": "Instruction (base layer)."
+  },
+  "fbPracticeTitle": "حلو! كمّل كده",
+  "@fbPracticeTitle": {
+    "description": "Speaking/matching feedback title, neutral («الكلام من غير X أحمر»).",
+    "x-register": "voice"
+  },
+  "fbPracticeModel": "الجملة:",
+  "@fbPracticeModel": {
+    "description": "Label before the model sentence.",
+    "x-register": "voice"
+  },
+  "failureContentCorrupt": "في ملف الدروس مشكلة، فلم نستخدمه. سيُحمَّل من جديد عند الاتصال بالإنترنت.",
+  "@failureContentCorrupt": {
+    "description": "Error (base layer)."
+  },
+  "failurePermission": "نحتاج إذنك لهذه الخطوة. يمكنك منحه من إعدادات الهاتف في أي وقت.",
+  "@failurePermission": {
+    "description": "Error (base layer)."
+  },
+  "failureSignInCancelled": "لم يكتمل الدخول، ولا مشكلة. يمكنك المتابعة دون حساب وحفظ تقدّمك لاحقًا.",
+  "@failureSignInCancelled": {
+    "description": "Error (base layer)."
+  },
+  "failureSignIn": "تعذّر الدخول الآن. جرّب طريقة أخرى أو بعد قليل، وتقدّمك محفوظ على هاتفك.",
+  "@failureSignIn": {
+    "description": "Error (base layer)."
+  },
+  "papoName": "Papo، جرو الديب اللي بيعلمك ألماني",
+  "@papoName": {
+    "description": "Papo mascot label.",
+    "x-register": "voice"
+  },
+  "onbStep": "خطوة {step} من {total}",
+  "@onbStep": {
+    "description": "Onboarding progress.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "description": "step"
+      },
+      "total": {
+        "type": "int",
+        "description": "total"
+      }
+    }
+  },
+  "onbHello": "أنا بابو، وهعلمك ألماني",
+  "@onbHello": {
+    "description": "Welcome line.",
+    "x-register": "voice"
+  },
+  "onbPitchTitle": "اتعلم ألماني في 10 دقايق في اليوم",
+  "@onbPitchTitle": {
+    "description": "Welcome title.",
+    "x-register": "voice"
+  },
+  "onbPitchBody": "دروس قصيرة، وشرح قواعد بالعربي، ونطق حقيقي من أول يوم.",
+  "@onbPitchBody": {
+    "description": "Welcome body.",
+    "x-register": "voice"
+  },
+  "onbStart": "يلا نبدأ",
+  "@onbStart": {
+    "description": "Start onboarding."
+  },
+  "onbHaveAccount": "عندي حساب بالفعل",
+  "@onbHaveAccount": {
+    "description": "Open sign-in."
+  },
+  "onbNext": "متابعة",
+  "@onbNext": {
+    "description": "Next question."
+  },
+  "onbSeePlan": "شوف خطتك",
+  "@onbSeePlan": {
+    "description": "Go to the plan."
+  },
+  "onbReasonQ": "بتتعلم ألماني ليه؟",
+  "@onbReasonQ": {
+    "description": "Reason question («5 أسئلة بالكتير»)."
+  },
+  "onbReasonFamily": "فيزا لمّ الشمل",
+  "@onbReasonFamily": {
+    "description": "Reason option."
+  },
+  "onbReasonWork": "شغل أو Ausbildung",
+  "@onbReasonWork": {
+    "description": "Reason option."
+  },
+  "onbReasonStudy": "دراسة في ألمانيا",
+  "@onbReasonStudy": {
+    "description": "Reason option."
+  },
+  "onbReasonGoethe": "امتحان Goethe",
+  "@onbReasonGoethe": {
+    "description": "Reason option."
+  },
+  "onbReasonSelf": "لنفسي",
+  "@onbReasonSelf": {
+    "description": "Reason option."
+  },
+  "onbLevelQ": "عايز توصل لأنهي مستوى؟",
+  "@onbLevelQ": {
+    "description": "Target level question."
+  },
+  "onbExperienceQ": "وتعرف قد إيه ألماني؟",
+  "@onbExperienceQ": {
+    "description": "Experience question."
+  },
+  "onbExpNew": "أول مرة أتعلم ألماني",
+  "@onbExpNew": {
+    "description": "Experience option."
+  },
+  "onbExpNewSub": "نبدأ من الحروف والتحيات، مستوى A1",
+  "@onbExpNewSub": {
+    "description": "Experience option detail."
+  },
+  "onbExpSome": "عارف شوية",
+  "@onbExpSome": {
+    "description": "Experience option."
+  },
+  "onbExpSomeSub": "اعرف مستواك في دقيقتين، ونبدأ من مكانك",
+  "@onbExpSomeSub": {
+    "description": "Experience option detail («اعرف مستواك مش اختبار»)."
+  },
+  "onbMinutesQ": "هتذاكر قد إيه كل يوم؟",
+  "@onbMinutesQ": {
+    "description": "Daily minutes question."
+  },
+  "onbChangeLater": "تقدر تغيّره بعدين",
+  "@onbChangeLater": {
+    "description": "Hint under daily minutes."
+  },
+  "onbMinutes": "{minutes} دقايق",
+  "@onbMinutes": {
+    "description": "Minutes option.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "onbMinLight": "خفيف",
+  "@onbMinLight": {
+    "description": "Minutes detail."
+  },
+  "onbMinNormal": "عادي · الأنسب",
+  "@onbMinNormal": {
+    "description": "Minutes detail (default 10)."
+  },
+  "onbMinSerious": "جد",
+  "@onbMinSerious": {
+    "description": "Minutes detail."
+  },
+  "onbMinIntense": "مكثف",
+  "@onbMinIntense": {
+    "description": "Minutes detail."
+  },
+  "onbAnchorQ": "بعد إيه هتعمل درس Papo؟",
+  "@onbAnchorQ": {
+    "description": "Routine anchor question («خطة لما أعمل»)."
+  },
+  "onbAnchorFajr": "بعد الفجر",
+  "@onbAnchorFajr": {
+    "description": "Anchor option."
+  },
+  "onbAnchorCommute": "في المواصلات",
+  "@onbAnchorCommute": {
+    "description": "Anchor option."
+  },
+  "onbAnchorWork": "بعد الشغل",
+  "@onbAnchorWork": {
+    "description": "Anchor option."
+  },
+  "onbAnchorDinner": "بعد العشا",
+  "@onbAnchorDinner": {
+    "description": "Anchor option."
+  },
+  "onbExamQ": "عندك ميعاد امتحان؟",
+  "@onbExamQ": {
+    "description": "Exam date question."
+  },
+  "onbOptional": "(اختياري)",
+  "@onbOptional": {
+    "description": "Optional marker."
+  },
+  "onbExam3": "خلال 3 شهور",
+  "@onbExam3": {
+    "description": "Exam option."
+  },
+  "onbExam6": "خلال 6 شهور",
+  "@onbExam6": {
+    "description": "Exam option."
+  },
+  "onbExamNone": "لسه محددتش",
+  "@onbExamNone": {
+    "description": "Exam option."
+  },
+  "onbPlanTitle": "خطتك جاهزة",
+  "@onbPlanTitle": {
+    "description": "Plan title."
+  },
+  "onbPlanLine": "{minutes} دقايق {anchor} كل يوم، لحد {level}.",
+  "@onbPlanLine": {
+    "description": "Plan in one sentence («5 أسئلة بالكتير»).",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      },
+      "anchor": {
+        "type": "String",
+        "description": "anchor"
+      },
+      "level": {
+        "type": "String",
+        "description": "level"
+      }
+    }
+  },
+  "onbMilestones": "محطاتك",
+  "@onbMilestones": {
+    "description": "Milestones title («محطات قريبة باينة»)."
+  },
+  "onbMilestoneWeek": "الأسبوع ده: تعرّف نفسك وتطلب قهوة.",
+  "@onbMilestoneWeek": {
+    "description": "First milestone."
+  },
+  "onbMilestoneMonth": "آخر الشهر: تتكلم عن عيلتك وشغلك.",
+  "@onbMilestoneMonth": {
+    "description": "Second milestone."
+  },
+  "onbMilestoneA1": "A1 = حوالي 650 كلمة، وده المطلوب لفيزا لمّ الشمل.",
+  "@onbMilestoneA1": {
+    "description": "A1 milestone."
+  },
+  "onbMilestoneA2": "A2 = حوالي 1300 كلمة.",
+  "@onbMilestoneA2": {
+    "description": "A2 milestone."
+  },
+  "onbMilestoneB1": "B1 = حوالي 2400 كلمة، و60% في كل جزء من Goethe.",
+  "@onbMilestoneB1": {
+    "description": "B1 milestone."
+  },
+  "onbHonestTime": "بصراحة: {level} محتاج حوالي {months} شهر بـ {minutes} دقايق في اليوم. لو زوّدت الوقت، بتوصل أسرع.",
+  "@onbHonestTime": {
+    "description": "Honest time («وقت كل مستوى بصراحة»).",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "level"
+      },
+      "months": {
+        "type": "int",
+        "description": "months"
+      },
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "onbFutureSelfLine": "إنت بعد سنة: {future}",
+  "@onbFutureSelfLine": {
+    "description": "Future self («أنا بعد سنة»).",
+    "placeholders": {
+      "future": {
+        "type": "String",
+        "description": "future"
+      }
+    },
+    "x-register": "voice"
+  },
+  "onbFutureFamily": "بتتكلم مع عيلتك في ألمانيا من غير مترجم.",
+  "@onbFutureFamily": {
+    "description": "Future self.",
+    "x-register": "voice"
+  },
+  "onbFutureWork": "بتعمل مقابلة شغل بالألماني.",
+  "@onbFutureWork": {
+    "description": "Future self.",
+    "x-register": "voice"
+  },
+  "onbFutureStudy": "بتسجّل في الجامعة وفاهم اللي بيتقال.",
+  "@onbFutureStudy": {
+    "description": "Future self.",
+    "x-register": "voice"
+  },
+  "onbFutureGoethe": "معاك شهادة Goethe في إيدك.",
+  "@onbFutureGoethe": {
+    "description": "Future self.",
+    "x-register": "voice"
+  },
+  "onbFutureSelf": "بتتفرج على مسلسل ألماني وفاهمه.",
+  "@onbFutureSelf": {
+    "description": "Future self.",
+    "x-register": "voice"
+  },
+  "onbFirstLesson": "ابدأ أول درس (دقيقتين)",
+  "@onbFirstLesson": {
+    "description": "Start the first lesson."
+  },
+  "onbPlacement": "اعرف مستواك الأول",
+  "@onbPlacement": {
+    "description": "Placement check («اعرف مستواك مش اختبار»)."
+  },
+  "onbNoAccount": "بعدها تدخل بحساب Google أو Facebook ليُحفظ تقدّمك.",
+  "@onbNoAccount": {
+    "description": "An account comes before the first lesson (ADR-0032)."
+  },
+  "signInWelcomeBack": "أهلاً بيك تاني",
+  "@signInWelcomeBack": {
+    "description": "Returning sign-in title."
+  },
+  "signInSaveTitle": "احفظ تقدمك",
+  "@signInSaveTitle": {
+    "description": "Save progress title («أول درس قبل الحساب»)."
+  },
+  "signInSaveBody": "لتبقى سلسلتك ودروسك معك على أي هاتف، دون كلمة مرور.",
+  "@signInSaveBody": {
+    "description": "Sign-in (base layer)."
+  },
+  "signInUnavailable": "تسجيل الدخول غير متاح في هذا الإصدار. حدّث التطبيق وحاول مرة أخرى.",
+  "@signInUnavailable": {
+    "description": "Sign-in unavailable: Firebase missing in this build (ADR-0032)."
+  },
+  "signInGoogle": "المتابعة بحساب Google",
+  "@signInGoogle": {
+    "description": "Google sign-in."
+  },
+  "signInApple": "المتابعة بحساب Apple",
+  "@signInApple": {
+    "description": "Apple sign-in."
+  },
+  "signInLater": "بعدين",
+  "@signInLater": {
+    "description": "Close the sheet."
+  },
+  "ntfWordOfDay": "كلمة النهارده: {de} = {ar}. قولها بصوت عالي مرة.",
+  "@ntfWordOfDay": {
+    "description": "Word of the day («إشعار فيه قيمة»).",
+    "placeholders": {
+      "de": {
+        "type": "String",
+        "description": "de"
+      },
+      "ar": {
+        "type": "String",
+        "description": "ar"
+      }
+    },
+    "x-register": "voice"
+  },
+  "ntfPhrase": "{variant, select, 0{جملة النهارده: Guten Morgen! = صباح الخير} 1{جملة النهارده: Wie geht's? = عامل إيه؟} other{جملة النهارده: Ich komme aus Ägypten. = أنا من مصر.}}",
+  "@ntfPhrase": {
+    "description": "Phrase of the day, rotating.",
+    "placeholders": {
+      "variant": {
+        "type": "String",
+        "description": "variant"
+      }
+    },
+    "x-register": "voice"
+  },
+  "ntfDueWords": "{count, plural, =0{كلماتك ثابتة. درس صغير النهارده يكفي.} =1{كلمة واحدة محتاجة مراجعة صغيرة قبل ما تبهت.} =2{كلمتين محتاجين مراجعة صغيرة قبل ما يبهتوا.} few{{count} كلمات محتاجين مراجعة صغيرة قبل ما يبهتوا.} many{{count} كلمة محتاجين مراجعة صغيرة.} other{{count} كلمة محتاجين مراجعة صغيرة.}}",
+  "@ntfDueWords": {
+    "description": "Real due words («إشعار فيه قيمة»).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    },
+    "x-register": "voice"
+  },
+  "ntfTodaysLesson": "درس النهارده جاهز: {title}",
+  "@ntfTodaysLesson": {
+    "description": "Next lesson.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "description": "title"
+      }
+    },
+    "x-register": "voice"
+  },
+  "ntfNewSituation": "Papo عنده موقف جديد ليك: {title}",
+  "@ntfNewSituation": {
+    "description": "New situation («إشعار فيه قيمة»).",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "description": "title"
+      }
+    },
+    "x-register": "voice"
+  },
+  "ntfComeBack": "{variant, select, 0{إحنا هنا لما تكون جاهز. درس دقيقتين بيرجّعك.} 1{أسبوع جديد، بداية جديدة. Papo مستنيك.} other{شهر جديد. تحب نكمّل من مكانك؟}}",
+  "@ntfComeBack": {
+    "description": "Warm come-back, no guilt («إشعارات من غير ذنب», «تقليل الإشعارات المتجاهلة»).",
+    "placeholders": {
+      "variant": {
+        "type": "String",
+        "description": "variant"
+      }
+    },
+    "x-register": "voice"
+  },
+  "ntfExamSoon": "{variant, select, 1{امتحانك بكرة. نوم كويس ومراجعة خفيفة.} 7{امتحانك بعد أسبوع. خلينا نراجع أضعف جزء.} other{امتحانك بعد شهر. وقت حلو لامتحان تجريبي.}}",
+  "@ntfExamSoon": {
+    "description": "Exam reminder the learner asked for («سكوت بعد 30 يوم»).",
+    "placeholders": {
+      "variant": {
+        "type": "String",
+        "description": "variant"
+      }
+    },
+    "x-register": "voice"
+  },
+  "doneReviewTitle": "خلصت المراجعة!",
+  "@doneReviewTitle": {
+    "description": "Review session end title.",
+    "x-register": "voice"
+  },
+  "doneReviewTomorrow": "الكلمات دي هترجعلك لما ييجي ميعادها، مش قبله.",
+  "@doneReviewTomorrow": {
+    "description": "Review tomorrow line.",
+    "x-register": "voice"
+  },
+  "doneGrammarAdded": "القاعدة دي اتضافت لـ«قواعدي»",
+  "@doneGrammarAdded": {
+    "description": "Grammar card added («كارت لكل قاعدة»).",
+    "x-register": "voice"
+  },
+  "doneGrammarReview": "هترجعلك في مراجعة بعد يومين، علشان تثبت. دوس تشوفها.",
+  "@doneGrammarReview": {
+    "description": "Grammar review note.",
+    "x-register": "voice"
+  },
+  "doneSaveProgress": "احفظ تقدمك علشان يفضل معاك على أي موبايل.",
+  "@doneSaveProgress": {
+    "description": "Gentle save-progress card («أول درس قبل الحساب»).",
+    "x-register": "voice"
+  },
+  "reminderAsk": "تحب نفكّرك كل يوم؟",
+  "@reminderAsk": {
+    "description": "Reminder offer («الصلاحية في وقتها»).",
+    "x-register": "voice"
+  },
+  "reminderAskAnchor": "تحب نفكّرك {anchor} كل يوم؟",
+  "@reminderAskAnchor": {
+    "description": "Reminder offer with routine anchor («الدرس مربوط بالروتين»).",
+    "placeholders": {
+      "anchor": {
+        "type": "String",
+        "description": "anchor"
+      }
+    },
+    "x-register": "voice"
+  },
+  "reminderOnlyOne": "تذكير واحد بس في اليوم، في الوقت اللي تختاره. تقدر تقفله في أي وقت.",
+  "@reminderOnlyOne": {
+    "description": "«تذكير واحد في اليوم», «تحكم في كل إشعار».",
+    "x-register": "voice"
+  },
+  "reminderYes": "أيوه، فكّرني",
+  "@reminderYes": {
+    "description": "Accept reminder.",
+    "x-register": "voice"
+  },
+  "reminderNo": "لأ، شكراً",
+  "@reminderNo": {
+    "description": "Decline reminder.",
+    "x-register": "voice"
+  },
+  "reminderPickTime": "اختار وقت التذكير",
+  "@reminderPickTime": {
+    "description": "Time picker title.",
+    "x-register": "voice"
+  },
+  "reminderSaved": "تمام. هنفكّرك مرة واحدة في اليوم في الوقت ده.",
+  "@reminderSaved": {
+    "description": "Reminder saved.",
+    "x-register": "voice"
+  },
+  "grammarMine": "قواعدي",
+  "@grammarMine": {
+    "description": "My grammar page title."
+  },
+  "grammarMineIntro": "كل قاعدة ليها مراجعة في ميعادها، زي الكلمات بالظبط. الأخضر = اتقنت الجزء ده.",
+  "@grammarMineIntro": {
+    "description": "My grammar intro («كارت لكل قاعدة»)."
+  },
+  "grammarLearnedToday": "اتعلمتها النهارده",
+  "@grammarLearnedToday": {
+    "description": "Card status."
+  },
+  "grammarLearning": "بتثبت",
+  "@grammarLearning": {
+    "description": "Card status: learning."
+  },
+  "grammarDue": "جه ميعاد مراجعتها",
+  "@grammarDue": {
+    "description": "Card status: due."
+  },
+  "grammarMastered": "متقنة",
+  "@grammarMastered": {
+    "description": "Card status: mastered («إمتى المهارة تبقى متقنة»)."
+  },
+  "grammarInUnit": "في الوحدة {unit}",
+  "@grammarInUnit": {
+    "description": "Card status: future unit.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "grammarNotYet": "لسه ما بدأتهاش",
+  "@grammarNotYet": {
+    "description": "Card status: lesson exists, not started."
+  },
+  "grammarNotOpen": "لسه ما اتفتحتش",
+  "@grammarNotOpen": {
+    "description": "Locked card line."
+  },
+  "grammarReviewToday": "راجعها النهارده",
+  "@grammarReviewToday": {
+    "description": "Due line."
+  },
+  "grammarReviewIn": "{days, plural, =0{المراجعة النهارده} =1{المراجعة بكرة} =2{المراجعة بعد يومين} few{المراجعة بعد {days} أيام} many{المراجعة بعد {days} يوم} other{المراجعة بعد {days} يوم}}",
+  "@grammarReviewIn": {
+    "description": "Next review.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days"
+      }
+    }
+  },
+  "grammarReviewNow": "راجع",
+  "@grammarReviewNow": {
+    "description": "Review a due card."
+  },
+  "grammarStart": "ابدأ الدرس",
+  "@grammarStart": {
+    "description": "Start the grammar lesson."
+  },
+  "grammarPartForm": "الشكل",
+  "@grammarPartForm": {
+    "description": "Grammar part."
+  },
+  "grammarPartMeaning": "المعنى",
+  "@grammarPartMeaning": {
+    "description": "Grammar part."
+  },
+  "grammarPartUse": "الاستخدام",
+  "@grammarPartUse": {
+    "description": "Grammar part."
+  },
+  "guideTitle": "دليل الوحدة {unit}",
+  "@guideTitle": {
+    "description": "Unit guide title.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "guideIntro": "أنا لينا! دوس على أي سطر تسمع نطقه.",
+  "@guideIntro": {
+    "description": "Guide intro.",
+    "x-register": "voice"
+  },
+  "guideWords": "{count, plural, =0{مفيش كلمات} =1{كلمة واحدة في الوحدة} =2{كلمتين في الوحدة} few{{count} كلمات في الوحدة} many{{count} كلمة في الوحدة} other{{count} كلمة في الوحدة}}",
+  "@guideWords": {
+    "description": "Words heading.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "guideStart": "ارجع للمسار",
+  "@guideStart": {
+    "description": "Back to the path."
+  },
+  "practiceSmartTitle": "مراجعة ذكية · {minutes} دقايق",
+  "@practiceSmartTitle": {
+    "description": "Smart review card.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "practiceSmartBody": "{count, plural, =0{مفيش كلمات مستحقة} =1{كلمة واحدة جه ميعاد مراجعتها، وتمرين مخلوط في الآخر.} =2{كلمتين جه ميعاد مراجعتهم، وتمرين مخلوط في الآخر.} few{{count} كلمات جه ميعاد مراجعتها، وتمرين مخلوط في الآخر.} many{{count} كلمة جه ميعاد مراجعتها، وتمرين مخلوط في الآخر.} other{{count} كلمة جه ميعاد مراجعتها، وتمرين مخلوط في الآخر.}}",
+  "@practiceSmartBody": {
+    "description": "Smart review detail («خلطة الجلسة اليومية»).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "practiceNothingDue": "كلماتك ثابتة دلوقتي. هترجعلك لما ييجي ميعادها، والدرس الجاي مستنيك.",
+  "@practiceNothingDue": {
+    "description": "Nothing due («كل حالة مكتوبة»).",
+    "x-register": "voice"
+  },
+  "practiceStart": "ابدأ",
+  "@practiceStart": {
+    "description": "Start smart review."
+  },
+  "practiceNextLesson": "كمّل المسار",
+  "@practiceNextLesson": {
+    "description": "Go to the path."
+  },
+  "practiceMistakes": "أخطائي",
+  "@practiceMistakes": {
+    "description": "Mistakes page."
+  },
+  "practiceMistakesCount": "{count, plural, =0{مفيش أسئلة غلطت فيها} =1{سؤال واحد غلطت فيه قبل كده} =2{سؤالين غلطت فيهم قبل كده} few{{count} أسئلة غلطت فيهم قبل كده} many{{count} سؤال غلطت فيهم قبل كده} other{{count} سؤال غلطت فيهم قبل كده}}",
+  "@practiceMistakesCount": {
+    "description": "Mistakes count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "practiceDictionary": "قاموسي",
+  "@practiceDictionary": {
+    "description": "Dictionary page."
+  },
+  "practiceDictionaryCount": "{count, plural, =0{لسه مفيش كلمات} =1{كلمة واحدة تعرفها} =2{كلمتين تعرفهم} few{{count} كلمات تعرفها} many{{count} كلمة تعرفها} other{{count} كلمة تعرفها}}",
+  "@practiceDictionaryCount": {
+    "description": "Known words.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "practiceGrammarCount": "{count} قواعد · {due} جه ميعاد مراجعتها",
+  "@practiceGrammarCount": {
+    "description": "Grammar cards count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      },
+      "due": {
+        "type": "int",
+        "description": "due"
+      }
+    }
+  },
+  "practiceListening": "استماع بس",
+  "@practiceListening": {
+    "description": "Listening-only session."
+  },
+  "practiceListeningSub": "تمرين ودن سريع على كلماتك",
+  "@practiceListeningSub": {
+    "description": "Listening detail."
+  },
+  "practiceStories": "القصص",
+  "@practiceStories": {
+    "description": "Stories."
+  },
+  "practiceStoriesSub": "رحلة Papo لفيينا، فصل بفصل",
+  "@practiceStoriesSub": {
+    "description": "Stories detail («المواسم والأحداث»)."
+  },
+  "practiceGoethe": "تحضير Goethe",
+  "@practiceGoethe": {
+    "description": "Goethe prep."
+  },
+  "practiceGoetheSub": "اعرف مستواك وامتحان تجريبي",
+  "@practiceGoetheSub": {
+    "description": "Goethe detail («اعرف مستواك مش اختبار»)."
+  },
+  "practiceChallenges": "التحديات والدوري",
+  "@practiceChallenges": {
+    "description": "Challenges and league."
+  },
+  "practiceChallengesSub": "{left, plural, =0{خلصت تحديات النهارده} =1{فاضل تحدي واحد النهارده} =2{فاضل تحديين النهارده} few{فاضل {left} تحديات النهارده} many{فاضل {left} تحدي النهارده} other{فاضل {left} تحدي النهارده}}",
+  "@practiceChallengesSub": {
+    "description": "Challenges left.",
+    "placeholders": {
+      "left": {
+        "type": "int",
+        "description": "left"
+      }
+    }
+  },
+  "mistakesIntro": "دي الأسئلة اللي غلطت فيها. الغلط هنا جزء من التعلم.",
+  "@mistakesIntro": {
+    "description": "Mistakes intro («التعليق على الشغل مش الشخص»).",
+    "x-register": "voice"
+  },
+  "mistakesEmpty": "مفيش أسئلة غلطت فيها لسه. أول ما تغلط في حاجة هتلاقيها هنا علشان تراجعها.",
+  "@mistakesEmpty": {
+    "description": "Mistakes empty state."
+  },
+  "mistakesYouWrote": "إجابتك: {answer}",
+  "@mistakesYouWrote": {
+    "description": "Learner's answer.",
+    "placeholders": {
+      "answer": {
+        "type": "String",
+        "description": "answer"
+      }
+    }
+  },
+  "mistakesRight": "الصح: {answer}",
+  "@mistakesRight": {
+    "description": "Correct answer.",
+    "placeholders": {
+      "answer": {
+        "type": "String",
+        "description": "answer"
+      }
+    }
+  },
+  "mistakesRedoLesson": "عيد الدرس",
+  "@mistakesRedoLesson": {
+    "description": "Redo the lesson."
+  },
+  "mistakesGotIt": "فهمتها",
+  "@mistakesGotIt": {
+    "description": "Mark as understood."
+  },
+  "dictionarySearch": "دوّر بالألماني أو بالعربي",
+  "@dictionarySearch": {
+    "description": "Dictionary search."
+  },
+  "dictionaryEmpty": "لسه مفيش كلمات في قاموسك. كل كلمة بتتعلمها في الدروس بتتضاف هنا.",
+  "@dictionaryEmpty": {
+    "description": "Dictionary empty."
+  },
+  "dictionaryNoMatch": "مفيش كلمة بالاسم ده لسه. هتقابلها في الدروس الجاية!",
+  "@dictionaryNoMatch": {
+    "description": "No search match."
+  },
+  "dictionaryFading": "بتبهت",
+  "@dictionaryFading": {
+    "description": "Word due for review."
+  },
+  "challengesTab": "التحديات",
+  "@challengesTab": {
+    "description": "Challenges tab."
+  },
+  "leagueTab": "الدوري",
+  "@leagueTab": {
+    "description": "League tab."
+  },
+  "challengesToday": "تحديات النهارده",
+  "@challengesToday": {
+    "description": "Today's challenges."
+  },
+  "challengeLesson": "خلّص درس",
+  "@challengeLesson": {
+    "description": "Challenge."
+  },
+  "challengeReview": "راجع {count} كلمات جه ميعادها",
+  "@challengeReview": {
+    "description": "Challenge.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "challengeSpeak": "قول {count} جمل بصوتك",
+  "@challengeSpeak": {
+    "description": "Challenge.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "challengeProgress": "{done} من {target}",
+  "@challengeProgress": {
+    "description": "Challenge progress.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "done"
+      },
+      "target": {
+        "type": "int",
+        "description": "target"
+      }
+    }
+  },
+  "challengeDone": "تم · +{xp} XP",
+  "@challengeDone": {
+    "description": "Challenge done.",
+    "placeholders": {
+      "xp": {
+        "type": "int",
+        "description": "xp"
+      }
+    }
+  },
+  "challengesFriendTitle": "تحدي الأسبوع مع صاحبك",
+  "@challengesFriendTitle": {
+    "description": "Friend challenge («تحديات بتعلّم»)."
+  },
+  "challengesFriendBody": "إنت وصاحبك تخلّصوا 10 دروس مع بعض. هدف واحد، مش منافسة.",
+  "@challengesFriendBody": {
+    "description": "Friend challenge body."
+  },
+  "challengesInvite": "ادعي صاحب",
+  "@challengesInvite": {
+    "description": "Invite a friend."
+  },
+  "leagueOptional": "الدوري اختياري",
+  "@leagueOptional": {
+    "description": "League title."
+  },
+  "leagueExplain": "بتتنافس كل أسبوع مع حوالي 30 واحد في نفس مستواك. فيه صعود بس، ومفيش نزول. وتقدر تقفله في أي وقت.",
+  "@leagueExplain": {
+    "description": "League rules («دوري آمن»)."
+  },
+  "leagueJoin": "اشترك في الدوري",
+  "@leagueJoin": {
+    "description": "Join the league."
+  },
+  "leagueLeave": "اقفل الدوري (مش هتخسر أي حاجة)",
+  "@leagueLeave": {
+    "description": "Leave the league."
+  },
+  "leagueGroupLine": "{days, plural, =0{الأسبوع بيخلص النهارده} =1{باقي يوم في الأسبوع} =2{باقي يومين في الأسبوع} few{باقي {days} أيام في الأسبوع} many{باقي {days} يوم في الأسبوع} other{باقي {days} يوم في الأسبوع}}",
+  "@leagueGroupLine": {
+    "description": "League week.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days"
+      }
+    }
+  },
+  "leaguePromotion": "مكان صعود",
+  "@leaguePromotion": {
+    "description": "Promotion spot."
+  },
+  "shopTitle": "المتجر",
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
+  "streakBest": "أطول سلسلة ليك: {days} يوم",
+  "@streakBest": {
+    "description": "Best streak.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days"
+      }
+    },
+    "x-register": "voice"
+  },
+  "streakFreshStart": "بداية جديدة النهارده. كل يوم بتذاكر فيه بيتحسب.",
+  "@streakFreshStart": {
+    "description": "Fresh start, no loss message («سلسلة بتسامح»).",
+    "x-register": "voice"
+  },
+  "streakProtectFree": "حماية سلسلتك (ببلاش)",
+  "@streakProtectFree": {
+    "description": "Free protection heading («حماية السلسلة»).",
+    "x-register": "voice"
+  },
+  "streakFreezes": "تجميد السلسلة · {count}/3",
+  "@streakFreezes": {
+    "description": "Freezes.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    },
+    "x-register": "voice"
+  },
+  "streakFreezesBody": "لو فوّت يوم، التجميد بيحمي سلسلتك لوحده. بتبدأ بتجميدتين ببلاش، وبتكسب كمان من التحديات.",
+  "@streakFreezesBody": {
+    "description": "Freezes body.",
+    "x-register": "voice"
+  },
+  "streakWeekend": "حماية الويكند",
+  "@streakWeekend": {
+    "description": "Weekend protection.",
+    "x-register": "voice"
+  },
+  "streakWeekendBody": "الجمعة والسبت ما بيتحسبوش عليك لو ما ذاكرتش.",
+  "@streakWeekendBody": {
+    "description": "Weekend body.",
+    "x-register": "voice"
+  },
+  "streakRepair": "تصليح السلسلة",
+  "@streakRepair": {
+    "description": "Repair.",
+    "x-register": "voice"
+  },
+  "streakRepairBody": "لو اتقطعت، ترجّعها ببلاش خلال 48 ساعة، مرة في الشهر.",
+  "@streakRepairBody": {
+    "description": "Repair body.",
+    "x-register": "voice"
+  },
+  "streakRepairAvailable": "متاح",
+  "@streakRepairAvailable": {
+    "description": "Repair available.",
+    "x-register": "voice"
+  },
+  "streakRepairUsed": "استخدمته الشهر ده",
+  "@streakRepairUsed": {
+    "description": "Repair used.",
+    "x-register": "voice"
+  },
+  "streakVacation": "وضع الإجازة",
+  "@streakVacation": {
+    "description": "Vacation mode.",
+    "x-register": "voice"
+  },
+  "streakVacationBody": "لحد 14 يوم في السنة السلسلة بتستناك. فاضلك {days} يوم.",
+  "@streakVacationBody": {
+    "description": "Vacation body.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days"
+      }
+    },
+    "x-register": "voice"
+  },
+  "streakPause": "وقّف السلسلة واقفل إشعاراتها",
+  "@streakPause": {
+    "description": "Pause streak («حماية السلسلة»).",
+    "x-register": "voice"
+  },
+  "streakPauseBody": "لو محتاج راحة. مش هتخسر أي حاجة، وترجّعها وقت ما تحب.",
+  "@streakPauseBody": {
+    "description": "Pause body.",
+    "x-register": "voice"
+  },
+  "daySat": "س",
+  "@daySat": {
+    "description": "Saturday initial."
+  },
+  "daySun": "ح",
+  "@daySun": {
+    "description": "Sunday initial."
+  },
+  "dayMon": "ن",
+  "@dayMon": {
+    "description": "Monday initial."
+  },
+  "dayTue": "ث",
+  "@dayTue": {
+    "description": "Tuesday initial."
+  },
+  "dayWed": "ر",
+  "@dayWed": {
+    "description": "Wednesday initial."
+  },
+  "dayThu": "خ",
+  "@dayThu": {
+    "description": "Thursday initial."
+  },
+  "dayFri": "ج",
+  "@dayFri": {
+    "description": "Friday initial."
+  },
+  "calStudied": "ذاكرت",
+  "@calStudied": {
+    "description": "Calendar day studied."
+  },
+  "calToday": "النهارده",
+  "@calToday": {
+    "description": "Calendar today."
+  },
+  "shopBalance": "رصيدك: {gems} جوهرة",
+  "@shopBalance": {
+    "description": "Gem balance.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "shopEarnedOnly": "تكسبها من الدروس والمراجعة، أو تيجي مع Plus، أو تشتريها في باقات بسعر ثابت.",
+  "@shopEarnedOnly": {
+    "description": "Where gems come from (ADR-0009, ADR-0020)."
+  },
+  "shopThings": "حاجات تقدر تجيبها بجواهرك",
+  "@shopThings": {
+    "description": "Shop heading."
+  },
+  "shopConfirmTitle": "تشتري {name}؟",
+  "@shopConfirmTitle": {
+    "description": "Confirm purchase.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      }
+    }
+  },
+  "shopConfirmBody": "سيُخصم {price} جوهرة. رصيدك بعدها: {after}",
+  "@shopConfirmBody": {
+    "description": "«السعر ظاهر وثابت».",
+    "placeholders": {
+      "price": {
+        "type": "int",
+        "description": "price"
+      },
+      "after": {
+        "type": "int",
+        "description": "after"
+      }
+    }
+  },
+  "shopNotEnough": "ناقصك {missing} جوهرة. بتكسبها من الدروس والمراجعة.",
+  "@shopNotEnough": {
+    "description": "Not enough gems.",
+    "placeholders": {
+      "missing": {
+        "type": "int",
+        "description": "missing"
+      }
+    }
+  },
+  "shopNotNow": "ليس الآن",
+  "@shopNotNow": {
+    "description": "Cancel."
+  },
+  "shopBuy": "اشترِ",
+  "@shopBuy": {
+    "description": "Buy."
+  },
+  "shopBought": "اتطلبت. هتظهر عندك أول ما السيرفر يأكدها.",
+  "@shopBought": {
+    "description": "Purchase requested."
+  },
+  "chestUnlocked": "خلّصت الوحدة {unit}، فالصندوق بتاعها اتفتحلك.",
+  "@chestUnlocked": {
+    "description": "Chest unlocked.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    },
+    "x-register": "voice"
+  },
+  "chestLocked": "الصندوق بيتفتح لما تخلّص الوحدة {unit}.",
+  "@chestLocked": {
+    "description": "Chest locked.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "chestInside": "ده اللي جواه:",
+  "@chestInside": {
+    "description": "Chest contents heading («الصندوق محتواه باين»)."
+  },
+  "chestGems": "{gems} جوهرة",
+  "@chestGems": {
+    "description": "Chest gems.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "chestFreezes": "{count, plural, =0{من غير تجميد} =1{تجميدة سلسلة} =2{تجميدتين} few{{count} تجميدات} many{{count} تجميدة} other{{count} تجميدة}}",
+  "@chestFreezes": {
+    "description": "Chest freezes.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "chestClaim": "استلم",
+  "@chestClaim": {
+    "description": "Claim chest."
+  },
+  "chestClaimed": "اتضافوا لرصيدك. الصندوق الجاي لما تخلّص الوحدة {next}.",
+  "@chestClaimed": {
+    "description": "Chest claimed.",
+    "placeholders": {
+      "next": {
+        "type": "int",
+        "description": "next"
+      }
+    },
+    "x-register": "voice"
+  },
+  "notificationsTitle": "الإشعارات",
+  "@notificationsTitle": {
+    "description": "Notifications page."
+  },
+  "settingsTitle": "الإعدادات",
+  "@settingsTitle": {
+    "description": "Settings (base layer)."
+  },
+  "accountGuest": "متعلم من غير حساب",
+  "@accountGuest": {
+    "description": "Not signed in."
+  },
+  "accountSince": "بيتعلم من {month}",
+  "@accountSince": {
+    "description": "Learning since.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "description": "month"
+      }
+    }
+  },
+  "accountLevelLine": "هدفك {level} · الوحدة {unit}",
+  "@accountLevelLine": {
+    "description": "Goal and unit.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "level"
+      },
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "accountSkills": "مستواك في كل مهارة",
+  "@accountSkills": {
+    "description": "Skills («تقدير CEFR بمدى»)."
+  },
+  "accountSkillsNote": "تقدير تدريبي بمدى، مش رقم واحد. بيتظبط كل ما تتمرن أكتر.",
+  "@accountSkillsNote": {
+    "description": "Practice estimate («تقدير تدريبي»)."
+  },
+  "accountMeasureLevel": "لسه ما قسناش مستواك. اعرف مستواك في دقيقتين.",
+  "@accountMeasureLevel": {
+    "description": "No assessment yet («المستوى من المحطات»)."
+  },
+  "accountCanAlone": "أقدر لوحدي:",
+  "@accountCanAlone": {
+    "description": "Can-do alone."
+  },
+  "accountStatStreak": "أيام ورا بعض",
+  "@accountStatStreak": {
+    "description": "Stat."
+  },
+  "accountStatXp": "مجموع XP",
+  "@accountStatXp": {
+    "description": "Stat."
+  },
+  "accountStatRecordings": "تسجيل بصوتك",
+  "@accountStatRecordings": {
+    "description": "Stat."
+  },
+  "accountStatWords": "كلمة اتعلمتها",
+  "@accountStatWords": {
+    "description": "Stat."
+  },
+  "accountKept": "حاجاتك اللي Papo حافظها",
+  "@accountKept": {
+    "description": "Kept for you («Papo بيحفظ كلماتك وصوتك»)."
+  },
+  "accountRecordings": "تسجيلاتك: اسمع نفسك من أول شهر",
+  "@accountRecordings": {
+    "description": "Recordings."
+  },
+  "accountRecordingsCount": "{count, plural, =0{لسه مفيش تسجيلات} =1{تسجيل واحد} =2{تسجيلين} few{{count} تسجيلات} many{{count} تسجيل} other{{count} تسجيل}}",
+  "@accountRecordingsCount": {
+    "description": "Recordings count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "accountExport": "صدّر كلماتي وتقدمي",
+  "@accountExport": {
+    "description": "Export («Papo بيحفظ كلماتك وصوتك»)."
+  },
+  "accountMonthly": "ملخص الشهر",
+  "@accountMonthly": {
+    "description": "Monthly summary («ملخص الشهر والسنة»)."
+  },
+  "accountMonthlySub": "اتعلمت إيه الشهر ده",
+  "@accountMonthlySub": {
+    "description": "Monthly summary sub."
+  },
+  "accountMonthLessons": "{count, plural, =0{لسه ما خلصتش دروس} =1{خلّصت درس واحد} =2{خلّصت درسين} few{خلّصت {count} دروس} many{خلّصت {count} درس} other{خلّصت {count} درس}}",
+  "@accountMonthLessons": {
+    "description": "Lessons this month.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "accountShare": "شارك تقدمك",
+  "@accountShare": {
+    "description": "Share («كروت المشاركة»)."
+  },
+  "accountShareSub": "كارت لحالة واتساب",
+  "@accountShareSub": {
+    "description": "Share sub."
+  },
+  "plusLine": "دروس أوفلاين واختبارات Goethe تجريبية",
+  "@plusLine": {
+    "description": "Plus line."
+  },
+  "shareNow": "شارك",
+  "@shareNow": {
+    "description": "Share."
+  },
+  "shareCardText": "بتعلم ألماني مع Papo",
+  "@shareCardText": {
+    "description": "Share text."
+  },
+  "recordingsEmpty": "لسه مفيش تسجيلات. أول تمرين كلام هيتحفظ هنا علشان تسمع نفسك بعدين.",
+  "@recordingsEmpty": {
+    "description": "Recordings empty."
+  },
+  "recordingsPrivacy": "هذه التسجيلات على هاتفك فقط، ولا يسمعها أحد غيرك ما لم تصدّرها.",
+  "@recordingsPrivacy": {
+    "description": "«الصوت من غير بصمة» (base layer)."
+  },
+  "recordingsDelete": "امسح التسجيل",
+  "@recordingsDelete": {
+    "description": "Delete recording."
+  },
+  "settingsAccount": "الحساب",
+  "@settingsAccount": {
+    "description": "Section."
+  },
+  "settingsNotSignedIn": "تقدّمك محفوظ على هذا الهاتف فقط",
+  "@settingsNotSignedIn": {
+    "description": "Not signed in."
+  },
+  "settingsSignedIn": "تقدّمك محفوظ ومتزامن",
+  "@settingsSignedIn": {
+    "description": "Signed in."
+  },
+  "settingsSignIn": "احفظ تقدّمك",
+  "@settingsSignIn": {
+    "description": "Sign in."
+  },
+  "settingsSignOut": "تسجيل الخروج",
+  "@settingsSignOut": {
+    "description": "Sign out."
+  },
+  "settingsLearning": "التعلّم",
+  "@settingsLearning": {
+    "description": "Section."
+  },
+  "settingsDailyGoal": "الهدف اليومي",
+  "@settingsDailyGoal": {
+    "description": "Daily goal."
+  },
+  "settingsDailyLimit": "حد أقصى يومي",
+  "@settingsDailyLimit": {
+    "description": "Daily limit («حدود المتعلم لنفسه»)."
+  },
+  "settingsDailyLimitSub": "عند الوصول إليه يقترح Papo استراحة.",
+  "@settingsDailyLimitSub": {
+    "description": "Daily limit sub."
+  },
+  "settingsNoLimit": "بلا حد",
+  "@settingsNoLimit": {
+    "description": "No limit."
+  },
+  "settingsQuietHours": "ساعات الهدوء",
+  "@settingsQuietHours": {
+    "description": "Quiet hours."
+  },
+  "settingsQuietHoursSub": "لا إشعارات من العاشرة مساءً حتى التاسعة صباحًا، ولا وقت صلاة الجمعة.",
+  "@settingsQuietHoursSub": {
+    "description": "«الإشعار في وقت المذاكرة»."
+  },
+  "settingsVacationSub": "حتى 14 يومًا في السنة تنتظرك فيها السلسلة.",
+  "@settingsVacationSub": {
+    "description": "Vacation."
+  },
+  "settingsNotifications": "الإشعارات",
+  "@settingsNotifications": {
+    "description": "Section («تحكم في كل إشعار»)."
+  },
+  "settingsReminderTime": "وقت التذكير",
+  "@settingsReminderTime": {
+    "description": "Reminder time."
+  },
+  "settingsReminderNone": "لم تختر وقتًا، فلن نرسل تذكيرًا.",
+  "@settingsReminderNone": {
+    "description": "«الصلاحية في وقتها»."
+  },
+  "settingsChange": "تغيير",
+  "@settingsChange": {
+    "description": "Change."
+  },
+  "ntfKindDaily": "تذكير المذاكرة (مرة يوميًا)",
+  "@ntfKindDaily": {
+    "description": "Notification kind.",
+    "x-register": "voice"
+  },
+  "ntfKindWord": "كلمة اليوم",
+  "@ntfKindWord": {
+    "description": "Notification kind.",
+    "x-register": "voice"
+  },
+  "ntfKindLive": "الحصص المباشرة التي حجزتها",
+  "@ntfKindLive": {
+    "description": "Notification kind.",
+    "x-register": "voice"
+  },
+  "ntfKindFriends": "الأصدقاء",
+  "@ntfKindFriends": {
+    "description": "Notification kind.",
+    "x-register": "voice"
+  },
+  "ntfKindWeekly": "ملخّص الأسبوع",
+  "@ntfKindWeekly": {
+    "description": "Notification kind.",
+    "x-register": "voice"
+  },
+  "settingsMuteWeek": "إيقاف الإشعارات أسبوعًا",
+  "@settingsMuteWeek": {
+    "description": "«تحكم في كل إشعار»."
+  },
+  "settingsMutedWeek": "حسنًا، لا إشعارات لمدة أسبوع.",
+  "@settingsMutedWeek": {
+    "description": "Muted."
+  },
+  "settingsLook": "الصوت والمظهر",
+  "@settingsLook": {
+    "description": "Section."
+  },
+  "settingsSound": "الأصوات",
+  "@settingsSound": {
+    "description": "Sound."
+  },
+  "settingsHaptics": "الاهتزاز",
+  "@settingsHaptics": {
+    "description": "Haptics."
+  },
+  "settingsHapticsSub": "منفصل عن الصوت",
+  "@settingsHapticsSub": {
+    "description": "Haptics sub."
+  },
+  "settingsFewerCelebrations": "احتفالات أقل",
+  "@settingsFewerCelebrations": {
+    "description": "«احتفال قصير»."
+  },
+  "settingsSpacing": "مسافات أوسع بين الحروف والأسطر",
+  "@settingsSpacing": {
+    "description": "«اختيار التباعد»."
+  },
+  "settingsSpacingSub": "تسهّل القراءة لكثيرين",
+  "@settingsSpacingSub": {
+    "description": "«اختيار التباعد» sub."
+  },
+  "settingsPrivacy": "الخصوصية وبياناتك",
+  "@settingsPrivacy": {
+    "description": "Section."
+  },
+  "settingsPrivacyPolicy": "سياسة الخصوصية",
+  "@settingsPrivacyPolicy": {
+    "description": "Privacy policy."
+  },
+  "settingsDeleteAccount": "حذف الحساب وكل بياناتي",
+  "@settingsDeleteAccount": {
+    "description": "«مسح الحساب»."
+  },
+  "settingsDeleteWeb": "يمكنك أيضًا طلب الحذف من صفحة papo.app/delete-account",
+  "@settingsDeleteWeb": {
+    "description": "«مسح الحساب»."
+  },
+  "settingsDeleteTitle": "هل تريد حذف كل شيء؟",
+  "@settingsDeleteTitle": {
+    "description": "Delete confirm."
+  },
+  "settingsDeleteBody": "سنحذف حسابك وتقدّمك وتسجيلاتك من هاتفك ومن خوادمنا ومن أي شركة نعمل معها. لا يمكن التراجع عن هذه الخطوة.",
+  "@settingsDeleteBody": {
+    "description": "Delete body."
+  },
+  "settingsDeleteConfirm": "احذف",
+  "@settingsDeleteConfirm": {
+    "description": "Confirm delete."
+  },
+  "settingsDeleted": "حُذف كل شيء.",
+  "@settingsDeleted": {
+    "description": "Deleted."
+  },
+  "plusHeadline": "Plus بيوصلك أسرع، والمجاني فاضل مجاني",
+  "@plusHeadline": {
+    "description": "Plus headline."
+  },
+  "plusFreeStaysFree": "الدروس والمراجعة والسلسلة مجانية دائمًا، بلا طاقة ولا قلوب.",
+  "@plusFreeStaysFree": {
+    "description": "Payment (base layer)."
+  },
+  "plusFeatOffline": "كل الوحدات تتنزل وتشتغل من غير نت",
+  "@plusFeatOffline": {
+    "description": "Feature."
+  },
+  "plusFeatAi": "Papo AI كل يوم من غير جواهر",
+  "@plusFeatAi": {
+    "description": "Plus feature (ADR-0020)."
+  },
+  "plusFeatMock": "امتحانات Goethe تجريبية كاملة",
+  "@plusFeatMock": {
+    "description": "Feature («امتحان تجريبي كامل»)."
+  },
+  "plusMonthly": "شهري",
+  "@plusMonthly": {
+    "description": "Plan."
+  },
+  "plusMonthlySub": "تلغيه في أي وقت",
+  "@plusMonthlySub": {
+    "description": "Plan sub."
+  },
+  "plusYearly": "سنوي",
+  "@plusYearly": {
+    "description": "Plan."
+  },
+  "plusYearlySub": "حوالي نص سعر الشهري لو اتحسب على السنة",
+  "@plusYearlySub": {
+    "description": "Plan sub («شكل التسعير»)."
+  },
+  "plusExamPack": "باقة امتحان Goethe",
+  "@plusExamPack": {
+    "description": "Exam pack («شكل التسعير»)."
+  },
+  "plusExamPackSub": "3 لـ 6 شهور فيها امتحانات تجريبية",
+  "@plusExamPackSub": {
+    "description": "Exam pack sub."
+  },
+  "plusBestValue": "الأوفر",
+  "@plusBestValue": {
+    "description": "Best value tag."
+  },
+  "plusTryFree": "جرّب 7 أيام مجانًا",
+  "@plusTryFree": {
+    "description": "Start trial."
+  },
+  "plusBuy": "اشترِ الباقة",
+  "@plusBuy": {
+    "description": "Buy."
+  },
+  "plusStoreUnavailable": "المتجر غير متاح الآن. حاول مرة أخرى عند الاتصال بالإنترنت.",
+  "@plusStoreUnavailable": {
+    "description": "Store unavailable."
+  },
+  "plusTrialTerms": "سنذكّرك قبل تحوّل التجربة إلى اشتراك بيومين. يمكنك الإلغاء بلمسة واحدة من صفحة المتجر.",
+  "@plusTrialTerms": {
+    "description": "«الثقة في الدفع»."
+  },
+  "plusPaymentNote": "الدفع داخل التطبيق عبر Google Play أو App Store فقط، وقد يتاح من رصيد الهاتف.",
+  "@plusPaymentNote": {
+    "description": "«طرق الدفع», «فوترة المتجر جوه التطبيق»."
+  },
+  "plusCancel": "إدارة الاشتراك أو إلغاؤه",
+  "@plusCancel": {
+    "description": "«الثقة في الدفع»."
+  },
+  "socialTabFriends": "الأصحاب",
+  "@socialTabFriends": {
+    "description": "Tab."
+  },
+  "socialTabBadges": "الأوسمة",
+  "@socialTabBadges": {
+    "description": "Tab."
+  },
+  "socialHeadline": "المذاكرة مع صحابك أحلى",
+  "@socialHeadline": {
+    "description": "Social headline («التعاون أساس»)."
+  },
+  "socialInviteHint": "ابعت لصاحبك لينك الدعوة أو خليه يصوّر الـ QR. مفيش بحث بالاسم ولا برقم الموبايل.",
+  "@socialInviteHint": {
+    "description": "«إضافة الأصحاب بلينك»."
+  },
+  "socialCopyLink": "انسخ لينك الدعوة",
+  "@socialCopyLink": {
+    "description": "Copy invite."
+  },
+  "socialShowQr": "اعرض الـ QR",
+  "@socialShowQr": {
+    "description": "Show QR."
+  },
+  "socialQrLabel": "كود QR للدعوة",
+  "@socialQrLabel": {
+    "description": "QR label."
+  },
+  "socialCopied": "اتنسخ اللينك",
+  "@socialCopied": {
+    "description": "Copied."
+  },
+  "socialNoFriends": "لسه مفيش أصحاب. ابعت لينك لحد بيتعلم ألماني زيك.",
+  "@socialNoFriends": {
+    "description": "No friends."
+  },
+  "socialFriendLine": "سلسلة {streak} يوم · {xp} XP الأسبوع ده",
+  "@socialFriendLine": {
+    "description": "Friend stats («السلسلة للأصحاب بس»).",
+    "placeholders": {
+      "streak": {
+        "type": "int",
+        "description": "streak"
+      },
+      "xp": {
+        "type": "int",
+        "description": "xp"
+      }
+    }
+  },
+  "socialCheer": "شجّعه",
+  "@socialCheer": {
+    "description": "Cheer («التعاون أساس»)."
+  },
+  "socialChat": "مراسلة",
+  "@socialChat": {
+    "description": "Chat."
+  },
+  "socialBadgesHint": "كل وسام بييجي من حاجة اتعلمتها، مش من حظ.",
+  "@socialBadgesHint": {
+    "description": "Badges hint («ممنوع العشوائية»)."
+  },
+  "badgeFirstLesson": "أول درس",
+  "@badgeFirstLesson": {
+    "description": "Badge."
+  },
+  "badgeFirstWords": "أول 10 كلمات",
+  "@badgeFirstWords": {
+    "description": "Badge."
+  },
+  "badgeFirstSpeaking": "أول جملة بصوتك",
+  "@badgeFirstSpeaking": {
+    "description": "Badge."
+  },
+  "badgeStreak7": "أسبوع ورا بعض",
+  "@badgeStreak7": {
+    "description": "Badge."
+  },
+  "badgeStreak30": "شهر ورا بعض",
+  "@badgeStreak30": {
+    "description": "Badge."
+  },
+  "badgeWords50": "50 كلمة",
+  "@badgeWords50": {
+    "description": "Badge."
+  },
+  "badgeUnitDone": "خلّصت وحدة",
+  "@badgeUnitDone": {
+    "description": "Badge."
+  },
+  "badgeGrammar": "أول قاعدة متقنة",
+  "@badgeGrammar": {
+    "description": "Badge («إمتى المهارة تبقى متقنة»)."
+  },
+  "badgeEarned": "اتكسب",
+  "@badgeEarned": {
+    "description": "Earned."
+  },
+  "noticesEmpty": "مفيش إشعارات",
+  "@noticesEmpty": {
+    "description": "Empty."
+  },
+  "noticesEmptyBody": "مفيش حاجة جديدة دلوقتي.",
+  "@noticesEmptyBody": {
+    "description": "Empty body."
+  },
+  "noticeChest": "صندوق الوحدة جاهز تفتحه",
+  "@noticeChest": {
+    "description": "Notice."
+  },
+  "noticeGrammarDue": "فيه قاعدة جه ميعاد مراجعتها",
+  "@noticeGrammarDue": {
+    "description": "Notice."
+  },
+  "noticeWordOfDay": "كلمة النهارده",
+  "@noticeWordOfDay": {
+    "description": "Notice."
+  },
+  "chatMore": "خيارات",
+  "@chatMore": {
+    "description": "Chat menu."
+  },
+  "chatReport": "بلّغ",
+  "@chatReport": {
+    "description": "Report («أمان الرسايل»)."
+  },
+  "chatBlock": "احظر",
+  "@chatBlock": {
+    "description": "Block («أمان الرسايل»)."
+  },
+  "chatThanks": "شكراً. هنراجع ده.",
+  "@chatThanks": {
+    "description": "After report/block."
+  },
+  "chatAdultOnly": "المحادثة الكتابية لمن هم في الثامنة عشرة فأكثر. يمكنك تشجيع أصدقائك والقيام بتحديات معهم دون محادثة.",
+  "@chatAdultOnly": {
+    "description": "«أمان الرسايل» (base layer)."
+  },
+  "chatIamAdult": "عندي 18 سنة أو أكتر",
+  "@chatIamAdult": {
+    "description": "Adult confirmation."
+  },
+  "chatRules": "اكتبوا بالألماني، وPapo هيصحّحلك بهدوء. الحظر والبلاغ من زرار الخيارات.",
+  "@chatRules": {
+    "description": "Chat rules."
+  },
+  "chatPapoFix": "Papo: الأصح {fix}",
+  "@chatPapoFix": {
+    "description": "Papo correction.",
+    "placeholders": {
+      "fix": {
+        "type": "String",
+        "description": "fix"
+      }
+    }
+  },
+  "chatWriteGerman": "اكتب بالألماني",
+  "@chatWriteGerman": {
+    "description": "Chat field."
+  },
+  "chatSend": "ابعت",
+  "@chatSend": {
+    "description": "Send."
+  },
+  "placementTitle": "اعرف مستواك",
+  "@placementTitle": {
+    "description": "Placement page («اعرف مستواك مش اختبار»)."
+  },
+  "placementIntroTitle": "تعرف ألماني قبل كده؟",
+  "@placementIntroTitle": {
+    "description": "Placement intro."
+  },
+  "placementIntroBody": "دقيقتين بس، 6 أسئلة، وبنحدد إنت تبدأ منين. لو مش عارف إجابة، دوس «مش عارف»، ومفيش أي عقاب.",
+  "@placementIntroBody": {
+    "description": "Placement body."
+  },
+  "placementFromStart": "لأ، هبدأ من الأول",
+  "@placementFromStart": {
+    "description": "Skip placement."
+  },
+  "placementNext": "كمّل",
+  "@placementNext": {
+    "description": "Next."
+  },
+  "placementDontKnow": "مش عارف",
+  "@placementDontKnow": {
+    "description": "Don't know (no penalty)."
+  },
+  "placementResult": "مستواك التقريبي: {level}",
+  "@placementResult": {
+    "description": "Placement result.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "level"
+      }
+    }
+  },
+  "placementRight": "{right} من {total} إجابات صح",
+  "@placementRight": {
+    "description": "Correct count.",
+    "placeholders": {
+      "right": {
+        "type": "int",
+        "description": "right"
+      },
+      "total": {
+        "type": "int",
+        "description": "total"
+      }
+    }
+  },
+  "placementPracticeNote": "ده تقدير تدريبي للقراية والسمع. الكتابة والكلام بنقيسهم في الامتحان التجريبي.",
+  "@placementPracticeNote": {
+    "description": "«تقدير تدريبي», «تقدير CEFR بمدى»."
+  },
+  "goetheReadyFor": "جاهزيتك لـ",
+  "@goetheReadyFor": {
+    "description": "Readiness label."
+  },
+  "goethePracticeEstimate": "تقدير تدريبي",
+  "@goethePracticeEstimate": {
+    "description": "«تقدير تدريبي» label."
+  },
+  "goetheWeakest": "أضعف جزء: {part}. خطتك: {minutes} دقيقة في اليوم، أغلبها على {part}.",
+  "@goetheWeakest": {
+    "description": "Weakest part and plan («امتحان تجريبي كامل»).",
+    "placeholders": {
+      "part": {
+        "type": "String",
+        "description": "part"
+      },
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "goetheNoDate": "ما حددتش ميعاد امتحان",
+  "@goetheNoDate": {
+    "description": "No exam date."
+  },
+  "goetheWeeksLeft": "{weeks, plural, =0{امتحانك الأسبوع ده} =1{امتحانك بعد أسبوع} =2{امتحانك بعد أسبوعين} few{امتحانك بعد {weeks} أسابيع} many{امتحانك بعد {weeks} أسبوع} other{امتحانك بعد {weeks} أسبوع}}",
+  "@goetheWeeksLeft": {
+    "description": "Exam countdown («امتحان تجريبي كامل»).",
+    "placeholders": {
+      "weeks": {
+        "type": "int",
+        "description": "weeks"
+      }
+    }
+  },
+  "goetheEarlier": "قدّم الميعاد أسبوع",
+  "@goetheEarlier": {
+    "description": "Move exam earlier."
+  },
+  "goetheLater": "أخّر الميعاد أسبوع",
+  "@goetheLater": {
+    "description": "Move exam later."
+  },
+  "goetheParts": "أجزاء الامتحان",
+  "@goetheParts": {
+    "description": "Exam parts."
+  },
+  "goetheNotMeasured": "لسه ما اتقاسش",
+  "@goetheNotMeasured": {
+    "description": "Part not measured."
+  },
+  "goethePartPercent": "{percent}%",
+  "@goethePartPercent": {
+    "description": "Part percent.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "description": "percent"
+      }
+    }
+  },
+  "goethePassLine": "الخط على كل جزء = حد النجاح. {rule}",
+  "@goethePassLine": {
+    "description": "Pass line («مؤشر الجاهزية»).",
+    "placeholders": {
+      "rule": {
+        "type": "String",
+        "description": "rule"
+      }
+    }
+  },
+  "goethePassA1": "في A1 لازم 60% من المجموع، وتدخل كل الأجزاء.",
+  "@goethePassA1": {
+    "description": "A1 rule."
+  },
+  "goethePassB1": "في B1 لازم 60% في كل جزء لوحده.",
+  "@goethePassB1": {
+    "description": "B1 rule."
+  },
+  "goetheFullMock": "امتحان تجريبي كامل بالتوقيت",
+  "@goetheFullMock": {
+    "description": "Full mock («امتحان تجريبي كامل»)."
+  },
+  "goethePlacementAgain": "اعرف مستواك تاني",
+  "@goethePlacementAgain": {
+    "description": "Redo placement."
+  },
+  "goetheDisclaimer": "هذا تقدير تدريبي من تمارينك، وليس تقييمًا رسميًا من معهد Goethe.",
+  "@goetheDisclaimer": {
+    "description": "«تقدير تدريبي» (base layer)."
+  },
+  "skillHoeren": "السمع",
+  "@skillHoeren": {
+    "description": "Skill."
+  },
+  "skillLesen": "القراية",
+  "@skillLesen": {
+    "description": "Skill."
+  },
+  "skillSchreiben": "الكتابة",
+  "@skillSchreiben": {
+    "description": "Skill."
+  },
+  "skillSprechen": "الكلام",
+  "@skillSprechen": {
+    "description": "Skill."
+  },
+  "mockIntro": "امتحان تجريبي بشكل Modellsatz وبالتوقيت. الأسئلة دي جديدة ومش من التمارين.",
+  "@mockIntro": {
+    "description": "Mock intro («بوابة المستوى»)."
+  },
+  "mockExamWords": "كلمات الامتحان نفسه",
+  "@mockExamWords": {
+    "description": "«لغة الامتحان»."
+  },
+  "mockMinutes": "حوالي {minutes} دقيقة",
+  "@mockMinutes": {
+    "description": "Mock duration.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "mockStart": "ابدأ الامتحان التجريبي",
+  "@mockStart": {
+    "description": "Start mock."
+  },
+  "mockTimeLeft": "فاضل {minutes} دقيقة",
+  "@mockTimeLeft": {
+    "description": "Time left.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "mockPlaysLeft": "{count, plural, =0{خلصت مرات السماع} =1{اسمع (فاضل مرة واحدة)} =2{اسمع (فاضل مرتين)} few{اسمع (فاضل {count} مرات)} many{اسمع (فاضل {count} مرة)} other{اسمع (فاضل {count} مرة)}}",
+  "@mockPlaysLeft": {
+    "description": "Plays left.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "mockSpeakTick": "قول الكلام ده بصوتك، وبعدين علّم على اللي قلته.",
+  "@mockSpeakTick": {
+    "description": "Speaking checklist."
+  },
+  "mockNextPart": "الجزء اللي بعده",
+  "@mockNextPart": {
+    "description": "Next part."
+  },
+  "mockFinish": "خلّص وشوف النتيجة",
+  "@mockFinish": {
+    "description": "Finish."
+  },
+  "mockResultTitle": "المجموع: {percent}%",
+  "@mockResultTitle": {
+    "description": "Mock total.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "description": "percent"
+      }
+    }
+  },
+  "mockAbovePass": "فوق خط النجاح في الامتحان التجريبي ده.",
+  "@mockAbovePass": {
+    "description": "Above pass line."
+  },
+  "mockBelowPass": "لسه تحت خط النجاح. ده طبيعي، وخطتك هتركّز على الأضعف.",
+  "@mockBelowPass": {
+    "description": "Below pass line, calm."
+  },
+  "mockWeakest": "أضعف جزء: {part}. هنزوّد تمارينه في خطتك.",
+  "@mockWeakest": {
+    "description": "Weakest part.",
+    "placeholders": {
+      "part": {
+        "type": "String",
+        "description": "part"
+      }
+    }
+  },
+  "storiesChapter1": "الفصل 1 · في المدينة (مع الوحدة 1)",
+  "@storiesChapter1": {
+    "description": "Chapter label."
+  },
+  "storiesSeasonSoon": "جاي قريب: {title}",
+  "@storiesSeasonSoon": {
+    "description": "Seasonal event («المواسم والأحداث»).",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "description": "title"
+      }
+    },
+    "x-register": "voice"
+  },
+  "storiesSoon": "جاية قريب",
+  "@storiesSoon": {
+    "description": "Story not written yet."
+  },
+  "storiesDoneAgain": "خلصتها · اقراها تاني",
+  "@storiesDoneAgain": {
+    "description": "Story done."
+  },
+  "storiesNew": "جديدة",
+  "@storiesNew": {
+    "description": "New story."
+  },
+  "storiesMinutes": "{title} · {minutes} دقايق",
+  "@storiesMinutes": {
+    "description": "Story subtitle.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "description": "title"
+      },
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "storyLeaveTitle": "تخرج من القصة؟",
+  "@storyLeaveTitle": {
+    "description": "Leave story.",
+    "x-register": "voice"
+  },
+  "storyLeaveBody": "مش هتخسر حاجة، وتقدر تكمّلها وقت ما تحب.",
+  "@storyLeaveBody": {
+    "description": "Leave body, no loss.",
+    "x-register": "voice"
+  },
+  "storyContinue": "كمّل القصة",
+  "@storyContinue": {
+    "description": "Stay.",
+    "x-register": "voice"
+  },
+  "storyRight": "صح! {why}",
+  "@storyRight": {
+    "description": "Right answer.",
+    "placeholders": {
+      "why": {
+        "type": "String",
+        "description": "why"
+      }
+    },
+    "x-register": "voice"
+  },
+  "storyAlmost": "قريبة… ارجع اقرا الحوار وجرّب تاني",
+  "@storyAlmost": {
+    "description": "Wrong, no penalty.",
+    "x-register": "voice"
+  },
+  "storyFinish": "خلّص القصة",
+  "@storyFinish": {
+    "description": "Finish story.",
+    "x-register": "voice"
+  },
+  "storyDone": "خلّصت القصة!",
+  "@storyDone": {
+    "description": "Story done.",
+    "x-register": "voice"
+  },
+  "storyFirstTry": "{right} من {total} أسئلة صح من أول مرة",
+  "@storyFirstTry": {
+    "description": "First-try count.",
+    "placeholders": {
+      "right": {
+        "type": "int",
+        "description": "right"
+      },
+      "total": {
+        "type": "int",
+        "description": "total"
+      }
+    },
+    "x-register": "voice"
+  },
+  "storyNewWords": "كلمات جديدة اتضافت لقاموسك",
+  "@storyNewWords": {
+    "description": "New words.",
+    "x-register": "voice"
+  },
+  "storyLina": "لينا",
+  "@storyLina": {
+    "description": "Speaker.",
+    "x-register": "voice"
+  },
+  "storyKarim": "كريم",
+  "@storyKarim": {
+    "description": "Speaker.",
+    "x-register": "voice"
+  },
+  "storyTranslate": "ترجمة",
+  "@storyTranslate": {
+    "description": "Show translation.",
+    "x-register": "voice"
+  },
+  "storyHideTranslation": "اخفي الترجمة",
+  "@storyHideTranslation": {
+    "description": "Hide translation.",
+    "x-register": "voice"
+  },
+  "aiOffline": "Papo AI محتاج نت. الدروس والمراجعة شغالين عادي من غير نت.",
+  "@aiOffline": {
+    "description": "AI offline."
+  },
+  "aiDisabled": "Papo AI لسه بيتجهّز وهيتفتح قريب. لحد دلوقتي اتمرن على الكلام في الدروس.",
+  "@aiDisabled": {
+    "description": "AI disabled until revenue («تكلفة الباك إند», «ميزانية الـ AI»)."
+  },
+  "aiConsentTitle": "قبل أن نبدأ",
+  "@aiConsentTitle": {
+    "description": "«موافقة قبل الـ AI»."
+  },
+  "aiConsentBody": "Papo AI ذكاء اصطناعي. ليرد عليك، تُرسَل رسائلك وصوتك إلى خادم Papo وإلى شركة الذكاء الاصطناعي المذكورة أدناه، ولا تُحفظ لديها ولا تُستخدم في التدريب، ويُحذف الصوت بعد تحويله إلى نص. يمكنك سحب الموافقة من الإعدادات في أي وقت.",
+  "@aiConsentBody": {
+    "description": "«الصوت من غير بصمة», «موافقة قبل الـ AI» (base layer)."
+  },
+  "aiConsentAgree": "أوافق، لنبدأ",
+  "@aiConsentAgree": {
+    "description": "Agree."
+  },
+  "aiIntro": "أنا Papo AI، ذكاء اصطناعي بيساعدك تتمرن على الألماني. الغلط هنا متوقع، ومفيش حاجة بتتقيّم.",
+  "@aiIntro": {
+    "description": "AI intro («تقدير تدريبي», «Papo AI مساحة آمنة»).",
+    "x-register": "voice"
+  },
+  "aiMemory": "أنا فاكر:",
+  "@aiMemory": {
+    "description": "Memory («Papo AI بيفتكرك»)."
+  },
+  "aiMemoryLevel": "مستواك {level}.",
+  "@aiMemoryLevel": {
+    "description": "Memory level.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "level"
+      }
+    }
+  },
+  "aiMemoryMistake": "بتقول {wrong} بدل {right}.",
+  "@aiMemoryMistake": {
+    "description": "Recurring mistake.",
+    "placeholders": {
+      "wrong": {
+        "type": "String",
+        "description": "wrong"
+      },
+      "right": {
+        "type": "String",
+        "description": "right"
+      }
+    }
+  },
+  "aiPracticeSituation": "اتمرّن على موقف",
+  "@aiPracticeSituation": {
+    "description": "Scenarios («مواقف العرب في ألمانيا»)."
+  },
+  "aiReviewTitle": "أهم 3 غلطات من المكالمة دي",
+  "@aiReviewTitle": {
+    "description": "Session review («Papo AI ما بيقاطعش»)."
+  },
+  "aiEndSession": "خلّص وشوف أهم غلطاتك",
+  "@aiEndSession": {
+    "description": "End session."
+  },
+  "aiAttach": "ابعت صورة",
+  "@aiAttach": {
+    "description": "Attach image."
+  },
+  "aiFromGallery": "صورة من المعرض",
+  "@aiFromGallery": {
+    "description": "Gallery."
+  },
+  "aiFromCamera": "صوّر بالكاميرا",
+  "@aiFromCamera": {
+    "description": "Camera."
+  },
+  "aiSpeak": "اتكلم",
+  "@aiSpeak": {
+    "description": "Voice input."
+  },
+  "aiLabel": "Papo AI · ذكاء اصطناعي",
+  "@aiLabel": {
+    "description": "AI label on replies («تقدير تدريبي»)."
+  },
+  "aiMaybe": "ممكن يكون الأصح: {fix}",
+  "@aiMaybe": {
+    "description": "Unsure correction («مراجعة تانية للتصحيح»).",
+    "placeholders": {
+      "fix": {
+        "type": "String",
+        "description": "fix"
+      }
+    }
+  },
+  "aiFix": "{original} ← الأصح {fixed}",
+  "@aiFix": {
+    "description": "Correction («نصحّح الغلط بس»).",
+    "placeholders": {
+      "original": {
+        "type": "String",
+        "description": "original"
+      },
+      "fixed": {
+        "type": "String",
+        "description": "fixed"
+      }
+    }
+  },
+  "aiTranslate": "ترجم",
+  "@aiTranslate": {
+    "description": "Translate («سرعة كلام Papo AI»)."
+  },
+  "aiSlower": "أبطأ",
+  "@aiSlower": {
+    "description": "Slower («سرعة كلام Papo AI»)."
+  },
+  "aiWrongFix": "التصحيح ده غلط؟",
+  "@aiWrongFix": {
+    "description": "Report correction («مراجعة تانية للتصحيح»)."
+  },
+  "liveTitle": "حصص لايف",
+  "@liveTitle": {
+    "description": "Live tab title."
+  },
+  "liveSubtitle": "مدرسين حقيقيين، و6 طلاب بالكتير في الحصة",
+  "@liveSubtitle": {
+    "description": "«اللايف 6 بالكتير»."
+  },
+  "liveTabAll": "الكل",
+  "@liveTabAll": {
+    "description": "Tab."
+  },
+  "liveTabMine": "حصصي",
+  "@liveTabMine": {
+    "description": "Tab."
+  },
+  "liveNoneBooked": "لسه محجزتش أي حصة.",
+  "@liveNoneBooked": {
+    "description": "No bookings."
+  },
+  "liveNoneBookedHint": "اختار حصة من «الكل» واحجزها.",
+  "@liveNoneBookedHint": {
+    "description": "No bookings hint."
+  },
+  "liveAfterClass": "{count, plural, =0{مفيش غلطات من آخر حصة} =1{المدرّس علّم على غلطة واحدة. اتمرن عليها مع Papo AI.} =2{المدرّس علّم على غلطتين. اتمرن عليهم مع Papo AI.} few{المدرّس علّم على {count} غلطات. اتمرن عليهم مع Papo AI.} many{المدرّس علّم على {count} غلطة. اتمرن عليهم مع Papo AI.} other{المدرّس علّم على {count} غلطة. اتمرن عليهم مع Papo AI.}}",
+  "@liveAfterClass": {
+    "description": "«Papo AI مساحة آمنة» after class.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "liveTeacherCta": "إنت مدرّس ألماني؟ ابدأ حصصك على Papo",
+  "@liveTeacherCta": {
+    "description": "Teacher CTA."
+  },
+  "liveStarted": "بدأت من {minutes} دقيقة · {taken} من {max}",
+  "@liveStarted": {
+    "description": "Live now.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      },
+      "taken": {
+        "type": "int",
+        "description": "taken"
+      },
+      "max": {
+        "type": "int",
+        "description": "max"
+      }
+    }
+  },
+  "liveSeats": "{taken} من {max}",
+  "@liveSeats": {
+    "description": "Seats, no fake scarcity («السعر ظاهر وثابت»).",
+    "placeholders": {
+      "taken": {
+        "type": "int",
+        "description": "taken"
+      },
+      "max": {
+        "type": "int",
+        "description": "max"
+      }
+    }
+  },
+  "liveTeacherLine": "{name} · ★ {rating}",
+  "@liveTeacherLine": {
+    "description": "Teacher line.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      },
+      "rating": {
+        "type": "String",
+        "description": "rating"
+      }
+    }
+  },
+  "liveFree": "ببلاش",
+  "@liveFree": {
+    "description": "Free class."
+  },
+  "livePrice": "{gems} جوهرة",
+  "@livePrice": {
+    "description": "Class price (ADR-0004).",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "liveJoin": "ادخل الحصة",
+  "@liveJoin": {
+    "description": "Join."
+  },
+  "livePrep": "جهّز نفسك قبل الحصة مع Papo AI",
+  "@livePrep": {
+    "description": "Prep («Papo AI مساحة آمنة»)."
+  },
+  "livePrepShort": "جهّز نفسك مع Papo AI",
+  "@livePrepShort": {
+    "description": "Prep short."
+  },
+  "liveFull": "الحصة كملت",
+  "@liveFull": {
+    "description": "Class full."
+  },
+  "liveBook": "احجز",
+  "@liveBook": {
+    "description": "Book."
+  },
+  "liveBookTitle": "تحجز «{title}»؟",
+  "@liveBookTitle": {
+    "description": "Book confirm.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "description": "title"
+      }
+    }
+  },
+  "liveRoomTitle": "الحصة",
+  "@liveRoomTitle": {
+    "description": "Room title."
+  },
+  "liveReport": "بلّغ عن محتوى",
+  "@liveReport": {
+    "description": "Report content."
+  },
+  "liveMicWhy": "Papo محتاج إذن الميكروفون علشان تتكلم في الحصة. الغلط هنا طبيعي ومفيد، وإنت اللي بتقرر إمتى تطلع على المايك.",
+  "@liveMicWhy": {
+    "description": "Mic ask («طمأنة قبل الكلام», «تقليل قلق الكلام»).",
+    "x-register": "voice"
+  },
+  "liveMicOnLabel": "المايك مفتوح",
+  "@liveMicOnLabel": {
+    "description": "Seat label."
+  },
+  "liveHandUpLabel": "إيده مرفوعة",
+  "@liveHandUpLabel": {
+    "description": "Seat label."
+  },
+  "liveYou": "إنت",
+  "@liveYou": {
+    "description": "Me."
+  },
+  "liveReassure": "محدش هيطلّعك على المايك غصب عنك. ارفع إيدك لما تحب تتكلم.",
+  "@liveReassure": {
+    "description": "«تقليل قلق الكلام».",
+    "x-register": "voice"
+  },
+  "liveMicOn": "افتح المايك",
+  "@liveMicOn": {
+    "description": "Mic on."
+  },
+  "liveMicOff": "اقفل المايك",
+  "@liveMicOff": {
+    "description": "Mic off."
+  },
+  "liveHandUp": "ارفع إيدك",
+  "@liveHandUp": {
+    "description": "Raise hand."
+  },
+  "liveHandDown": "نزّل إيدك",
+  "@liveHandDown": {
+    "description": "Lower hand."
+  },
+  "teacherTitle": "إنت مدرّس؟",
+  "@teacherTitle": {
+    "description": "Teacher page (P13)."
+  },
+  "teacherHeadline": "اشتغل مع Papo",
+  "@teacherHeadline": {
+    "description": "Teacher headline."
+  },
+  "teacherPitch": "إنت بتدّي الحصة، وPapo AI بيدّي طلابك وقت كلام أكتر بين حصصك. الحصة بتروح للكلام والنطق، مش للشرح من الأول.",
+  "@teacherPitch": {
+    "description": "Teacher pitch («منافسنا السنتر ومعهد Goethe»)."
+  },
+  "teacherFact6": "6 طلاب بالكتير",
+  "@teacherFact6": {
+    "description": "Fact."
+  },
+  "teacherFact45": "45 دقيقة الحصة",
+  "@teacherFact45": {
+    "description": "Fact."
+  },
+  "teacherFactBoard": "لوحة بغلطات كل طالب",
+  "@teacherFactBoard": {
+    "description": "Fact."
+  },
+  "teacherApply": "قدّم في 3 خطوات",
+  "@teacherApply": {
+    "description": "Apply."
+  },
+  "teacherName": "اسمك",
+  "@teacherName": {
+    "description": "Field."
+  },
+  "teacherLevels": "بتدرّس أنهي مستوى؟",
+  "@teacherLevels": {
+    "description": "Field."
+  },
+  "teacherKinds": "نوع الحصص",
+  "@teacherKinds": {
+    "description": "Field."
+  },
+  "teacherKindSpeaking": "دواير كلام",
+  "@teacherKindSpeaking": {
+    "description": "Kind."
+  },
+  "teacherKindGoethe": "تحضير Goethe",
+  "@teacherKindGoethe": {
+    "description": "Kind."
+  },
+  "teacherKindPronunciation": "نطق",
+  "@teacherKindPronunciation": {
+    "description": "Kind."
+  },
+  "teacherCert": "شهادتك في الألماني",
+  "@teacherCert": {
+    "description": "Field."
+  },
+  "teacherAfter": "بعد ما تقدّم: مكالمة 15 دقيقة مع فريق Papo، وحصة تجريبية قصيرة. ردّنا في خلال 3 أيام.",
+  "@teacherAfter": {
+    "description": "After applying."
+  },
+  "teacherSubmit": "قدّم",
+  "@teacherSubmit": {
+    "description": "Submit."
+  },
+  "teacherFillAll": "محتاجين اسمك وشهادتك علشان نراجع الطلب.",
+  "@teacherFillAll": {
+    "description": "Missing fields."
+  },
+  "teacherSent": "وصلنا طلبك. هنرد عليك في خلال 3 أيام.",
+  "@teacherSent": {
+    "description": "Application sent."
+  },
+  "teacherReviewTitle": "إنت كمان بتراجع الشرح",
+  "@teacherReviewTitle": {
+    "description": "Teacher review."
+  },
+  "teacherReviewBody": "شرح القواعد للعرب في Papo بيكتبه أو بيراجعه مدرّس، والتصحيحات اللي الطلاب بيعترضوا عليها بتوصلك تراجعها.",
+  "@teacherReviewBody": {
+    "description": "«خط إنتاج المحتوى», «مراجعة تانية للتصحيح»."
+  },
+  "teacherPrivacy": "بتشوف نص الغلطة بس. صوت الطلاب مش بيتحفظ عندك.",
+  "@teacherPrivacy": {
+    "description": "«الصوت من غير بصمة»."
+  },
+  "teacherBoard": "لوحتي",
+  "@teacherBoard": {
+    "description": "Dashboard."
+  },
+  "teacherSuggestion": "اقتراح للحصة: {text}",
+  "@teacherSuggestion": {
+    "description": "Suggestion.",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "description": "text"
+      }
+    }
+  },
+  "teacherRecurring": "غلطات طلابك اللي بتتكرر",
+  "@teacherRecurring": {
+    "description": "Recurring mistakes."
+  },
+  "teacherToReview": "{count, plural, =0{مفيش تصحيحات محتاجة رأيك} =1{تصحيح واحد محتاج رأيك} =2{تصحيحين محتاجين رأيك} few{{count} تصحيحات محتاجة رأيك} many{{count} تصحيح محتاج رأيك} other{{count} تصحيح محتاج رأيك}}",
+  "@teacherToReview": {
+    "description": "Disputed corrections.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "failureDailyLimit": "انتهت رسائل Papo AI المجانية لهذا اليوم. تعود غدًا، والدروس متاحة الآن.",
+  "@failureDailyLimit": {
+    "description": "ADR-0010: daily free budget used (base layer)."
+  },
+  "failureNeedsParent": "شراء الجواهر يحتاج إلى موافقة وليّ الأمر أولًا.",
+  "@failureNeedsParent": {
+    "description": "«الفلوس والصغيرين» (base layer)."
+  },
+  "failureMonthlyCap": "وصلت إلى حدّ الشراء لهذا الشهر. يمكنك الشراء مجددًا في الشهر القادم.",
+  "@failureMonthlyCap": {
+    "description": "«الفلوس والصغيرين» monthly cap (base layer)."
+  },
+  "failureNotEnoughGems": "رصيد الجواهر لا يكفي. تكسب جواهر من الدروس والمراجعة.",
+  "@failureNotEnoughGems": {
+    "description": "Not enough gems (base layer)."
+  },
+  "contentEmptyTitle": "لم تُنزَّل الدروس بعد",
+  "@contentEmptyTitle": {
+    "description": "ADR-0012 empty state title (base layer)."
+  },
+  "contentEmptyBody": "نحتاج إلى الإنترنت مرة واحدة لتنزيل الدروس. بعدها تعمل دون إنترنت.",
+  "@contentEmptyBody": {
+    "description": "ADR-0012, «كل حالة مكتوبة» (base layer)."
+  },
+  "contentDownload": "نزّل الدروس",
+  "@contentDownload": {
+    "description": "Button (base layer)."
+  },
+  "contentChecking": "نتحقّق من الدروس الجديدة…",
+  "@contentChecking": {
+    "description": "Checking the CDN (base layer)."
+  },
+  "contentMobileAsk": "أنت متصل ببيانات الهاتف. حجم التنزيل {size} ميجابايت تقريبًا.",
+  "@contentMobileAsk": {
+    "description": "«التعلم أوفلاين»: ask before mobile data (base layer).",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "description": "size"
+      }
+    }
+  },
+  "contentDownloadNow": "نزّل الآن",
+  "@contentDownloadNow": {
+    "description": "Button (base layer)."
+  },
+  "contentWaitWifi": "انتظر الواي فاي",
+  "@contentWaitWifi": {
+    "description": "Button (base layer)."
+  },
+  "contentDownloading": "جارٍ التنزيل… {percent}%",
+  "@contentDownloading": {
+    "description": "«شريط تنزيل حقيقي» real progress (base layer).",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "description": "percent"
+      }
+    }
+  },
+  "gemPacksTitle": "باقات الجواهر",
+  "@gemPacksTitle": {
+    "description": "ADR-0009 section title."
+  },
+  "gemPacksRules": "الدفع عن طريق المتجر فقط، والسعر ثابت. الجواهر لا تشتري دروسًا ولا تلميحات ولا نقاط XP.",
+  "@gemPacksRules": {
+    "description": "«الجواهر للحاجات الاختيارية», «السعر ظاهر وثابت», «فوترة المتجر جوه التطبيق» (base layer)."
+  },
+  "gemPacksMinorCap": "لمن هم دون 18 سنة: باقة واحدة في الشهر. اشتريت {used} من {cap} هذا الشهر.",
+  "@gemPacksMinorCap": {
+    "description": "«الفلوس والصغيرين» cap (base layer).",
+    "placeholders": {
+      "cap": {
+        "type": "int",
+        "description": "cap"
+      },
+      "used": {
+        "type": "int",
+        "description": "used"
+      }
+    }
+  },
+  "gemPackName": "{gems} جوهرة",
+  "@gemPackName": {
+    "description": "Pack name.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "gemParentTitle": "موافقة وليّ الأمر",
+  "@gemParentTitle": {
+    "description": "«الفلوس والصغيرين» (base layer)."
+  },
+  "gemParentBody": "لأنك لم تؤكد أن عمرك 18 سنة أو أكثر، يجب أن يوافق وليّ أمرك على الشراء. اطلب منه أن يقرأ هذا ويضغط الزر بنفسه. الحد باقة واحدة في الشهر.",
+  "@gemParentBody": {
+    "description": "«الفلوس والصغيرين» ⚖️ (base layer)."
+  },
+  "gemParentYes": "أنا وليّ الأمر وأوافق",
+  "@gemParentYes": {
+    "description": "Button (base layer)."
+  },
+  "gemConfirmTitle": "شراء {gems} جوهرة",
+  "@gemConfirmTitle": {
+    "description": "«السعر ظاهر وثابت» confirm.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "gemConfirmBody": "ستدفع {price} عن طريق المتجر، وتحصل على {gems} جوهرة. الجواهر لشكل Papo والقصص والتجميدات والهدايا فقط.",
+  "@gemConfirmBody": {
+    "description": "«الجواهر للحاجات الاختيارية», «السعر ظاهر وثابت» (base layer).",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "description": "price"
+      },
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "gemConfirmBuy": "ادفع {price}",
+  "@gemConfirmBuy": {
+    "description": "Button.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "description": "price"
+      }
+    }
+  },
+  "gemCredited": "وصلت جواهرك.",
+  "@gemCredited": {
+    "description": "After the server credited a pack (base layer)."
+  },
+  "liveTeacherVideo": "فيديو المدرّس",
+  "@liveTeacherVideo": {
+    "description": "Semantics label (base layer)."
+  },
+  "liveGiftButton": "هدية للمدرّس",
+  "@liveGiftButton": {
+    "description": "«هدايا اللايف» button (base layer)."
+  },
+  "liveGiftTitle": "اختر هدية بسعر ثابت",
+  "@liveGiftTitle": {
+    "description": "«هدايا اللايف» sheet title (base layer)."
+  },
+  "liveGiftPrice": "{gems} جوهرة",
+  "@liveGiftPrice": {
+    "description": "Gift price.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "liveGiftNote": "الهدية اختيارية ولا تغيّر شيئًا في الحصة.",
+  "@liveGiftNote": {
+    "description": "«هدايا اللايف» (base layer)."
+  },
+  "liveGiftConfirm": "إرسال «{name}» إلى المدرّس مقابل {gems} جوهرة؟",
+  "@liveGiftConfirm": {
+    "description": "«السعر ظاهر وثابت» confirm (base layer).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      },
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "liveGiftSend": "أرسل",
+  "@liveGiftSend": {
+    "description": "Button (base layer)."
+  },
+  "liveGiftSent": "وصلت هديتك للمدرّس. شكرًا!",
+  "@liveGiftSent": {
+    "description": "After sending (base layer)."
+  },
+  "aiDailyLimit": "خلّصنا كلام النهارده ببلاش. نكمّل بكرة، ولحد دلوقتي الدروس مستنياك.",
+  "@aiDailyLimit": {
+    "description": "ADR-0010 daily limit, Papo's voice.",
+    "x-register": "voice"
+  },
+  "aiConsentProvider": "الشركة: {name}",
+  "@aiConsentProvider": {
+    "description": "«موافقة قبل الـ AI»: the company is named.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      }
+    }
+  },
+  "aiConsentFree": "الاستخدام مجاني ضمن حد يومي.",
+  "@aiConsentFree": {
+    "description": "ADR-0010 (base layer)."
+  },
+  "aiTurnsLeft": "{count, plural, =0{خلّصنا رسايل النهارده} =1{فاضل رسالة واحدة ببلاش النهارده} =2{فاضل رسالتين ببلاش النهارده} few{فاضل {count} رسايل ببلاش النهارده} many{فاضل {count} رسالة ببلاش النهارده} other{فاضل {count} رسالة ببلاش النهارده}}",
+  "@aiTurnsLeft": {
+    "description": "ADR-0010 turns left, Papo's voice.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    },
+    "x-register": "voice"
+  },
+  "settingsDarkMode": "الوضع الداكن",
+  "@settingsDarkMode": {
+    "description": "Settings switch (base layer)."
+  },
+  "settingsDarkModeSub": "ألوان داكنة مريحة في الإضاءة الخافتة.",
+  "@settingsDarkModeSub": {
+    "description": "Settings switch detail (base layer)."
+  },
+  "streakTitle": "سلسلتي",
+  "@streakTitle": {
+    "description": "Streak page title; its one door is in حسابي («باب واحد لكل صفحة»)."
+  },
+  "accountSocial": "الأصحاب والأوسمة",
+  "@accountSocial": {
+    "description": "Account row and page title for friends and badges («باب واحد لكل صفحة»)."
+  },
+  "accountSocialSub": "أصحابك وأوسمتك في مكان واحد",
+  "@accountSocialSub": {
+    "description": "Account row detail for friends and badges."
+  },
+  "gatePriceLine": "{price} جوهرة · معاك {gems}",
+  "@gatePriceLine": {
+    "description": "Price and balance before paying («السعر ظاهر وثابت»).",
+    "placeholders": {
+      "price": {
+        "type": "int",
+        "description": "price"
+      },
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "gateMissing": "ناقصك {missing} جوهرة، يعني {lessons, plural, =0{أقل من درس} =1{درس جديد واحد} =2{درسين جداد} few{{lessons} دروس جديدة} many{{lessons} درس جديد} other{{lessons} درس جديد}}",
+  "@gateMissing": {
+    "description": "How many gems are missing and how many new lessons earn them («الميزات بالجواهر مش بالأيام»).",
+    "placeholders": {
+      "missing": {
+        "type": "int",
+        "description": "missing"
+      },
+      "lessons": {
+        "type": "int",
+        "description": "lessons"
+      }
+    }
+  },
+  "gateEarn": "اكسبها من درس",
+  "@gateEarn": {
+    "description": "First way to get gems: learn («الجواهر على تعلّم حقيقي»)."
+  },
+  "gateBuyGems": "باقات الجواهر",
+  "@gateBuyGems": {
+    "description": "Opens the gem packs sheet in place («باب واحد لكل صفحة»)."
+  },
+  "aiGateBody": "الكلام مع Papo AI بيفتح يوم كامل بـ {price} جوهرة. أول يوم كان ببلاش، وفي Plus كل يوم من غير جواهر.",
+  "@aiGateBody": {
+    "description": "Papo AI day pass explanation (ADR-0020).",
+    "placeholders": {
+      "price": {
+        "type": "int",
+        "description": "price"
+      }
+    },
+    "x-register": "voice"
+  },
+  "aiGatePay": "افتح النهارده بـ {price} جوهرة",
+  "@aiGatePay": {
+    "description": "Pay today's Papo AI day.",
+    "placeholders": {
+      "price": {
+        "type": "int",
+        "description": "price"
+      }
+    }
+  },
+  "aiGateConfirmTitle": "تفتح Papo AI النهارده؟",
+  "@aiGateConfirmTitle": {
+    "description": "Confirm before gems are taken («السعر ظاهر وثابت»)."
+  },
+  "aiTrialToday": "النهارده أول يوم كلام، ببلاش",
+  "@aiTrialToday": {
+    "description": "Papo AI free first day (ADR-0020).",
+    "x-register": "voice"
+  },
+  "aiPlusToday": "مفتوح كل يوم مع Plus",
+  "@aiPlusToday": {
+    "description": "Papo AI included with Plus (ADR-0020)."
+  },
+  "liveGemsNote": "كل حصة سعرها بالجواهر مكتوب عليها، والإلغاء قبل ما تبدأ بيرجّعها كلها.",
+  "@liveGemsNote": {
+    "description": "Live classes priced in gems (ADR-0020)."
+  },
+  "storiesEarlyTag": "مع الوحدة {unit} · أو {price} 💎",
+  "@storiesEarlyTag": {
+    "description": "Story before its unit: free with the unit, or early for gems («الميزات بالجواهر مش بالأيام»).",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      },
+      "price": {
+        "type": "int",
+        "description": "price"
+      }
+    }
+  },
+  "storiesEarlyTitle": "القصة دي من الوحدة {unit}",
+  "@storiesEarlyTitle": {
+    "description": "Early story dialog title.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "storiesEarlyBody": "فيها كلام هتتعلمه في الوحدة {unit}. هتتفتح ببلاش لما توصلها، أو تقدر تفتحها دلوقتي.",
+  "@storiesEarlyBody": {
+    "description": "Why the story waits for its unit («الطريقة الصح هي الافتراضية»).",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    },
+    "x-register": "voice"
+  },
+  "storiesEarlyOpen": "افتحها بـ {price} جوهرة",
+  "@storiesEarlyOpen": {
+    "description": "Open a story early for gems.",
+    "placeholders": {
+      "price": {
+        "type": "int",
+        "description": "price"
+      }
+    }
+  },
+  "plusFeatGems": "{gems} جوهرة كل شهر للحصص والقصص",
+  "@plusFeatGems": {
+    "description": "Plus monthly gems (ADR-0020).",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "homeChestOpenNow": "افتح الصندوق!",
+  "@homeChestOpenNow": {
+    "description": "Bubble above the ready unit chest.",
+    "x-register": "voice"
+  },
+  "homeChestClaimed": "صندوق الوحدة اتفتح",
+  "@homeChestClaimed": {
+    "description": "Screen reader label of the claimed chest."
+  },
+  "homeChestLockedHint": "الصندوق بيتفتح لما تخلّص كل دروس الوحدة، واللي جواه مكتوب فوقه.",
+  "@homeChestLockedHint": {
+    "description": "Tap on the locked chest («الصندوق محتواه باين»)."
+  },
+  "homeNodeLockedHint": "الدرس ده بيتفتح لما تخلّص اللي قبله.",
+  "@homeNodeLockedHint": {
+    "description": "Tap on a locked lesson: what to do first («كل حالة مكتوبة»)."
+  },
+  "homeNodeSoonHint": "الدرس ده لسه بيتكتب، وهينزل قريب.",
+  "@homeNodeSoonHint": {
+    "description": "Tap on a lesson not published yet."
+  },
+  "aiCallSub": "ذكاء اصطناعي · {phase}",
+  "@aiCallSub": {
+    "description": "Under Papo's name in the call: it says it is AI («تقدير تدريبي») and what is happening.",
+    "placeholders": {
+      "phase": {
+        "type": "String",
+        "description": "phase"
+      }
+    }
+  },
+  "aiPhasePapo": "بيتكلم…",
+  "@aiPhasePapo": {
+    "description": "Call phase: Papo is talking."
+  },
+  "aiPhaseYou": "دورك، اتكلم",
+  "@aiPhaseYou": {
+    "description": "Call phase: the learner's turn.",
+    "x-register": "voice"
+  },
+  "aiPhaseRec": "بيسمعك…",
+  "@aiPhaseRec": {
+    "description": "Call phase: recording."
+  },
+  "aiPhaseThink": "بيفكر…",
+  "@aiPhaseThink": {
+    "description": "Call phase: waiting for Papo's reply."
+  },
+  "aiAgain": "تاني",
+  "@aiAgain": {
+    "description": "Replay Papo's last line."
+  },
+  "aiHelp": "ساعدني",
+  "@aiHelp": {
+    "description": "Ask for an idea of what to say."
+  },
+  "aiHelpHint": "احكي لـ Papo عن يومك، أو ابدأ بـ: Heute habe ich…",
+  "@aiHelpHint": {
+    "description": "Help toast in the call.",
+    "x-register": "voice"
+  },
+  "aiSlowOn": "Papo هيتكلم أبطأ",
+  "@aiSlowOn": {
+    "description": "Toast when slow speech is turned on («سرعة كلام Papo AI»)."
+  },
+  "aiSlowOff": "رجع للسرعة العادية",
+  "@aiSlowOff": {
+    "description": "Toast when slow speech is turned off."
+  },
+  "aiTalk": "اتكلم",
+  "@aiTalk": {
+    "description": "Talk button label."
+  },
+  "aiTalkDone": "خلّصت كلامي",
+  "@aiTalkDone": {
+    "description": "Talk button label while recording."
+  },
+  "aiTalkTap": "دوس واتكلم",
+  "@aiTalkTap": {
+    "description": "Hint under the talk button.",
+    "x-register": "voice"
+  },
+  "aiTalkStop": "دوس لما تخلص",
+  "@aiTalkStop": {
+    "description": "Hint under the talk button while recording.",
+    "x-register": "voice"
+  },
+  "aiTalkWait": "Papo بيرد",
+  "@aiTalkWait": {
+    "description": "Hint under the talk button while waiting."
+  },
+  "aiKeyboard": "اكتب بدل ما تتكلم",
+  "@aiKeyboard": {
+    "description": "Keyboard toggle in the call."
+  },
+  "aiMute": "اكتم صوت Papo",
+  "@aiMute": {
+    "description": "Mute Papo's voice."
+  },
+  "aiUnmute": "شغّل صوت Papo",
+  "@aiUnmute": {
+    "description": "Unmute Papo's voice."
+  },
+  "aiMemoryTitle": "Papo فاكر عنك",
+  "@aiMemoryTitle": {
+    "description": "Memory sheet title («Papo AI بيفتكرك»)."
+  },
+  "aiMemoryBody": "ده اللي بيخلي كل مكالمة معمولة علشانك.",
+  "@aiMemoryBody": {
+    "description": "Memory sheet note («معمول علشانك إنت»).",
+    "x-register": "voice"
+  },
+  "aiMemoryLevelLabel": "مستواك",
+  "@aiMemoryLevelLabel": {
+    "description": "Memory row label."
+  },
+  "aiMemoryTripsLabel": "بيوقعك",
+  "@aiMemoryTripsLabel": {
+    "description": "Memory row label: what the learner often gets wrong.",
+    "x-register": "voice"
+  },
+  "aiMemoryNothing": "لسه بنتعرف على بعض",
+  "@aiMemoryNothing": {
+    "description": "Memory row when nothing is known yet.",
+    "x-register": "voice"
+  },
+  "aiOk": "تمام",
+  "@aiOk": {
+    "description": "Close a sheet."
+  },
+  "aiTranscriptTitle": "نص المكالمة",
+  "@aiTranscriptTitle": {
+    "description": "Transcript sheet title."
+  },
+  "aiTranscriptNote": "الغلطات هنراجعها سوا في آخر المكالمة.",
+  "@aiTranscriptNote": {
+    "description": "Transcript sheet note («Papo AI ما بيقاطعش»).",
+    "x-register": "voice"
+  },
+  "aiFlagged": "فيها حاجة هنراجعها في الآخر",
+  "@aiFlagged": {
+    "description": "Under a learner line with a mistake."
+  },
+  "aiReviewChip": "{count, plural, =1{غلطة نراجعها} =2{غلطتين نراجعهم} few{{count} غلطات نراجعها} many{{count} غلطة نراجعها} other{{count} غلطة نراجعها}}",
+  "@aiReviewChip": {
+    "description": "Chip that opens the review sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "aiReviewTogether": "نراجعها سوا",
+  "@aiReviewTogether": {
+    "description": "Review sheet title."
+  },
+  "aiReviewHow": "صلّحها في دماغك الأول، وبعدين دوس. مفيش درجات هنا.",
+  "@aiReviewHow": {
+    "description": "Review sheet note («تلميح قبل الإجابة»).",
+    "x-register": "voice"
+  },
+  "aiReviewReveal": "دوس تشوف الصح",
+  "@aiReviewReveal": {
+    "description": "Under a hidden correction."
+  },
+  "aiReviewSaved": "دخلوا مراجعتك، وPapo هيفتحهم معاك تاني في وقتهم.",
+  "@aiReviewSaved": {
+    "description": "Review sheet footer («المراجعة على فترات»).",
+    "x-register": "voice"
+  },
+  "aiGreetingDe": "Hallo! Schön, dich zu sehen. Wie war dein Tag?",
+  "@aiGreetingDe": {
+    "description": "Papo's first German line in a new call."
+  },
+  "aiGreetingAr": "أهلاً! مبسوط إني شايفك. يومك كان عامل إزاي؟",
+  "@aiGreetingAr": {
+    "description": "Arabic of Papo's first line.",
+    "x-register": "voice"
+  },
+  "liveFilterLevel": "{level}",
+  "@liveFilterLevel": {
+    "description": "Level filter chip.",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "level"
+      }
+    }
+  },
+  "liveFilterMine": "حصصي ({count})",
+  "@liveFilterMine": {
+    "description": "Filter chip: my booked classes.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "liveFilterTalk": "دواير كلام",
+  "@liveFilterTalk": {
+    "description": "Filter chip: talk circles."
+  },
+  "liveKindGroup": "حصة جماعية",
+  "@liveKindGroup": {
+    "description": "Class kind tag."
+  },
+  "liveKindTalk": "دايرة كلام",
+  "@liveKindTalk": {
+    "description": "Class kind tag."
+  },
+  "liveKindCourse": "كورس كامل",
+  "@liveKindCourse": {
+    "description": "Class kind tag."
+  },
+  "liveToday": "النهارده",
+  "@liveToday": {
+    "description": "Class day: today."
+  },
+  "liveTomorrow": "بكرة",
+  "@liveTomorrow": {
+    "description": "Class day: tomorrow."
+  },
+  "liveSeatsLeft": "فاضل {left} من {max} أماكن",
+  "@liveSeatsLeft": {
+    "description": "Seats left on a class card (no fake scarcity: the real count, «السعر ظاهر وثابت»).",
+    "placeholders": {
+      "left": {
+        "type": "int",
+        "description": "left"
+      },
+      "max": {
+        "type": "int",
+        "description": "max"
+      }
+    }
+  },
+  "liveBookPrice": "احجز · {gems} 💎",
+  "@liveBookPrice": {
+    "description": "Book button with the gem price.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "liveBookFree": "احجز · ببلاش",
+  "@liveBookFree": {
+    "description": "Book button for a free class."
+  },
+  "liveBooked": "محجوزة ✓",
+  "@liveBooked": {
+    "description": "Booked class button; tap to cancel."
+  },
+  "liveCertified": "مدرّس معتمد",
+  "@liveCertified": {
+    "description": "Under the teacher's name on the live-now card."
+  },
+  "livePrepTitle": "جهّز نفسك قبل الحصة",
+  "@livePrepTitle": {
+    "description": "Prep card title."
+  },
+  "livePrepBody": "5 دقايق مع Papo AI على كلمات الحصة. محدش سامعك غيره.",
+  "@livePrepBody": {
+    "description": "Prep card body («Papo AI مساحة آمنة»).",
+    "x-register": "voice"
+  },
+  "liveAfterTitle": "بعد آخر حصة",
+  "@liveAfterTitle": {
+    "description": "After-class card title."
+  },
+  "liveBookSheetPrice": "السعر",
+  "@liveBookSheetPrice": {
+    "description": "Book sheet row."
+  },
+  "liveBookSheetAfter": "رصيدك بعد الحجز",
+  "@liveBookSheetAfter": {
+    "description": "Book sheet row."
+  },
+  "liveBookSheetNotEnough": "مش كفاية",
+  "@liveBookSheetNotEnough": {
+    "description": "Balance after booking when gems are short."
+  },
+  "liveBookSheetConfirm": "احجز بـ {gems} جوهرة",
+  "@liveBookSheetConfirm": {
+    "description": "Confirm booking.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "liveBookSheetNeed": "محتاج {gems} جوهرة كمان",
+  "@liveBookSheetNeed": {
+    "description": "Not enough gems to book.",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "liveBookedToast": "اتحجزت! هنفكرك قبلها بـ15 دقيقة",
+  "@liveBookedToast": {
+    "description": "After booking.",
+    "x-register": "voice"
+  },
+  "liveCancelTitle": "تلغي حجز «{title}»؟",
+  "@liveCancelTitle": {
+    "description": "Cancel booking dialog.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "description": "title"
+      }
+    }
+  },
+  "liveCancelBody": "{gems, plural, =0{الحصة ببلاش.} other{هترجعلك {gems} جوهرة كاملة.}}",
+  "@liveCancelBody": {
+    "description": "Cancel booking dialog body: full refund before the class starts (ADR-0020).",
+    "placeholders": {
+      "gems": {
+        "type": "int",
+        "description": "gems"
+      }
+    }
+  },
+  "liveCancelYes": "الغي الحجز",
+  "@liveCancelYes": {
+    "description": "Confirm cancelling a booking."
+  },
+  "liveCancelledToast": "اتلغى الحجز",
+  "@liveCancelledToast": {
+    "description": "After cancelling."
+  },
+  "liveTeacherRating": "التقييم",
+  "@liveTeacherRating": {
+    "description": "Teacher sheet stat."
+  },
+  "liveTeacherStudents": "طالب",
+  "@liveTeacherStudents": {
+    "description": "Teacher sheet stat."
+  },
+  "liveTeacherUpcoming": "حصص جاية",
+  "@liveTeacherUpcoming": {
+    "description": "Teacher sheet stat."
+  },
+  "liveNoClasses": "مفيش حصص بالفلتر ده دلوقتي. جرّب «الكل».",
+  "@liveNoClasses": {
+    "description": "Empty list for a filter («كل حالة مكتوبة»)."
+  },
+  "liveAm": "صباحًا",
+  "@liveAm": {
+    "description": "Morning time suffix on a class card."
+  },
+  "livePm": "مساءً",
+  "@livePm": {
+    "description": "Evening time suffix on a class card."
+  },
+  "endSkip": "تخطّي",
+  "@endSkip": {
+    "description": "Skips the rest of the lesson-end celebration series."
+  },
+  "endTapToContinue": "المس في أي حتة علشان تكمّل",
+  "@endTapToContinue": {
+    "description": "Hint under each lesson-end celebration screen."
+  },
+  "endNumbersTitle": "أرقامك",
+  "@endNumbersTitle": {
+    "description": "Title of the lesson-end numbers screen."
+  },
+  "endNoMistakesTitle": "من غير ولا غلطة",
+  "@endNoMistakesTitle": {
+    "description": "Earned title shown only when the lesson had no mistakes."
+  },
+  "endNoMistakesBody": "كل إجاباتك في الدرس ده كانت صح من أول مرة.",
+  "@endNoMistakesBody": {
+    "description": "Body under the no-mistakes title."
+  },
+  "endWordsLabel": "كلمات جديدة",
+  "@endWordsLabel": {
+    "description": "Label of the new-words number on the lesson-end numbers screen."
+  },
+  "welcomeBackTitle": "رجعت!",
+  "@welcomeBackTitle": {
+    "description": "Papo greets a learner back after several quiet days."
+  },
+  "welcomeBackBody": "وحشتني أوي. كل كلماتك وتسجيلاتك محفوظة زي ما هي. يلا نظبط خطتك في دقيقة، وبعدها مراجعة صغيرة على مقاسك.",
+  "@welcomeBackBody": {
+    "description": "Welcome-back body: no blame, everything is kept."
+  },
+  "welcomeBackGo": "يلا بينا",
+  "@welcomeBackGo": {
+    "description": "Button that closes the welcome-back sheet."
+  },
+  "retSkipAll": "تخطّي الكل",
+  "@retSkipAll": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retLater": "بعدين",
+  "@retLater": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWhyAsk": "علشان إيه بتتعلم ألماني؟ اختار كل اللي ينطبق.",
+  "@retWhyAsk": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWhyExam": "امتحان Goethe أو DTZ",
+  "@retWhyExam": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWhyWork": "شغل في ألمانيا",
+  "@retWhyWork": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWhyStudy": "دراسة أو أوسبيلدونج",
+  "@retWhyStudy": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWhyFamily": "أتكلم مع عيلتي وجيراني",
+  "@retWhyFamily": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWhyTravel": "سفر",
+  "@retWhyTravel": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWhyLove": "بحب اللغات وخلاص",
+  "@retWhyLove": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReplyExamWork": "شغل وامتحان؟ يبقى هنركّز على مواقف المقابلات ولغة الامتحان.",
+  "@retReplyExamWork": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReplyExam": "امتحان؟ هنركّز على لغة الامتحان وأجزائه.",
+  "@retReplyExam": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReplyWork": "شغل؟ هنركّز على مواقف الشغل والمقابلات.",
+  "@retReplyWork": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReplyStudy": "دراسة؟ هنركّز على لغة الجامعة والأوسبيلدونج.",
+  "@retReplyStudy": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReplyFamily": "عيلة وجيران؟ هنركّز على كلام كل يوم.",
+  "@retReplyFamily": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReplySelf": "حلو! هنمشي على مواقف كل يوم بالراحة.",
+  "@retReplySelf": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retNext": "كمّل",
+  "@retNext": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retGoalAsk": "قد إيه في اليوم يريّحك؟",
+  "@retGoalAsk": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retGoalLight": "خفيف",
+  "@retGoalLight": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retGoalSteady": "منتظم",
+  "@retGoalSteady": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retGoalSerious": "جاد",
+  "@retGoalSerious": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retGoalIntense": "مكثّف",
+  "@retGoalIntense": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retGoalNote": "الأرقام تقدير من سرعتك لحد دلوقتي، وبتتغير معاك.",
+  "@retGoalNote": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retRoutineAsk": "كمّل الجملة: «لما ... هعمل درس Papo»",
+  "@retRoutineAsk": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retAnchorFajr": "أصلّي الفجر",
+  "@retAnchorFajr": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retAnchorCommute": "أركب المواصلات",
+  "@retAnchorCommute": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retAnchorLunch": "أخلص الغدا",
+  "@retAnchorLunch": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retAnchorTea": "أعمل الشاي",
+  "@retAnchorTea": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retAnchorSleep": "قبل النوم",
+  "@retAnchorSleep": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retTimeAsk": "الساعة كام تقريبًا؟",
+  "@retTimeAsk": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retExamAsk": "عندك ميعاد امتحان؟",
+  "@retExamAsk": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retOptional": "(اختياري)",
+  "@retOptional": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retExamPick": "اختار اليوم",
+  "@retExamPick": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retPromise": "ده وعدي",
+  "@retPromise": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReviewTitle": "مراجعة صغيرة على مقاسك",
+  "@retReviewTitle": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReviewNote": "الكلمات اللي بهتت بس، من نموذج الذاكرة.",
+  "@retReviewNote": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReviewGo": "يلا نراجع",
+  "@retReviewGo": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retStreakAsk": "برافو! نختار هدف للسلسلة؟",
+  "@retStreakAsk": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retStreakNote": "السلسلة بتكمل بدرس واحد في اليوم. ولو فوّتّ يوم، معاك تجميد ببلاش.",
+  "@retStreakNote": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReminderNote": "لما تدوس «ابعتلي»، الموبايل هيسألك يسمح بالإشعارات.",
+  "@retReminderNote": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReminderGo": "ابعتلي التذكير",
+  "@retReminderGo": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retReminderPreview": "كلمة النهارده: die Haltestelle = المحطة. تقولها في المواصلات؟",
+  "@retReminderPreview": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retPlanReady": "خطتك جاهزة",
+  "@retPlanReady": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retFreezeTitle": "معاك تجميد ببلاش.",
+  "@retFreezeTitle": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retFreezeBody": "لو فوّتّ يوم، السلسلة بتستناك لوحدها.",
+  "@retFreezeBody": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retToMap": "على الخريطة",
+  "@retToMap": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retMinutes": "{minutes} دقايق",
+  "@retMinutes": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "retMonths": "A1 في ~{months} شهور",
+  "@retMonths": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "retCommitMinutes": "ألتزم بـ {minutes} دقايق",
+  "@retCommitMinutes": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "retWhenThen": "«لما {anchor} الساعة {time}، هعمل درس Papo.»",
+  "@retWhenThen": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "anchor": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "retReviewBody": "فيه {count} كلمة بهتت شوية. 2–3 دقايق وترجع زي الأول.",
+  "@retReviewBody": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "retStreakDays": "{days} يوم",
+  "@retStreakDays": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "retCommitStreak": "ألتزم بـ {days} أيام",
+  "@retCommitStreak": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "retReminderAsk": "أفكّرك الساعة {time}؟ رسالة واحدة في اليوم بالكتير.",
+  "@retReminderAsk": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "retReminderTitle": "Papo · {time}",
+  "@retReminderTitle": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "retSummary": "{minutes} دقايق في اليوم · لما {anchor} {time} · هدف {days} يوم",
+  "@retSummary": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "anchor": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "retStreakNow": "سلسلتك دلوقتي: {days} يوم",
+  "@retStreakNow": {
+    "description": "Welcome-back journey («رحلة الالتزام»).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "signInRequiredTitle": "ادخل لتبدأ",
+  "@signInRequiredTitle": {
+    "description": "Sign-in page title: an account is required (ADR-0032)."
+  },
+  "signInFacebook": "المتابعة بحساب Facebook",
+  "@signInFacebook": {
+    "description": "Facebook sign-in (ADR-0032)."
+  }
+}

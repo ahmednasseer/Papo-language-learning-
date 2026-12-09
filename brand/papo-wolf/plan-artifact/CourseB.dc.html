@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Papo — خطة التعلم: التحريك</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4B3FD8}a:hover{color:#2E2690}
+.ls{background:#fff;border:2px solid #E3DEF0;border-bottom-width:5px;border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:64px 1fr 300px;gap:18px;font-size:15px;line-height:1.6}
+.num{width:56px;height:56px;border-radius:16px;background:#4B3FD8;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ls h3{margin:0 0 4px;font-size:20px}
+.ls ol{margin:0;padding-inline-start:20px}
+.side{background:#F1EEFA;border-radius:14px;padding:12px 14px;color:#2E2690;font-size:14px;display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div dir="rtl" style="width:1440px;height:2100px;box-sizing:border-box;padding:56px 64px;background:#FFFBF5;font-family:Rubik,sans-serif;color:#1E1B2E;display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0;font-size:40px;font-weight:800">6ب. خطة التعلم: التحريك (الدروس 8–14)</h1>
+<p style="margin:0;font-size:17px;color:#5E5A6E;line-height:1.6">هنا Papo بيصحى. كل حركة بتتعمل في وضع <b>Animate</b> فوق على اليمين. اشتغل بـ 60 فريم في الثانية، وارجع لتوقيتات لوحة 4 في كل مشهد.</p>
+<div class="ls"><div class="num">8</div><div><h3>العضم (Bones) والربط</h3><ol><li>من أداة الـ <b>Bone</b>: اضغط عند الرقبة واسحب لفوق لحد نص الراس = عضمة Head. ابدأ بعضمة Root في وسط الجسم.</li><li>سلسلة الديل 3 عضمات ورا بعض، وكل دراع عضمتين، وكل ودن عضمتين.</li><li>اختار شكل الديل ← في الـ Inspector <b>Bind Bones</b> ← اختار عضمات الديل. Rive بيوزّع التأثير لوحده، وبعدين تظبطه نقطة نقطة.</li><li>الرجلين: ضيف <b>IK Constraint</b> علشان القدم تفضل على الأرض والجسم بيتحرك.</li><li>العيون: Null اسمه LookTarget، وعلى كل Iris <b>Translation Constraint</b> بيتبعه بحدود صغيرة.</li></ol></div><div class="side"><b>تمرين:</b> حرّك الـ Root لتحت والرجلين تتني لوحدها.<b>خلص لما:</b> مفيش شكل بيتكسر أو بيتمط غلط في أي وضع.</div></div>
+<div class="ls"><div class="num">9</div><div><h3>أول حركة: التنفس والرمش</h3><ol><li>روح Animate ← تحت في قايمة الـ Animations اعمل واحدة اسمها <span dir="ltr">idle</span>، طولها 144 فريم، ونوعها Loop.</li><li>على الفريم 0 اختار الجسم واضغط على المعيّن (◆) جنب Scale في الـ Inspector = Keyframe. روح فريم 72 وغيّر scaleY لـ 1.03.</li><li>خلّي الراس تبدأ متأخرة 4 فريم، والودان 8، والديل 10 = حركة متابعة (follow-through).</li><li>اختار الـ Keyframes ← غيّر الـ Interpolation لـ Cubic، وافتح الـ Graph علشان تنعّم البداية والنهاية.</li><li>حركة تانية اسمها <span dir="ltr">blink</span> بتحرك الجفون بس: 4 فريم قفل، و2 ثابت، و6 فتح.</li></ol></div><div class="side"><b>تمرين:</b> Papo واقف بيتنفس وبيرمش.<b>خلص لما:</b> لما تشغّله 10 ثواني، ما يبانش إنه لوب بيتكرر.</div></div>
+<div class="ls"><div class="num">10</div><div><h3>مبادئ التحريك على نطة الفرح</h3><ol><li><b>تحضير:</b> قبل النطة اتكور لتحت 6 فريم (scale 1.08×0.90).</li><li><b>عصر ومط:</b> وهو طالع يتمط (0.95×1.06)، ولما ينزل يتعصر (1.1×0.88). الحجم الكلي ثابت.</li><li><b>أقواس:</b> الراس تتحرك على قوس، مش خط مستقيم.</li><li><b>تسهيل:</b> بطيء عند أعلى نقطة، وسريع في النص.</li><li><b>تداخل:</b> الودان والديل والإيدين بيكملوا بعد ما الجسم يقف.</li></ol></div><div class="side"><b>تمرين:</b> مشهد «إجابة صح» من لوحة 4 (44 فريم).<b>خلص لما:</b> لما تشوفه تبتسم من غير ما تفكر.</div></div>
+<div class="ls"><div class="num">11</div><div><h3>الوشوش العشرين</h3><ol><li>كل إحساس Animation لوحده (<span dir="ltr">mood_happy</span>، <span dir="ltr">mood_sad</span>...) بيحرك الوش والوقفة بس.</li><li>أشكال البق الـ 8: حطهم جوه جروب من نوع <b>Solo</b> اسمه Mouth، وSolo بيظهر واحد بس في المرة.</li><li>ارجع للوحة 3: الودان والجفن والحاجب الأول، وبعدين البق، وبعدين الجسم.</li><li>كل وش يعدّي اختبار الإحساس: غطي البق وشوف لسه بيتقري؟</li></ol></div><div class="side"><b>تمرين:</b> الـ 20 إحساس.<b>خلص لما:</b> 5 ناس يقروا 4 من 5 وشوش صح.</div></div>
+<div class="ls"><div class="num">12</div><div><h3>الـ State Machine</h3><ol><li>تحت في قايمة الـ Animations ← <b>+ State Machine</b> ← سمّيها <span dir="ltr">Main</span>.</li><li>اعمل الـ 6 طبقات (Layers) من لوحة 5. كل طبقة شغالة مع التانية في نفس الوقت.</li><li>في طبقة الجسم: اسحب كل mood كـ State، ووصّل من <b>Any State</b> لكل واحد، والانتقال 8–12 فريم.</li><li>في طبقة النظر: <b>Blend State 2D</b> بيخلط بين بص يمين وشمال وفوق وتحت.</li><li>في طبقة الكلام: <b>Blend State 1D</b> بقيمة viseme بين أشكال البق.</li></ol></div><div class="side"><b>تمرين:</b> الـ Main شغالة في زرار التجربة (Play) في المحرر.<b>خلص لما:</b> تغيّر الحالة والوش يتغير بانسيابية من غير قفزة.</div></div>
+<div class="ls"><div class="num">13</div><div><h3>الـ View Model (Data Binding)</h3><ol><li>افتح لوحة <b>Data</b> ← اعمل View Model اسمه <span dir="ltr">PapoVM</span>.</li><li>ضيف الخصايص من لوحة 5 بأسمائها بالظبط: mood وtalking وviseme وlookX وlookY، والـ triggers.</li><li>اربط شروط الانتقالات في الـ State Machine بالخصايص دي بدل الـ Inputs القديمة.</li><li>ضيف <b>Events</b> اسمهم hugImpact وsceneEnd في اللحظات المهمة.</li><li>جرّب: غيّر mood من 0 لـ 19 من لوحة Data وشوف كل وش.</li></ol></div><div class="side"><b>تمرين:</b> كل خصايص PapoVM شغالة.<b>خلص لما:</b> أنا أقرا الملف وألاقي كل الأسماء صح.</div></div>
+<div class="ls"><div class="num">14</div><div><h3>المشاهد الكبيرة والتصدير</h3><ol><li>مشهد الحضن في طبقة المشاهد: يشتغل بـ trigger اسمه hug، وبعد 228 فريم يرجع Empty ويطلع sceneEnd.</li><li>ملف تاني <span dir="ltr">rewards.riv</span> للصندوق والشعلة والجوهرة والكونفيتي.</li><li>التصدير: من القايمة ← Export ← للـ runtime (<span dir="ltr">.riv</span>). الخطة المجانية بتحط شاشة Rive في الأول، وCadet بتشيلها.</li><li>صدّر صورة PNG شفافة 512px لكل إحساس.</li><li>ابعتلي الملفات، وأنا أركّبها في التطبيق وأجرّبها على موبايل ضعيف وأقولك النتيجة.</li></ol></div><div class="side"><b>تمرين:</b> papo.riv وrewards.riv و20 صورة.<b>خلص لما:</b> Papo الجديد شغال في التطبيق مكان القديم.</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

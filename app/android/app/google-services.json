@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "954258836680",
+    "project_id": "papo-7acc7",
+    "storage_bucket": "papo-7acc7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:954258836680:android:c939a88201fa7ccd97e9fd",
+        "android_client_info": {
+          "package_name": "app.papo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "954258836680-h7l6jtui1p7861nn3e0oons279udikt8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.papo",
+            "certificate_hash": "f9376ac72c8483388bbddd80f804cebdc80d0497"
+          }
+        },
+        {
+          "client_id": "954258836680-c4bl644idh9p2p7kef4arhq2v67juqrk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAVXRJaB0QsgVn4RB1EktLkBotDoYeDFMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "954258836680-c4bl644idh9p2p7kef4arhq2v67juqrk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

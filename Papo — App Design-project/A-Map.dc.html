@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Papo · خريطة التطبيق</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sec{font:700 14px Rubik,sans-serif;color:#5E5A6E;letter-spacing:.02em;margin:0 0 12px}
+.card{background:#fff;border:2px solid #ECE7F3;border-radius:20px}
+.tbar{display:flex;align-items:flex-end;border-top:2px solid #ECE7F3;background:#fff;padding:6px 4px 14px}
+.tbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 14px Rubik,sans-serif;color:#5E5A6E;text-decoration:none;min-height:48px}
+.tbi .pl{width:52px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+.tbi .pl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbi.on{color:#3A30B0;font-weight:600}
+.tbi.on .pl{background:#F1EEFA}
+.tbi.ai{color:#3A30B0;font-weight:600}
+.tbi.ai .pl{width:50px;height:50px;border-radius:17px;background:#4B3FD8;color:#fff;margin-top:-22px;box-shadow:0 4px 0 #2E2690}
+.tbi.ai .pl svg{width:26px;height:26px}
+.rule{display:flex;gap:12px;align-items:flex-start;font:400 15px/1.6 Rubik,sans-serif;color:#3F3B52}
+.rule b{flex:none;width:28px;height:28px;border-radius:9px;background:#F1EEFA;color:#3A30B0;display:flex;align-items:center;justify-content:center;font:700 14px Rubik,sans-serif}
+.tab{display:flex;flex-direction:column;gap:10px;padding:16px;text-decoration:none;color:#1E1B2E;transition:border-color .15s,transform .15s}
+.tab:hover{border-color:#B9B0F5;transform:translateY(-2px)}
+.tab.ai{border-color:#4B3FD8;background:#F7F5FF}
+.ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pg{display:inline-block;padding:1px 8px;border-radius:999px;background:#EFEBF5;color:#3F3B52;font:600 12px Rubik,sans-serif;direction:ltr}
+.why{font:400 14px/1.55 Rubik,sans-serif;color:#5E5A6E}
+.kids{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.kids li{display:flex;align-items:center;gap:8px;font:500 14px Rubik,sans-serif;color:#3F3B52}
+.kids li::before{content:"";width:6px;height:6px;border-radius:50%;background:#C9C2EE;flex:none}
+table{width:100%;border-collapse:collapse;font:400 14px Rubik,sans-serif}
+th{text-align:right;font:600 14px Rubik,sans-serif;color:#5E5A6E;padding:10px 16px;background:#F7F5FF;border-bottom:2px solid #ECE7F3}
+td{padding:11px 16px;border-bottom:1px solid #F1EEF6;color:#3F3B52;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:#1E1B2E;white-space:nowrap}
+td a{color:#3A30B0;text-decoration:none;font-weight:500}
+td a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:150ms !important;animation-iteration-count:1 !important;transition-duration:150ms !important;scroll-behavior:auto !important}}
+</style>
+</helmet>
+<div dir="rtl" style="width:1280px;height:1240px;box-sizing:border-box;background:#FFFBF5;font-family:Rubik,sans-serif;color:#1E1B2E;padding:48px;display:flex;flex-direction:column;gap:32px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:32px">
+    <div>
+      <div style="font:600 14px Rubik,sans-serif;color:#3A30B0">Information architecture</div>
+      <h1 style="margin:4px 0 6px;font:800 36px Rubik,sans-serif">خريطة Papo والبار اللي تحت</h1>
+      <p style="margin:0;font:400 16px/1.6 Rubik,sans-serif;color:#5E5A6E;max-width:620px">5 تابات بس في البار. وكل حاجة تانية ليها مكان واحد واضح توصله منه، من غير ما تتكرر في أكتر من مكان.</p>
+    </div>
+    <div style="width:390px;flex:none">
+      <div class="card" style="overflow:hidden;border-radius:18px;padding-top:26px;background:#FFFBF5">
+        <nav class="tbar" aria-label="شكل البار">
+          <a class="tbi on" href="P2-Learn.dc.html"><span class="pl"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>الرئيسية</a>
+          <a class="tbi" href="P3-Hub.dc.html"><span class="pl"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5M9 8h6M9 12h4"></path></svg></span>تدريب</a>
+          <a class="tbi ai" href="P9-AiChat.dc.html"><span class="pl"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></span>Papo AI</a>
+          <a class="tbi" href="P10-Live.dc.html"><span class="pl"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg></span>لايف</a>
+          <a class="tbi" href="P4-Account.dc.html"><span class="pl"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>حسابي</a>
+        </nav>
+      </div>
+      <div style="font:500 14px Rubik,sans-serif;color:#5E5A6E;margin-top:8px;text-align:center">نفس البار بالظبط في الصفحات 2 و3 و9 و10 و4</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+    <div class="rule"><b>1</b><span><strong style="color:#1E1B2E">التاب مكان بترجعله كل يوم.</strong> لو بتدخله مرة في الأسبوع أو لما تحتاجه بس، يبقى مكانه جوه تاب تاني.</span></div>
+    <div class="rule"><b>2</b><span><strong style="color:#1E1B2E">5 تابات بالكتير، والـAI في النص.</strong> هو الميزة اللي بتميزنا، فبياخد أكبر زرار وأسهل مكان للصباع.</span></div>
+    <div class="rule"><b>3</b><span><strong style="color:#1E1B2E">أي رقم يبقى عداد، مش تاب.</strong> الجواهر والنار والإشعارات أرقام بتبص عليها، ولما تدوس عليها بتفتح صفحتها.</span></div>
+  </div>
+
+  <div>
+    <h2 class="sec">في البار · 5 تابات</h2>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
+      <a class="card tab" href="P2-Learn.dc.html">
+        <div style="display:flex;align-items:center;gap:10px"><span class="ic" style="background:#F1EEFA;color:#3A30B0"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span><div><div style="font:700 17px Rubik,sans-serif">الرئيسية</div><span class="pg">P2</span></div></div>
+        <ul class="kids"><li>المسار والدروس</li><li>النار والجواهر فوق</li><li>شاشة نهاية الدرس</li></ul>
+        <div class="why">أول حاجة بتفتحها كل يوم، وفيها الدرس الجاي على طول.</div>
+      </a>
+      <a class="card tab" href="P3-Hub.dc.html">
+        <div style="display:flex;align-items:center;gap:10px"><span class="ic" style="background:#DBE7FF;color:#1D4ED8"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5M9 8h6M9 12h4"></path></svg></span><div><div style="font:700 17px Rubik,sans-serif">تدريب</div><span class="pg">P3</span></div></div>
+        <ul class="kids"><li>أخطائي وقاموسي</li><li>الدوري والتحديات</li><li>القصص <span class="pg">P5</span></li><li>تحضير Goethe <span class="pg">P8</span></li></ul>
+        <div class="why">كل طرق المراجعة في مكان واحد بدل ما تبقى متفرقة.</div>
+      </a>
+      <a class="card tab ai" href="P9-AiChat.dc.html">
+        <div style="display:flex;align-items:center;gap:10px"><span class="ic" style="background:#4B3FD8;color:#fff"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span><div><div style="font:700 17px Rubik,sans-serif">Papo AI</div><span class="pg">P9</span></div></div>
+        <ul class="kids"><li>شات بيكتب حرف حرف</li><li>سؤال بالصوت</li><li>سؤال بصورة</li></ul>
+        <div class="why">الميزة اللي محدش منافس عنده زيها، وبتتسأل فيها كل يوم.</div>
+      </a>
+      <a class="card tab" href="P10-Live.dc.html">
+        <div style="display:flex;align-items:center;gap:10px"><span class="ic" style="background:#FFE4D6;color:#B4380B"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"></path></svg></span><div><div style="font:700 17px Rubik,sans-serif">لايف</div><span class="pg">P10</span></div></div>
+        <ul class="kids"><li>حصص مع مدرسين حقيقيين</li><li>حجز وتذكير</li><li>غرفة الحصة والمنصة</li></ul>
+        <div class="why">الحاجة اللي دولينجو معندوش زيها، وبتفتحها كذا مرة في الأسبوع.</div>
+      </a>
+      <a class="card tab" href="P4-Account.dc.html">
+        <div style="display:flex;align-items:center;gap:10px"><span class="ic" style="background:#D5F2E8;color:#0B6B52"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><div><div style="font:700 17px Rubik,sans-serif">حسابي</div><span class="pg">P4</span></div></div>
+        <ul class="kids"><li>الإحصائيات والأوسمة</li><li>الأصدقاء والإشعارات <span class="pg">P7</span></li><li>الإعدادات وPlus</li></ul>
+        <div class="why">كل حاجة تخصك إنت في مكان واحد.</div>
+      </a>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;flex:1;min-height:0">
+    <div>
+      <h2 class="sec">مش في البار · وبتوصله منين</h2>
+      <div class="card" style="overflow:hidden">
+        <table>
+          <thead><tr><th>الحاجة</th><th>ليه مش تاب</th><th>بتوصله منين</th></tr></thead>
+          <tbody>
+            <tr><td>المتجر والجواهر</td><td>بتدخله لما تحتاج تشتري بس</td><td><a href="P6-Shop.dc.html">عداد الجواهر في الرئيسية ← P6</a></td></tr>
+            <tr><td>السلسلة والتجميد</td><td>رقم بتبص عليه، مش مكان بتقعد فيه</td><td><a href="P6-Shop.dc.html">النار في الرئيسية ← P6</a></td></tr>
+            <tr><td>الإشعارات</td><td>هي اللي بتيجيلك، مش إنت اللي بتروحلها</td><td><a href="P7-Social.dc.html">الجرس في حسابي ← P7</a></td></tr>
+            <tr><td>الأصدقاء والأوسمة</td><td>بتتفتح مرة كل كام يوم</td><td><a href="P7-Social.dc.html">حسابي ← P7</a></td></tr>
+            <tr><td>القصص وGoethe</td><td>نوع من التدريب، مش قسم لوحده</td><td><a href="P3-Hub.dc.html">تاب تدريب ← P5 وP8</a></td></tr>
+            <tr><td>درس القواعد وقواعدي</td><td>جزء من المسار والمراجعة</td><td><a href="P12-Grammar.html">كارت في الرئيسية، وقواعدي في تدريب ← P12</a></td></tr>
+            <tr><td>الدوري والتحديات</td><td>اختياري، بيظهر بعد 3 أيام نشاط</td><td><a href="P3-Hub.dc.html">كارت في تاب تدريب</a></td></tr>
+            <tr><td>غرفة اللايف</td><td>شاشة كاملة وقت الحصة، من غير بار</td><td><a href="P11-LiveRoom.dc.html">لايف ← ادخل الحصة ← P11</a></td></tr>
+            <tr><td>ابدأ لايف (للمدرّس)</td><td>للمدرسين بس، مش لكل الناس</td><td><a href="P13-Teacher.html">لايف ← "إنت مدرّس؟" ← P13</a></td></tr>
+            <tr><td>الإعدادات</td><td>بتتغير مرة كل فين وفين</td><td><a href="P4-Account.dc.html">الترس في حسابي</a></td></tr>
+            <tr><td>اعرف مستواك</td><td>بيتعمل مرة واحدة</td><td><a href="P8-Goethe.dc.html">التهيئة، وكارت Goethe في تدريب ← P8</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 class="sec" style="margin-top:20px">أول أسبوعين · المميزات بتظهر واحدة واحدة («المميزات بالتدريج»)</h2>
+      <div class="card" style="overflow:hidden">
+        <table>
+          <thead><tr><th>اليوم</th><th>اللي بيظهر</th><th>اللي بيتطلب</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>المسار والسلسلة بس، والتابات التانية مقفولة بهدوء</td><td>الميكروفون قبل أول تمرين كلام، والإشعارات بعد أول درس («الصلاحية في وقتها»)</td></tr>
+            <tr><td>2–3</td><td>Papo AI بعد أول نجاح في الكلام، وأول تجميد للسلسلة</td><td>—</td></tr>
+            <tr><td>3–5</td><td>قاموسي وأخطائي وقواعدي، والدوري (اختياري) بعد 3 أيام نشاط</td><td>—</td></tr>
+            <tr><td>7</td><td>احتفال الأسبوع، وأول تمرين بشكل Goethe، والحصص اللايف والامتحان التجريبي</td><td>تقييم التطبيق</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 class="sec" style="margin:0">اللي اتغير في التنضيف</h2>
+      <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;font:400 14px/1.6 Rubik,sans-serif;color:#3F3B52">
+        <div><strong style="color:#1E1B2E">قبل:</strong> الرئيسية · تدريب · الدوري · التحديات · حسابي. وتلات تابات منهم كانوا بيفتحوا نفس الصفحة على "تدريب".</div>
+        <div><strong style="color:#1E1B2E">بعد:</strong> التحديات بقت تبويب جوه الدوري، وPapo AI أخد مكانها في النص.</div>
+        <div><strong style="color:#1E1B2E">بعد اللايف:</strong> لايف أخد مكان الدوري، والدوري والتحديات بقوا كارت في تدريب.</div>
+        <div><strong style="color:#1E1B2E">الرجوع:</strong> القصص وGoethe بيرجعوك على تدريب، والمتجر بيرجعك على الرئيسية، والأصدقاء بيرجعوك على حسابي.</div>
+        <div><strong style="color:#1E1B2E">صفحات من غير بار:</strong> التهيئة، والقصص، والمتجر، والأصدقاء، وGoethe. دي صفحات بتدخلها وتخرج منها، فليها زرار رجوع بدل البار.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

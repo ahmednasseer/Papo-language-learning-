@@ -1,0 +1,45 @@
+<meta charset="utf-8">
+<title>Papo · كل الشاشات</title>
+<style>
+/* Layout: a design-canvas board; phones sit side by side in one row that scrolls sideways, wide boards below */
+:root{--bg:#F3F1F8;--fg:#1E1B2E;--muted:#5E5A6E;--card:#FFFFFF;--line:#E3DEF0;--brand:#4B3FD8;--font:Rubik,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17151F;--fg:#F1EEFA;--muted:#A9A4BC;--card:#221F2E;--line:#34304A;--brand:#9C94FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17151F;--fg:#F1EEFA;--muted:#A9A4BC;--card:#221F2E;--line:#34304A;--brand:#9C94FF;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);direction:rtl}
+header{padding:20px 16px 8px;display:flex;flex-direction:column;gap:4px}
+h1{margin:0;font:800 24px var(--font)}
+h2{margin:0;font:700 18px var(--font);padding:16px 16px 8px}
+header p{margin:0;color:var(--muted);font-size:15px}
+.row{display:flex;gap:28px;overflow-x:auto;padding:8px 16px 24px;align-items:flex-start}
+.board{flex:none;display:flex;flex-direction:column;gap:8px}
+.board .name{font:600 15px var(--font);color:var(--fg)}
+.board .name small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.phone{width:390px;height:844px;border:0;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(30,27,46,.10)}
+.wide{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(30,27,46,.10);background:#fff}
+.wide iframe{border:0;transform-origin:top right;position:absolute;top:0;right:0}
+a.open{font-size:13px;color:var(--brand)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap">
+<header>
+  <h1>Papo · النسخة القديمة</h1>
+  <p>كل الشاشات جنب بعض. اسحب يمين وشمال عشان تشوفهم، وكل شاشة شغالة وتقدر تدوس فيها.</p>
+</header>
+<h2>الشاشات</h2>
+<div class="row" id="phones"></div>
+<h2>الخريطة والكومبوننتس</h2>
+<div class="row" id="wides"></div>
+<script>
+const phones=[
+ ['P2-Learn','تاب 1 · الرئيسية والدرس'],['P3-Hub','تاب 2 · تدريب والدوري'],['P12-Grammar.html','درس القواعد'],['P12-Grammar.html#mine','قواعدي'],['P9-AiChat','تاب 3 · Papo AI'],
+ ['P10-Live','تاب 4 · حصص لايف'],['P4-Account','تاب 5 · حسابي والإعدادات'],['P1-Auth','التهيئة والدخول'],
+ ['P5-Stories','القصص'],['P6-Shop','السلسلة والمتجر والصندوق'],['P7-Social','الأصدقاء والأوسمة والإشعارات'],
+ ['P8-Goethe','اعرف مستواك وGoethe'],['P11-LiveRoom','غرفة اللايف'],['P13-Teacher.html','إنت مدرّس؟'],['P13-Teacher.html#board','لوحة المدرّس']];
+const wides=[['A-Map','خريطة التطبيق والبار',1280,1440],['C-LiveMini','اللايف المصغّر',1280,960],['C-Notification','الإشعارات',1280,1400]];
+const v=Date.now();
+const P=document.getElementById('phones');
+phones.forEach(([f,n])=>{const d=document.createElement('div');d.className='board';
+ d.innerHTML=`<div class="name">${n}<small>${f}</small></div><iframe class="phone" loading="lazy" title="${n}" src="${f.includes('.html')?f.replace('.html','.html?v='+v):f+'.dc.html?v='+v}"></iframe>`;P.appendChild(d);});
+const W=document.getElementById('wides');const s=.5;
+wides.forEach(([f,n,w,h])=>{const d=document.createElement('div');d.className='board';
+ d.innerHTML=`<div class="name">${n}<small>${f}</small></div><div class="wide" style="width:${w*s}px;height:${h*s}px"><iframe title="${n}" loading="lazy" src="${f}.dc.html?v=${v}" style="width:${w}px;height:${h}px;transform:scale(${s})"></iframe></div>`;W.appendChild(d);});
+</script>

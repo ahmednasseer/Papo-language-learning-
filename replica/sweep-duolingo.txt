@@ -1,0 +1,4 @@
+name    دولينجو            A-Map.dc.html:95  <div class="why">الحاجة اللي دولينجو معندوش زيها، وبتفتحها كذا مرة في الأسبوع.</div>
+name    دولينجو            V2-Map.dc.html:73  <a class="sc" href="V2-Home.dc.html" style="border-color:#4B3FD8;box-shadow:0 3px 0 #2E2690;background:#F7F5FF"><b>الرئيسية · المسار</b><small>مسار الدروس زي دو
+
+2 hits (name 2). Replace every one before you launch.

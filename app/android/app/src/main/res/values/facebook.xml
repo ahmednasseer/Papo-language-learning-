@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Facebook Login (ADR-0032). Client ids, not secrets: every app ships them.
+     Meta app "Papo" on developers.facebook.com (owner: papo). -->
+<resources>
+    <string name="facebook_app_id" translatable="false">3825844297583658</string>
+    <string name="facebook_client_token" translatable="false">75d56efc4addbcd04729108b70d3d0fe</string>
+</resources>
