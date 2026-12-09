@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papo · مرجع الشاشات</title>
+<meta name="claude:search" content="مرجع لكل شاشات تطبيق Papo لتعلم الألماني: لقطات حقيقية من التطبيق مقسمة حسب الأقسام، مع المسار وملف الكود والتصميم المقابل لكل شاشة. فيه كمان التصميمات القديمة بصيغة HTML تتفتح جوه الصفحة، وروابط كل ملفات المشروع. شبه لوحة الستوري بورد أو خريطة الشاشات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: دافي وعملي، زي لوحة شغل الفريق.
+   IDEA: ستوري بورد متعلق على الحيطة: كل شاشة كارت موبايل متثبت في عمود قسمه.
+   PICTURE: صف موبايلات حقيقية من التطبيق في أول الصفحة.
+   COLOUR and TYPE: بنفسجي Papo #4B3FD8 على كريمي، وبرتقالي الشعلة لمسة؛ Rubik.
+   LAYOUT: هيدر بنفسجي كامل العرض، تابات، شبكة كروت؛ تحت 600px عمودين. */
+:root{color-scheme:light dark;--bg:light-dark(#FFFBF2,#141220);--card:light-dark(#fff,#1F1C30);--ink:light-dark(#1E1B2E,#F1EEFA);--mute:light-dark(#5E5A6E,#A9A4BE);--line:light-dark(#E9E4F4,#2E2A45);--brand:#4B3FD8;--brand2:light-dark(#EEEBFF,#2A2552);--flame:#F2762E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--brand)}:root[data-theme=dark] a,:root:not([data-theme=light]) a{color:light-dark(var(--brand),#B7AEFF)}
+.top{background:var(--brand);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+.top h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+.top p{margin:10px 0 0;max-width:62ch;color:#E3DFFF}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0}
+.facts b{display:block;font-size:30px;line-height:1.1}.facts span{color:#D6D1FF;font-size:14px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 0;margin-bottom:-60px}
+.strip img{flex:none;width:clamp(120px,15vw,170px);border-radius:22px;border:5px solid #1E1B2E;box-shadow:0 14px 30px rgba(20,10,80,.35);scroll-snap-align:start;cursor:pointer;background:#FFFBF2}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:84px max(5vw,16px) 0;border-bottom:1px solid var(--line)}
+nav.tabs a{padding:12px 18px;min-height:44px;border-radius:12px 12px 0 0;text-decoration:none;color:var(--mute);font-weight:700}
+nav.tabs a[aria-current=page]{background:var(--brand2);color:var(--ink);box-shadow:inset 0 -3px 0 var(--brand)}
+.band{padding:clamp(24px,3vw,44px) max(5vw,16px);max-width:1340px;margin:auto}
+.view[hidden]{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:500 15px Rubik,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+input[type=search]{flex:1 1 220px;max-width:320px;font:16px Rubik,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.group{margin:0 0 34px}.group h2{font-size:22px;margin:0 0 4px}.group .sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;cursor:pointer;text-align:start;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:#FFFBF2}
+.card b{font-size:16px}.card code,.mono{font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--brand2);color:var(--ink)}
+.tag.warn{background:#FFE7D6;color:#8A3A0B}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(940px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,16,40,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;padding:22px}
+.dlg img{width:100%;border-radius:16px;border:1px solid var(--line)}
+.dlg h3{margin:0 0 6px;font-size:28px;line-height:1.1}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0}.dlg dt{color:var(--mute)}.dlg dd{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;border:0;font:700 15px Rubik,sans-serif;cursor:pointer;background:var(--brand);color:#fff;box-shadow:0 3px 0 #2E2690;text-decoration:none}
+.btn.q{background:var(--brand2);color:var(--ink);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dz{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px}
+.dlist{display:flex;flex-direction:column;gap:6px;max-height:820px;overflow:auto}
+.dlist button{text-align:start;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.dlist button[aria-pressed=true]{border-color:var(--brand);background:var(--brand2)}
+.dlist small{display:block;color:var(--mute);font-size:13px}
+.frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;height:820px}
+.frame iframe{width:100%;height:100%;border:0}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--mute);font-weight:500;font-size:14px}
+.note{background:var(--brand2);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.small{color:var(--mute);font-size:14px}
+@media(max-width:760px){.dlg,.dz{grid-template-columns:1fr}.frame{height:640px}.dlist{max-height:none;flex-direction:row;overflow-x:auto}.dlist button{flex:none;width:210px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.strip{margin-bottom:-40px}nav.tabs{padding-top:60px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <h1>كل شاشات Papo في مكان واحد</h1>
+  <p>لقطات حقيقية من التطبيق زي ما هو دلوقتي، وجنب كل شاشة مسارها وملف الكود والتصميم اللي اتبنت منه. ده مرجعنا قبل أي تعديل أو حذف.</p>
+  <div class="facts"><div><b>32</b><span>شاشة شغالة في التطبيق</span></div><div><b>17</b><span>تصميم HTML قديم للمقارنة</span></div><div><b>10</b><span>أقسام</span></div><div><b>9 ديسمبر 2026</b><span>تاريخ اللقطات</span></div></div>
+  <div class="strip" id="strip" aria-label="أهم الشاشات"></div>
+</header>
+<nav class="tabs" aria-label="أقسام المرجع">
+  <a href="#screens" data-v="screens">شاشات التطبيق</a>
+  <a href="#designs" data-v="designs">التصميمات HTML</a>
+  <a href="#project" data-v="project">المشروع والروابط</a>
+</nav>
+
+<main>
+<section class="band view" id="v-screens">
+  <div class="tools" id="chips"><input type="search" id="q" placeholder="دوّر باسم الشاشة أو المسار" aria-label="بحث في الشاشات"></div>
+  <div id="groups"></div>
+  <p class="small">اللقطات متصورة من التطبيق نفسه بمقاس 390×844، ببيانات متعلم جديد (من غير تقدم ولا جواهر). بتتحدث بأمر واحد: <span class="mono">flutter test test/_scratch/atlas_test.dart --update-goldens</span></p>
+</section>
+
+<section class="band view" id="v-designs" hidden>
+  <p class="note">دي التصميمات اللي اتعملت قبل جرو الديب (P1–P13 والخريطة). كل الشاشات دي اتبنت في التطبيق، والتصميم للمقارنة بس. الشاشة الحقيقية هي اللي في تاب «شاشات التطبيق». التصميمات نفسها بتتفتح في artifact «كل الشاشات (قديم)»، وملفاتها في فولدر <span class="mono">Papo — App Design-project/</span>.</p>
+  <div class="row"><a class="btn" href="https://claude.ai/artifact/74k7fnre6WAeL83p4GHrxo">افتح التصميمات القديمة</a></div>
+  <table class="stack" style="margin-top:20px"><thead><tr><th>التصميم</th><th>الملف</th><th>الشاشات اللي اتبنت منه</th></tr></thead><tbody id="dlist"></tbody></table>
+</section>
+
+<section class="band view" id="v-project" hidden>
+  <h2>حاجات لازم ناخد بالنا منها</h2>
+  <div class="note">الدروس مش هتنزل على الموبايل لحد ما الباك إند يترفع على AWS (مستنيين تفعيل CloudFront، طلب 179682238600759).</div>
+  <div class="note">صفحة الدخول ومكان Papo فوقها فاضي في اللقطة: الشخصية بتتحمّل من Rive ومش ظاهرة في الاختبار. محتاجة تتأكد على موبايل.</div>
+  <div class="note">شاشة المراسلة بتسأل «عندي 18 سنة أو أكتر» قبل الشات بين المتعلمين («أمان الرسايل»).</div>
+  <h2>كل الـ artifacts</h2>
+  <table class="stack"><thead><tr><th>الاسم</th><th>فيه إيه</th><th>الحالة</th></tr></thead><tbody id="arts"></tbody></table>
+  <h2>أماكن مهمة في المشروع</h2>
+  <table class="stack"><thead><tr><th>المكان</th><th>فيه إيه</th></tr></thead><tbody id="places"></tbody></table>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg"><img id="di" alt=""><div>
+  <span class="tag" id="dg"></span><h3 id="dt"></h3><p id="dn"></p>
+  <dl><dt>المسار</dt><dd class="mono" id="dr"></dd><dt>ملف الكود</dt><dd class="mono" id="df"></dd><dt>التصميم</dt><dd id="dd"></dd></dl>
+  <div class="row"><button class="btn" id="copy">انسخ طلب تعديل للشاشة</button><button class="btn q" id="close">اقفل</button></div>
+  <p class="small" id="copied" aria-live="polite"></p>
+</div></div></dialog>
+
+<script>
+{
+const G=[["start","البداية والدخول","أول ما المتعلم يفتح التطبيق، والرجوع بعد غياب"],["tabs","التبويبات الخمسة","الشريط اللي تحت: الرئيسية، تدريب، Papo AI، لايف، حسابي"],["lesson","الدرس","جوه الدرس ونهايته ودليل الوحدة"],["practice","التدريب","المراجعة والكلمات والتحديات"],["streak","السلسلة والمتجر","الشعلة والجواهر وPlus"],["social","الأصحاب","الأصحاب والشات والإشعارات"],["goethe","Goethe","اعرف مستواك والامتحان التجريبي"],["stories","القصص","القصص الألماني القصيرة"],["live","لايف والمدرّس","الحصص اللايف وصفحة المدرّس"],["account","الحساب","الإعدادات والتسجيلات"]];
+const S=[
+["onboarding","start","الترحيب وأسئلة البداية","/onboarding","ui/onboarding/onboarding_screen.dart","P1-Auth","3 أسئلة وخطة صريحة قبل الدخول."],
+["sign_in","start","الدخول بـ Google أو Facebook","/sign-in","ui/onboarding/sign_in_sheet.dart","P1-Auth","مفيش ضيف ولا إيميل (ADR-0032)."],
+["welcome_back","start","رجعت!","/welcome-back","ui/return_journey/return_journey_screen.dart","","بتفتح من الرئيسية بعد 3 أيام غياب أو أكتر («رحلة الالتزام»)."],
+["home","tabs","الرئيسية (طريق الدروس)","/learn","ui/home/home_screen.dart","P2-Learn",""],
+["practice","tabs","تدريب","/practice","ui/practice/practice_screen.dart","P3-Hub",""],
+["ai","tabs","Papo AI","/ai","ui/ai/ai_chat_screen.dart","P9-AiChat","شغال على Groq المجاني بعد نشر الباك إند."],
+["live","tabs","لايف","/live","ui/live/live_screen.dart","P10-Live",""],
+["me","tabs","حسابي","/me","ui/account/account_screen.dart","P4-Account",""],
+["lesson","lesson","الدرس","/lesson/a1-u1-l1","ui/lesson/lesson_screen.dart","P2-Learn",""],
+["grammar_lesson","lesson","درس القواعد","/lesson/a1-u1-g1","ui/lesson/lesson_screen.dart","P12-Grammar",""],
+["review","lesson","المراجعة","/lesson/review","ui/lesson/lesson_screen.dart","P2-Learn",""],
+["lesson_done","lesson","نهاية الدرس","/lesson/:id/done","ui/lesson_end/lesson_end_screen.dart","P2-Learn",""],
+["guide","lesson","دليل الوحدة","/guide/a1-u1","ui/grammar/unit_guide_screen.dart","P2-Learn",""],
+["mistakes","practice","أخطائي","/mistakes","ui/practice/mistakes_screen.dart","P3-Hub",""],
+["dictionary","practice","قاموسي","/dictionary","ui/practice/dictionary_screen.dart","P3-Hub",""],
+["challenges","practice","التحديات","/challenges","ui/practice/challenges_screen.dart","P3-Hub",""],
+["grammar","practice","قواعدي","/grammar","ui/grammar/my_grammar_screen.dart","P12-Grammar",""],
+["streak","streak","السلسلة","/streak","ui/shop/streak_screen.dart","P6-Shop",""],
+["shop","streak","المتجر","/shop","ui/shop/shop_screen.dart","P6-Shop",""],
+["plus","streak","Plus","/plus","ui/settings/plus_screen.dart","P4-Account",""],
+["social","social","الأصحاب","/social","ui/social/social_screen.dart","P7-Social",""],
+["chat","social","المراسلة","/chat/:friendId","ui/social/chat_screen.dart","P7-Social","بتسأل عن السن الأول («أمان الرسايل»)."],
+["notifications","social","الإشعارات","/notifications","app/router.dart (NoticesList)","C-Notification",""],
+["goethe","goethe","Goethe","/goethe","ui/goethe/goethe_screen.dart","P8-Goethe",""],
+["placement","goethe","اعرف مستواك","/goethe/placement","ui/goethe/placement_screen.dart","P8-Goethe",""],
+["mock","goethe","الامتحان التجريبي","/goethe/mock","ui/goethe/mock_exam_screen.dart","P8-Goethe",""],
+["stories","stories","القصص","/stories","ui/stories/stories_screen.dart","P5-Stories",""],
+["story","stories","قصة","/stories/:storyId","ui/stories/story_player_screen.dart","P5-Stories",""],
+["room","live","غرفة اللايف","/live/room/:classId","ui/live/live_room_screen.dart","P11-LiveRoom",""],
+["teacher","live","المدرّس","/teacher","ui/live/teacher_screen.dart","P13-Teacher",""],
+["settings","account","الإعدادات","/settings","ui/settings/settings_screen.dart","P4-Account",""],
+["recordings","account","تسجيلاتي","/recordings","ui/account/recordings_screen.dart","P4-Account",""]];
+const DS=[["A-Map.dc.html","خريطة التطبيق والبار"],["P1-Auth.dc.html","P1 · التهيئة والدخول"],["P2-Learn.dc.html","P2 · الرئيسية والدرس"],["P3-Hub.dc.html","P3 · تدريب"],["P4-Account.dc.html","P4 · حسابي والإعدادات"],["P5-Stories.dc.html","P5 · القصص"],["P6-Shop.dc.html","P6 · السلسلة والمتجر"],["P7-Social.dc.html","P7 · الأصحاب"],["P8-Goethe.dc.html","P8 · Goethe"],["P9-AiChat.dc.html","P9 · Papo AI"],["P10-Live.dc.html","P10 · لايف"],["P11-LiveRoom.dc.html","P11 · غرفة اللايف"],["P12-Grammar.html","P12 · القواعد"],["P13-Teacher.html","P13 · المدرّس"],["C-LiveMini.dc.html","مكوّن · لايف مصغّر"],["C-Notification.dc.html","مكوّن · الإشعار"],["Papo-Canvas.html","الكانفاس (فهرس التصميمات)"]];
+const ARTS=[["Papo · خطة رسم وتحريك الشخصية","https://claude.ai/artifact/GFVvNKXHfBTeAvuvHdXfN4","بريف جرو الديب والوشوش والمشاهد ومواصفات Rive","المرجع الحالي للشخصية"],["Papo · اللي ناقص بعد مراجعة Duolingo","https://claude.ai/artifact/94o8zib6kLFp8bCKvDUr2h","نهاية الدرس، رجعت، الصندوق، الخريطة","نهاية الدرس ورجعت اتبنوا"],["Papo · كل الشاشات (قديم)","https://claude.ai/artifact/74k7fnre6WAeL83p4GHrxo","P1–P13 قبل جرو الديب","اتحل محله المرجع ده"],["Papo · الرئيسية والدرس (قديم)","https://claude.ai/artifact/R9tyubTMSEo3ENMYxhMC8V","الرئيسية والدرس","قديم"],["كود Papo على GitHub","https://github.com/ahmednasseer/Papo-language-learning-","كل الكود والقواعد والتصميمات","private"]];
+const PL=[["app/lib/ui/","كل شاشات التطبيق، فولدر لكل قسم"],["app/lib/app/router.dart","كل المسارات، وصفحة الدخول الإجبارية"],["papo-brain/INDEX.md","كل قواعد Papo والتعارضات"],["papo-brain/AUDIT.md","مخالفات كل شاشة وترتيب إعادة البناء"],["papo-brain/ARTIFACTS.md","سجل كل الـ artifacts"],["content/packs/","الدروس (3 باقات)"],["backend/","الباك إند على AWS (CDK)"],["app/test/_scratch/atlas_test.dart","بيصوّر الشاشات اللي هنا"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gname=Object.fromEntries(G.map(g=>[g[0],g[1]]));
+let group="all";
+const chips=document.getElementById("chips"),q=document.getElementById("q");
+chips.insertAdjacentHTML("afterbegin",[["all","الكل"],...G].map(g=>`<button class="chip" data-g="${g[0]}" aria-pressed="${g[0]==="all"}">${esc(g[1])}</button>`).join(""));
+function render(){
+  const t=q.value.trim().toLowerCase();
+  const html=G.filter(g=>group==="all"||g[0]===group).map(g=>{
+    const items=S.filter(s=>s[1]===g[0]&&(!t||(s[2]+s[3]+s[4]).toLowerCase().includes(t)));
+    if(!items.length)return"";
+    return`<section class="group"><h2>${esc(g[1])}</h2><p class="sub">${esc(g[2])}</p><div class="grid">${items.map(s=>`<button class="card" data-k="${s[0]}"><img src="shots/${s[0]}.png" alt="لقطة ${esc(s[2])}" loading="lazy"><b>${esc(s[2])}</b><code>${esc(s[3])}</code>${s[6]?`<span class="tag warn">ملاحظة</span>`:""}</button>`).join("")}</div></section>`}).join("");
+  document.getElementById("groups").innerHTML=html||`<p>مفيش شاشة بالاسم ده.</p>`;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;group=b.dataset.g;chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+q.addEventListener("input",render);
+const dlg=document.getElementById("dlg");let cur=null;
+function open(k){const s=S.find(x=>x[0]===k);if(!s)return;cur=s;
+  document.getElementById("di").src=`shots/${s[0]}.png`;document.getElementById("di").alt="لقطة "+s[2];
+  document.getElementById("dg").textContent=gname[s[1]];document.getElementById("dt").textContent=s[2];
+  document.getElementById("dn").textContent=s[6]||"";document.getElementById("dr").textContent=s[3];
+  document.getElementById("df").textContent="app/lib/"+s[4].replace(/^app\/lib\//,"");
+  document.getElementById("dd").innerHTML=s[5]?`<a href="#designs" data-d="${esc(s[5])}">${esc(s[5])}</a>`:"اتصممت في artifact «اللي ناقص بعد مراجعة Duolingo»";
+  document.getElementById("copied").textContent="";dlg.showModal()}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-k]");if(c)open(c.dataset.k);
+  const d=e.target.closest("[data-d]");if(d){dlg.close();setTimeout(()=>document.getElementById("d-"+d.dataset.d)?.scrollIntoView({block:"center"}),50)}});
+document.getElementById("close").onclick=()=>dlg.close();
+document.getElementById("copy").onclick=async()=>{const s=cur,msg=`عدّل شاشة «${s[2]}» (المسار ${s[3]}، الملف app/lib/${s[4]}): `;
+  try{await navigator.clipboard.writeText(msg);document.getElementById("copied").textContent="اتنسخ. الزقه في الشات واكتب التعديل."}catch(_){document.getElementById("copied").textContent=msg}};
+document.getElementById("strip").innerHTML=["home","lesson","welcome_back","practice","ai","streak","me","stories"].map(k=>{const s=S.find(x=>x[0]===k);return`<img src="shots/${k}.png" alt="${esc(s[2])}" data-k="${k}">`}).join("");
+document.getElementById("dlist").innerHTML=DS.map(d=>{const key=d[0].split(".")[0];const built=S.filter(s=>s[5]===key);return`<tr id="d-${esc(key)}"><td>${esc(d[1])}</td><td class="mono">${esc(d[0])}</td><td>${built.length?built.map(s=>`<a href="#screens" data-k="${s[0]}">${esc(s[2])}</a>`).join("، "):"—"}</td></tr>`}).join("");
+document.getElementById("arts").innerHTML=ARTS.map(a=>`<tr><td><a href="${esc(a[1])}">${esc(a[0])}</a></td><td>${esc(a[2])}</td><td>${esc(a[3])}</td></tr>`).join("");
+document.getElementById("places").innerHTML=PL.map(p=>`<tr><td class="mono">${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join("");
+function show(){const v=(location.hash||"#screens").slice(1);const ok=["screens","designs","project"].includes(v)?v:"screens";
+  document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!=="v-"+ok);
+  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+document.querySelectorAll("nav.tabs a").forEach(a=>a.addEventListener("click",()=>setTimeout(show)));
+addEventListener("hashchange",show);render();show();
+}
+</script>
+</body>
+</html>

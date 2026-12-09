@@ -40,6 +40,7 @@ Future<TestApp> pumpPapo(
   FakeRecorderService? recorder,
   ContentFiles? content,
   BillingService? billing,
+  bool signedIn = true,
 }) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   tester.view
@@ -82,7 +83,12 @@ Future<TestApp> pumpPapo(
         ),
         ...overrides,
       ],
-      child: PapoApp(router: buildRouter(initialLocation: location)),
+      child: PapoApp(
+        router: buildRouter(
+          initialLocation: location,
+          signedIn: () => signedIn,
+        ),
+      ),
     ),
   );
   await tester.pumpAndSettle();
