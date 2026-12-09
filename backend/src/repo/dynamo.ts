@@ -19,7 +19,8 @@ import type { AcceptedEvent } from '../domain/events.js';
 import type { LearnerState } from '../domain/progress.js';
 import { ConflictError, type LearnerRepo, type StoredState } from '../domain/sync.js';
 import type { AiStore, UsageKind } from '../domain/ai.js';
-import type { LiveClassRecord, LiveRepo } from '../domain/live.js';
+import type { LiveClassRecord } from '../domain/live.js';
+import type { ClassRepo, TeacherApplication, TeacherRepo } from '../domain/teaching.js';
 
 const pk = (userId: string) => `USER#${userId}`;
 const eventSk = (eventId: string) => `EVENT#${eventId}`;
@@ -205,7 +206,7 @@ export class DynamoAiStore implements AiStore {
 }
 
 /** Live classes, all under one partition: a handful of classes a week. */
-export class DynamoLiveRepo implements LiveRepo {
+export class DynamoLiveRepo implements ClassRepo {
   private readonly doc: DynamoDBDocumentClient;
   constructor(
     private readonly table: string,
@@ -254,8 +255,72 @@ export class DynamoLiveRepo implements LiveRepo {
     );
   }
 
-  /** P13: a teacher application, reviewed by a person. */
-  async apply(userId: string, form: Record<string, string>, at: Date): Promise<void> {
-    await this.doc.send(new PutCommand({ TableName: this.table, Item: { pk: pk(userId), sk: 'TEACHER_APPLICATION', ...form, at: at.toISOString() } }));
+  async create(c: LiveClassRecord): Promise<void> {
+    await this.doc.send(
+      new PutCommand({ TableName: this.table, Item: { pk: CLASSES_PK, sk: c.id, record: c }, ConditionExpression: 'attribute_not_exists(sk)' }),
+    );
+  }
+
+  async end(classId: string, at: string): Promise<boolean> {
+    try {
+      await this.doc.send(
+        new UpdateCommand({
+          TableName: this.table,
+          Key: { pk: CLASSES_PK, sk: classId },
+          UpdateExpression: 'SET #r.endedAt = :at',
+          ConditionExpression: 'attribute_exists(sk) AND attribute_not_exists(#r.endedAt)',
+          ExpressionAttributeNames: { '#r': 'record' },
+          ExpressionAttributeValues: { ':at': at },
+        }),
+      );
+      return true;
+    } catch (e) {
+      if (e instanceof ConditionalCheckFailedException) return false;
+      throw e;
+    }
+  }
+}
+
+/** P13 applications under one key, so the admin list is one query; few rows, reviewed by a person. */
+const TEACHER_APPS_PK = 'TEACHER_APPS';
+
+export class DynamoTeacherRepo implements TeacherRepo {
+  private readonly doc: DynamoDBDocumentClient;
+  constructor(
+    private readonly table: string,
+    client: DynamoDBClient = new DynamoDBClient({}),
+  ) {
+    this.doc = doc(client);
+  }
+
+  async application(userId: string): Promise<TeacherApplication | null> {
+    const r = await this.doc.send(new GetCommand({ TableName: this.table, Key: { pk: TEACHER_APPS_PK, sk: userId } }));
+    return (r.Item?.['application'] as TeacherApplication | undefined) ?? null;
+  }
+
+  async saveApplication(a: TeacherApplication): Promise<void> {
+    await this.doc.send(new PutCommand({ TableName: this.table, Item: { pk: TEACHER_APPS_PK, sk: a.userId, application: a } }));
+  }
+
+  async deleteApplication(userId: string): Promise<void> {
+    await this.doc.send(new DeleteCommand({ TableName: this.table, Key: { pk: TEACHER_APPS_PK, sk: userId } }));
+  }
+
+  async applications(): Promise<TeacherApplication[]> {
+    const out: TeacherApplication[] = [];
+    let start: Record<string, unknown> | undefined;
+    do {
+      const r = await this.doc.send(
+        new QueryCommand({
+          TableName: this.table,
+          KeyConditionExpression: 'pk = :p',
+          ExpressionAttributeValues: { ':p': TEACHER_APPS_PK },
+          ExclusiveStartKey: start,
+        }),
+      );
+      for (const i of r.Items ?? []) out.push(i['application'] as TeacherApplication);
+      start = r.LastEvaluatedKey;
+    } while (start !== undefined);
+    return out;
   }
 }

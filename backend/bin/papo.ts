@@ -22,5 +22,7 @@ for (const envName of ['dev', 'prod'] as const) {
     aiGlobalDailyTurns: Number(ctx('aiGlobalDailyTurns') || '2000'),
     androidPackage: ctx('androidPackage') || 'app.papo',
     minSupportedBuild: Number(ctx('minSupportedBuild') || '1'),
+    // ADR-0035: admin user ids are owner-only too (git-ignored file or context).
+    adminUids: (local['adminUids'] ?? ctx('adminUids')).split(',').filter(Boolean),
   });
 }

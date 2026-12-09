@@ -33,7 +33,13 @@ export interface LiveClassRecord {
   teacherBio?: string;
   /** How many learners this teacher taught on Papo. */
   teacherStudents?: number;
+  /** The teacher may open fewer than six seats; never more («اللايف 6 بالكتير»). */
+  seatsMax?: number;
+  /** Set when the teacher ends the class; the room closes for everyone. */
+  endedAt?: string;
 }
+
+export const seatsOf = (c: LiveClassRecord) => Math.min(c.seatsMax ?? MAX_LEARNERS, MAX_LEARNERS);
 
 export interface LiveRepo {
   classes(): Promise<LiveClassRecord[]>;
@@ -53,7 +59,8 @@ export function publicClass(c: LiveClassRecord, userId: string) {
     startsAt: c.startsAt,
     priceGems: c.priceGems,
     seatsTaken: c.learners.length,
-    seatsMax: MAX_LEARNERS,
+    seatsMax: seatsOf(c),
+    ended: c.endedAt !== undefined,
     booked: c.learners.includes(userId),
     kind: c.kind ?? 'group',
     teacherBio: c.teacherBio ?? '',
@@ -67,7 +74,8 @@ export async function book(learners: LearnerRepo, live: LiveRepo, userId: string
   const c = await live.get(classId);
   if (c === null) return { ok: false, reason: 'not_found' };
   if (c.learners.includes(userId)) return { ok: false, reason: 'already_booked' };
-  if (c.learners.length >= MAX_LEARNERS) return { ok: false, reason: 'full' };
+  if (c.endedAt !== undefined) return { ok: false, reason: 'started' };
+  if (c.learners.length >= seatsOf(c)) return { ok: false, reason: 'full' };
   if (Date.parse(c.startsAt) + CLASS_MINUTES * 60_000 < now.getTime()) return { ok: false, reason: 'started' };
   // Seat first (conditional), then gems; the seat is given back if the gems fail.
   const before = [...c.learners];
@@ -103,6 +111,7 @@ export async function cancel(learners: LearnerRepo, live: LiveRepo, userId: stri
 }
 
 export function canJoin(c: LiveClassRecord, userId: string, now: Date): boolean {
+  if (c.endedAt !== undefined) return false;
   const start = Date.parse(c.startsAt);
   const open = now.getTime() >= start - OPEN_EARLY_MS && now.getTime() <= start + CLASS_MINUTES * 60_000 + CLOSE_LATE_MS;
   return open && (c.learners.includes(userId) || c.teacherUserId === userId);
@@ -200,6 +209,6 @@ export function joinTicket(c: LiveClassRecord, userId: string, appId: number, se
     teacherUserId: c.teacherUserId,
     isTeacher,
     expiresIn: TOKEN_SECONDS,
-    maxMembers: MAX_LEARNERS + 1,
+    maxMembers: seatsOf(c) + 1,
   };
 }

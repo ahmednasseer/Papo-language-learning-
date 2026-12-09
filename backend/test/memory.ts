@@ -3,7 +3,8 @@ import type { AcceptedEvent } from '../src/domain/events.js';
 import type { LearnerState } from '../src/domain/progress.js';
 import { ConflictError, type LearnerRepo, type StoredState } from '../src/domain/sync.js';
 import type { AiStore, UsageKind } from '../src/domain/ai.js';
-import type { LiveClassRecord, LiveRepo } from '../src/domain/live.js';
+import type { LiveClassRecord } from '../src/domain/live.js';
+import type { ClassRepo, TeacherApplication, TeacherRepo } from '../src/domain/teaching.js';
 
 export class MemoryRepo implements LearnerRepo {
   events = new Map<string, AcceptedEvent>();
@@ -61,7 +62,7 @@ export class MemoryAiStore implements AiStore {
   }
 }
 
-export class MemoryLiveRepo implements LiveRepo {
+export class MemoryLiveRepo implements ClassRepo {
   constructor(public records: LiveClassRecord[]) {}
   async classes() {
     return this.records;
@@ -76,5 +77,31 @@ export class MemoryLiveRepo implements LiveRepo {
     if (!c || JSON.stringify(c.learners) !== JSON.stringify(expected)) return false;
     c.learners = [...learners];
     return true;
+  }
+  async create(c: LiveClassRecord) {
+    this.records.push(structuredClone(c));
+  }
+  async end(id: string, at: string) {
+    const c = this.records.find((r) => r.id === id);
+    if (!c || c.endedAt !== undefined) return false;
+    c.endedAt = at;
+    return true;
+  }
+}
+
+export class MemoryTeacherRepo implements TeacherRepo {
+  apps = new Map<string, TeacherApplication>();
+  async application(userId: string) {
+    const a = this.apps.get(userId);
+    return a ? structuredClone(a) : null;
+  }
+  async saveApplication(a: TeacherApplication) {
+    this.apps.set(a.userId, structuredClone(a));
+  }
+  async applications() {
+    return [...this.apps.values()].map((a) => structuredClone(a));
+  }
+  async deleteApplication(userId: string) {
+    this.apps.delete(userId);
   }
 }
