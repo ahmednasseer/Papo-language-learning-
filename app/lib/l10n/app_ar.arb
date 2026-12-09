@@ -4143,5 +4143,13 @@
   "signInFacebook": "المتابعة بحساب Facebook",
   "@signInFacebook": {
     "description": "Facebook sign-in (ADR-0032)."
+  },
+  "exNewWord": "كلمة جديدة",
+  "@exNewWord": {
+    "description": "Badge over a line that has a word new in this lesson."
+  },
+  "exWordMeaningHint": "دوس تعرف معناها",
+  "@exWordMeaningHint": {
+    "description": "Screen-reader hint on a dotted German word."
   }
 }

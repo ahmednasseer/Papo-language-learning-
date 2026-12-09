@@ -2893,4 +2893,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signInFacebook => 'المتابعة بحساب Facebook';
+
+  @override
+  String get exNewWord => 'كلمة جديدة';
+
+  @override
+  String get exWordMeaningHint => 'دوس تعرف معناها';
 }

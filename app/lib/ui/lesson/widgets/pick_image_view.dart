@@ -4,8 +4,7 @@ import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/haptics.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/content_image.dart';
-import 'package:papo/ui/core/widgets/german_text.dart';
-import 'package:papo/ui/core/widgets/papo_icon.dart';
+import 'package:papo/ui/lesson/widgets/papo_says.dart';
 
 /// "اختار الصورة الصح" — 2×2 picture cards (P2 design).
 class PickImageView extends StatelessWidget {
@@ -14,11 +13,15 @@ class PickImageView extends StatelessWidget {
     required this.selectedId,
     required this.onSelect,
     required this.onPlay,
+    this.newWords = const [],
     super.key,
   });
 
   final PickImageExercise exercise;
   final VoidCallback onPlay;
+
+  /// Words new in this lesson, for the «كلمة جديدة» badge.
+  final List<String> newWords;
   final String? selectedId;
 
   /// `null` while feedback is showing: choices are frozen.
@@ -41,18 +44,7 @@ class PickImageView extends StatelessWidget {
           style: text.titleLarge,
         ),
         SizedBox(height: m.space3),
-        Row(
-          children: [
-            IconButton(
-              onPressed: onPlay,
-              tooltip: AppLocalizations.of(context).exListenPlay,
-              icon: PapoIcon(PapoIcons.speaker, color: context.colors.brand),
-            ),
-            Flexible(
-              child: GermanText(exercise.promptDe, style: text.headlineSmall),
-            ),
-          ],
-        ),
+        PapoSays(line: exercise.promptDe, newWords: newWords, onPlay: onPlay),
         SizedBox(height: m.space4),
         for (final row in rows)
           Padding(

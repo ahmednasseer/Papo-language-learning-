@@ -7,15 +7,18 @@ import 'package:papo/domain/engine/lesson_session.dart';
 import 'package:papo/domain/models/exercise.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/failure_message.dart';
+import 'package:papo/ui/core/settings_controller.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/papo_button.dart';
 import 'package:papo/ui/core/widgets/state_message.dart';
 import 'package:papo/ui/lesson/lesson_view_model.dart';
 import 'package:papo/ui/lesson/widgets/choice_view.dart';
+import 'package:papo/ui/lesson/widgets/combo_burst.dart';
 import 'package:papo/ui/lesson/widgets/feedback_panel.dart';
 import 'package:papo/ui/lesson/widgets/lesson_top_bar.dart';
 import 'package:papo/ui/lesson/widgets/listen_type_view.dart';
 import 'package:papo/ui/lesson/widgets/match_view.dart';
+import 'package:papo/ui/lesson/widgets/papo_says.dart';
 import 'package:papo/ui/lesson/widgets/pick_image_view.dart';
 import 'package:papo/ui/lesson/widgets/speak_view.dart';
 import 'package:papo/ui/lesson/widgets/teaching_views.dart';
@@ -126,7 +129,15 @@ class _LessonBody extends ConsumerWidget {
       ),
     };
 
-    return Column(
+    final calm =
+        (ref.watch(settingsControllerProvider).value?.fewerCelebrations ??
+            false) ||
+        context.motion.reduced;
+    final burst =
+        !calm &&
+        step is ShowingCorrect &&
+        ComboBurst.showsAt(session.correctInARow);
+    final body = Column(
       children: [
         LessonTopBar(
           done: session.completed,
@@ -149,6 +160,18 @@ class _LessonBody extends ConsumerWidget {
           reverseDuration: context.motion.feedbackOut,
           child: footer,
         ),
+      ],
+    );
+    return Stack(
+      children: [
+        body,
+        if (burst)
+          Positioned.fill(
+            child: ComboBurst(
+              key: ValueKey('burst-${session.position}'),
+              count: session.correctInARow,
+            ),
+          ),
       ],
     );
   }
@@ -209,6 +232,7 @@ class _ItemView extends ConsumerWidget {
         selectedId: d.optionId,
         onSelect: open ? vm.selectOption : null,
         onPlay: () => vm.play(e.audioId),
+        newWords: ref.watch(newWordsProvider(lessonId)).value ?? const [],
       ),
       final ChoiceExercise e => ChoiceView(
         exercise: e,

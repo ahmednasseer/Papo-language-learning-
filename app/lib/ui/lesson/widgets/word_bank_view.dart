@@ -4,6 +4,7 @@ import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/haptics.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/german_text.dart';
+import 'package:papo/ui/lesson/widgets/papo_says.dart';
 
 /// "ترجم الجملة دي" — build the German sentence from word chips.
 /// The answer line runs left-to-right because it is German («اتجاه الواجهة»,
@@ -33,7 +34,7 @@ class WordBankView extends StatelessWidget {
       children: [
         Text(l10n.exWordBankTitle, style: text.titleLarge),
         SizedBox(height: m.space3),
-        Text(exercise.promptAr, style: text.bodyLarge),
+        PapoSays(line: exercise.promptAr, german: false),
         SizedBox(height: m.space4),
         Container(
           constraints: BoxConstraints(minHeight: m.minTouch * 2),

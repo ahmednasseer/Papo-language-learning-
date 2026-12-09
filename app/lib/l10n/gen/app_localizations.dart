@@ -4599,6 +4599,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المتابعة بحساب Facebook'**
   String get signInFacebook;
+
+  /// Badge over a line that has a word new in this lesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة جديدة'**
+  String get exNewWord;
+
+  /// Screen-reader hint on a dotted German word.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوس تعرف معناها'**
+  String get exWordMeaningHint;
 }
 
 class _AppLocalizationsDelegate

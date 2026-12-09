@@ -4,8 +4,9 @@ import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/papo_icon.dart';
 
 /// Close button, segmented progress («بداية ونهاية حلوة»), the retry badge
-/// and «N صح ورا بعض» from 3 right first tries («احتفال قصير»: a quiet
-/// number that fades in, no lightning, no full-screen show).
+/// and «N صح ورا بعض» from 3 right first tries. From 5 in a row the bar
+/// takes the reward colour, from 10 the gem colour; the short bolt itself is
+/// `ComboBurst` («احتفال قصير»).
 class LessonTopBar extends StatelessWidget {
   const new({
     required this.done,
@@ -55,7 +56,13 @@ class LessonTopBar extends StatelessWidget {
                             height: m.space2,
                             margin: EdgeInsetsDirectional.only(end: m.space1),
                             decoration: BoxDecoration(
-                              color: i < done ? c.correctAccent : c.border,
+                              color: i >= done
+                                  ? c.border
+                                  : inARow >= 10
+                                  ? c.gem
+                                  : inARow >= 5
+                                  ? c.reward
+                                  : c.correctAccent,
                               borderRadius: BorderRadius.circular(m.radiusPill),
                             ),
                           ),
