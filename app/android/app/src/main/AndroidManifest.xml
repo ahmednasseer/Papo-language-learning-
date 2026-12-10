@@ -51,6 +51,15 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
+        <!-- Home-screen widget «السلسلة · صغير» (home_widget, AUDIT journey 16). -->
+        <receiver android:name=".PapoStreakWidget" android:exported="false"
+            android:label="@string/papo_widget_description">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/papo_streak_widget_info"/>
+        </receiver>
         <!-- Facebook Login (ADR-0032): ids from res/values/facebook.xml. -->
         <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
         <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>

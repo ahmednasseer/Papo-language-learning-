@@ -27,6 +27,7 @@ import 'package:papo/data/services/aws_live_service.dart';
 import 'package:papo/data/services/aws_sync_service.dart';
 import 'package:papo/data/services/billing_service.dart';
 import 'package:papo/data/services/export_service.dart';
+import 'package:papo/data/services/home_widget_service.dart';
 import 'package:papo/data/services/league_service.dart';
 import 'package:papo/data/services/live_service.dart';
 import 'package:papo/data/services/network_info.dart';
@@ -198,6 +199,13 @@ final economyRepositoryProvider = Provider<EconomyRepository>(
     logger: ref.watch(loggerProvider),
     hasBackend: AppConfig.hasBackend,
   ),
+);
+
+/// The Android home-screen widget (AUDIT journey 16).
+final homeWidgetServiceProvider = Provider<HomeWidgetService>(
+  (ref) => homeWidgetSupported
+      ? DeviceHomeWidgetService(logger: ref.watch(loggerProvider))
+      : const NoHomeWidgetService(),
 );
 
 final billingServiceProvider = Provider<BillingService>(

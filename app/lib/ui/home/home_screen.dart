@@ -7,6 +7,7 @@ import 'package:papo/core/app_failure.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/content/content_download.dart';
 import 'package:papo/ui/core/failure_message.dart';
+import 'package:papo/ui/core/home_widget_sync.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/german_text.dart';
 import 'package:papo/ui/core/widgets/papo_icon.dart';
@@ -29,6 +30,9 @@ class HomeScreen extends ConsumerWidget {
     final state = ref.watch(homeViewModelProvider);
     final l10n = AppLocalizations.of(context);
     ref.listen(homeViewModelProvider, (_, next) {
+      final days = next.value?.progress.streakDays;
+      // The home-screen widget shows the same streak (AUDIT journey 16).
+      if (days != null) unawaited(syncHomeWidget(ref, l10n, days));
       if (next.value?.welcomeBack != true) return;
       if (ref.read(welcomeBackShownProvider)) return;
       ref.read(welcomeBackShownProvider.notifier).markShown();
