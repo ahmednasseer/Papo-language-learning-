@@ -17,7 +17,9 @@ import 'package:papo/data/repositories/lesson_repository.dart';
 import 'package:papo/data/repositories/progress_repository.dart';
 import 'package:papo/data/services/ai_service.dart';
 import 'package:papo/data/services/audio_service.dart';
+import 'package:papo/data/services/auth_service.dart';
 import 'package:papo/data/services/billing_service.dart';
+import 'package:papo/data/services/home_widget_service.dart';
 import 'package:papo/data/services/live_service.dart';
 import 'package:papo/data/services/notification_service.dart';
 import 'package:papo/data/services/recorder_service.dart';
@@ -654,4 +656,39 @@ class FakeAiService implements AiService {
 
   @override
   Future<Result<void>> withdrawConsent() async => const Ok(null);
+}
+
+/// Signed in with Google or Facebook (ADR-0032), with the name the provider
+/// gave.
+class FakeAuthService extends OfflineAuthService {
+  const new({this.displayName});
+  final String? displayName;
+
+  @override
+  bool get available => true;
+  @override
+  AuthUser? get currentUser =>
+      AuthUser(uid: 'u-test', displayName: displayName);
+}
+
+/// Android home-screen widget stand-in: remembers what the app asked.
+class FakeHomeWidgetService implements HomeWidgetService {
+  new({this.pinSupported = true});
+  final bool pinSupported;
+  int pins = 0;
+  (int, String)? shown;
+
+  @override
+  bool get available => true;
+  @override
+  Future<bool> canPin() async => pinSupported;
+  @override
+  Future<bool> pin() async {
+    pins++;
+    return true;
+  }
+
+  @override
+  Future<void> showStreak({required int days, required String label}) async =>
+      shown = (days, label);
 }

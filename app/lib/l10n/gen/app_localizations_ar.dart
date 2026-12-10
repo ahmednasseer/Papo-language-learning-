@@ -2910,4 +2910,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exSayWordsLater => 'مش دلوقتي';
+
+  @override
+  String retHelloName(String name) {
+    return 'رجعت يا $name!';
+  }
+
+  @override
+  String get retRewardTitle => 'برافو، المراجعة خلصت!';
+
+  @override
+  String retRewardGems(int gems, int words) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words كلمة',
+      many: '$words كلمة',
+      few: '$words كلمات',
+      two: 'كلمتين',
+      one: 'كلمة واحدة',
+    );
+    return '+$gems جوهرة على المراجعة: افتكرت $_temp0 جه وقتها';
+  }
+
+  @override
+  String retRewardGemsPlain(int gems) {
+    return '+$gems جوهرة على المراجعة اللي خلصتها';
+  }
+
+  @override
+  String get retRewardWhy =>
+      'الجواهر دي على المراجعة اللي عملتها بنفسك، مش هدية رجوع. بتوصل رصيدك أول ما نتأكد منها.';
+
+  @override
+  String get retRewardThisWeek =>
+      'المراجعة اتحسبت في ذاكرتك. جواهر مراجعة الرجوع خدتها الأسبوع ده، فمفيش جواهر تانية عليها لحد الأسبوع الجاي.';
+
+  @override
+  String get retWidgetAsk => 'أحطلك سلسلتك على الشاشة الرئيسية؟';
+
+  @override
+  String get retWidgetNote =>
+      'تشوف سلسلتك وPapo من غير ما تفتح التطبيق. مش بيبعت إشعارات، ولما تدوس عليه يفتح Papo.';
+
+  @override
+  String get retWidgetGo => 'ضيف الويدجت';
+
+  @override
+  String get retWidgetManual =>
+      'موبايلك مش بيضيفه من هنا: دوس مطوّل على الشاشة الرئيسية، وبعدين «ويدجت»، واختار Papo.';
+
+  @override
+  String retWidgetPreview(String label) {
+    return 'شكل الويدجت: Papo و$label';
+  }
+
+  @override
+  String widgetStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يوم',
+      few: '$count أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+      zero: 'ابدأ النهارده',
+    );
+    return '$_temp0';
+  }
 }

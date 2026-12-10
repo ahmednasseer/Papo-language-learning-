@@ -6,24 +6,42 @@ import 'package:go_router/go_router.dart';
 import 'package:papo/app/providers.dart';
 import 'package:papo/core/result.dart';
 import 'package:papo/data/repositories/settings_repository.dart';
+import 'package:papo/domain/engine/return_reward.dart';
 import 'package:papo/domain/engine/study_plan.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
+import 'package:papo/ui/core/home_widget_sync.dart';
 import 'package:papo/ui/core/reminders.dart';
 import 'package:papo/ui/core/settings_controller.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/papo_button.dart';
+import 'package:papo/ui/core/widgets/papo_icon.dart';
 import 'package:papo/ui/core/widgets/papo_mascot.dart';
 import 'package:papo/ui/home/home_view_model.dart';
 
-enum _Step { hello, why, goal, routine, review, streak, reminder, summary }
+enum _Step {
+  hello,
+  why,
+  goal,
+  routine,
+  review,
+
+  /// The review's own end: what it earned («الجواهر على تعلّم حقيقي»).
+  reward,
+  streak,
+  reminder,
+  widget,
+  summary,
+}
 
 enum _Why { exam, work, study, family, travel, love }
 
 /// The welcome-back journey after 3+ quiet days («رحلة الالتزام»، «رجوع اللي
 /// غاب»): short screens, one promise each, with real learning in the middle
 /// (the review), and «بعدين» on every one. Papo is glad, never blaming
-/// («Papo عمره ما يحسّس بالذنب»). Design: board «Return» in
-/// `papo-brain/ARTIFACTS.md`.
+/// («Papo عمره ما يحسّس بالذنب»), and greets the learner by name. The review
+/// earns a few gems shown on its own short screen (ADR-0035); the home-screen
+/// widget gets its own step. Design: boards «Return», «WelcomeBack» and
+/// «Widgets» in `papo-brain/ARTIFACTS.md`.
 class ReturnJourneyScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -41,6 +59,13 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
   DateTime? _exam;
   int _streakGoal = 7;
   int _due = 0;
+  ReturnReward? _reward;
+  bool _canPin = false;
+
+  /// The hug plays to its end before the words and «يلا بينا» show
+  /// (board WelcomeBack).
+  bool _hugDone = false;
+  Timer? _hugTimer;
 
   static const List<int> _minuteOptions = [5, 10, 15, 20];
   static const List<int> _streakOptions = [7, 14, 30, 50];
@@ -62,7 +87,31 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
       });
     }
     unawaited(_loadDue());
+    unawaited(_loadPin());
+    _hugTimer = Timer(PapoScene.hugLength, () {
+      if (mounted) setState(() => _hugDone = true);
+    });
   }
+
+  @override
+  void dispose() {
+    _hugTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _loadPin() async {
+    final can = await ref.read(homeWidgetServiceProvider).canPin();
+    if (mounted) setState(() => _canPin = can);
+  }
+
+  bool _skip(_Step s) => switch (s) {
+    // Nothing faded: no review to sit through.
+    _Step.review => _due == 0,
+    // No finished review, nothing earned to show.
+    _Step.reward => _reward == null,
+    _Step.widget => !ref.read(homeWidgetServiceProvider).available,
+    _ => false,
+  };
 
   Future<void> _loadDue() async {
     final r = await ref.read(learnerRepositoryProvider).dueCount();
@@ -83,8 +132,9 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
 
   void _next() {
     var i = _step.index + 1;
-    // Nothing faded: no review to sit through.
-    if (i == _Step.review.index && _due == 0) i++;
+    while (i < _Step.values.length && _skip(_Step.values[i])) {
+      i++;
+    }
     if (i >= _Step.values.length) return _close();
     setState(() => _step = _Step.values[i]);
   }
@@ -132,7 +182,34 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
   }
 
   Future<void> _review() async {
+    final learner = ref.read(learnerRepositoryProvider);
+    final since = ref.read(clockProvider).now();
+    final before = _due;
     await context.push('/lesson/review');
+    if (!mounted) return;
+    final after = switch (await learner.dueCount()) {
+      Ok(:final int value) => value,
+      Err() => before,
+    };
+    final r = await ref
+        .read(economyRepositoryProvider)
+        .claimReturnReward(
+          since: since,
+          words: (before - after).clamp(0, before),
+        );
+    if (!mounted) return;
+    if (r case Ok(:final value?)) setState(() => _reward = value);
+    _next();
+  }
+
+  Future<void> _addWidget() async {
+    final l = AppLocalizations.of(context);
+    final days = switch (ref.read(_streakNowProvider)) {
+      AsyncData(:final value) => value,
+      _ => 0,
+    };
+    await syncHomeWidget(ref, l, days);
+    await ref.read(homeWidgetServiceProvider).pin();
     if (mounted) _next();
   }
 
@@ -203,7 +280,7 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
                       ),
                     ),
                   ),
-                  if (_step != _Step.summary)
+                  if (_step != _Step.summary && _step != _Step.reward)
                     TextButton(
                       onPressed: _step == _Step.hello ? _close : _next,
                       child: Text(
@@ -222,8 +299,10 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
                   _Step.goal => _goalStep(l),
                   _Step.routine => _routineStep(l),
                   _Step.review => _reviewStep(l),
+                  _Step.reward => _rewardStep(l),
                   _Step.streak => _streakStep(l),
                   _Step.reminder => _reminderStep(l),
+                  _Step.widget => _widgetStep(l),
                   _Step.summary => _summaryStep(l),
                 },
               ),
@@ -239,7 +318,13 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
   }
 
   Widget _footer(AppLocalizations l) => switch (_step) {
-    _Step.hello => PapoButton(label: l.welcomeBackGo, onPressed: _next),
+    _Step.hello => _AfterHug(
+      shown: _hugShown,
+      child: PapoButton(
+        label: l.welcomeBackGo,
+        onPressed: _hugShown ? _next : null,
+      ),
+    ),
     _Step.why => PapoButton(
       label: l.retNext,
       onPressed: _why.isEmpty ? null : _saveWhy,
@@ -262,12 +347,23 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
       label: l.retReminderGo,
       onPressed: _saveReminder,
     ),
+    _Step.reward => PapoButton(label: l.retNext, onPressed: _next),
+    _Step.widget => PapoButton(
+      label: _canPin ? l.retWidgetGo : l.retNext,
+      onPressed: _canPin ? _addWidget : _next,
+    ),
     _Step.summary => PapoButton(label: l.retToMap, onPressed: _close),
   };
+
+  /// With reduced motion or the still picture there is no hug to wait for
+  /// («بديل تقليل الحركة»).
+  bool get _hugShown =>
+      _hugDone || context.motion.reduced || !ref.watch(papoScenesPlayProvider);
 
   Widget _hello(AppLocalizations l) {
     final m = context.metrics;
     final text = Theme.of(context).textTheme;
+    final name = ref.watch(authServiceProvider).currentUser?.firstName;
     return Column(
       children: [
         SizedBox(height: m.space5),
@@ -277,19 +373,26 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
           semanticLabel: l.papoName,
         ),
         SizedBox(height: m.space4),
-        Semantics(
-          header: true,
-          child: Text(
-            l.welcomeBackTitle,
-            textAlign: TextAlign.center,
-            style: text.headlineMedium,
+        _AfterHug(
+          shown: _hugShown,
+          child: Column(
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  name == null ? l.welcomeBackTitle : l.retHelloName(name),
+                  textAlign: TextAlign.center,
+                  style: text.headlineMedium,
+                ),
+              ),
+              SizedBox(height: m.space3),
+              Text(
+                l.welcomeBackBody,
+                textAlign: TextAlign.center,
+                style: text.bodyLarge?.copyWith(color: context.colors.inkMuted),
+              ),
+            ],
           ),
-        ),
-        SizedBox(height: m.space3),
-        Text(
-          l.welcomeBackBody,
-          textAlign: TextAlign.center,
-          style: text.bodyLarge?.copyWith(color: context.colors.inkMuted),
         ),
       ],
     );
@@ -408,6 +511,118 @@ class _ReturnJourneyScreenState extends ConsumerState<ReturnJourneyScreen> {
     children: [_Note(l.retReviewBody(_due)), _Note(l.retReviewNote)],
   );
 
+  /// Short and honest: what the review earned and why, or that this week's
+  /// review gems were already given («الجواهر على تعلّم حقيقي»، «سقف الجواهر
+  /// اليومي»). No surprise and no chest («ممنوع العشوائية»).
+  Widget _rewardStep(AppLocalizations l) {
+    final c = context.colors;
+    final m = context.metrics;
+    final text = Theme.of(context).textTheme;
+    final r = _reward;
+    final gems = r?.gems ?? 0;
+    final words = r?.words ?? 0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(height: m.space3),
+        Center(
+          child: PapoMascot(
+            size: m.nodeSizeCurrent * 1.6,
+            scene: PapoScene.celebrate,
+          ),
+        ),
+        SizedBox(height: m.space4),
+        Semantics(
+          header: true,
+          child: Text(
+            l.retRewardTitle,
+            textAlign: TextAlign.center,
+            style: text.headlineSmall,
+          ),
+        ),
+        SizedBox(height: m.space4),
+        if (gems > 0) ...[
+          _Card(
+            color: c.gemSoft,
+            child: Row(
+              children: [
+                PapoIcon(PapoIcons.gem, size: m.space5),
+                SizedBox(width: m.space3),
+                Expanded(
+                  child: Text(
+                    words > 0
+                        ? l.retRewardGems(gems, words)
+                        : l.retRewardGemsPlain(gems),
+                    style: text.titleMedium?.copyWith(color: c.gemDeep),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: m.space3),
+          _Note(l.retRewardWhy),
+        ] else
+          _Note(l.retRewardThisWeek, highlight: true),
+      ],
+    );
+  }
+
+  /// The home-screen widget, explained before the launcher's own sheet. Only
+  /// asked here, never pushed again («بعدين» on top).
+  Widget _widgetStep(AppLocalizations l) {
+    final c = context.colors;
+    final m = context.metrics;
+    final days = switch (ref.watch(_streakNowProvider)) {
+      AsyncData(:final value) => value,
+      _ => 0,
+    };
+    final label = l.widgetStreak(days);
+    return _Asked(
+      question: l.retWidgetAsk,
+      children: [
+        SizedBox(height: m.space2),
+        Center(
+          child: Semantics(
+            image: true,
+            label: l.retWidgetPreview(label),
+            child: ExcludeSemantics(
+              child: Container(
+                width: 200,
+                height: 200,
+                padding: EdgeInsetsDirectional.all(m.space3),
+                decoration: BoxDecoration(
+                  color: c.rewardSoft,
+                  border: Border.all(color: c.rewardSoftEdge, width: 2),
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const PapoMascot(size: 96, mood: PapoMood.happy),
+                    SizedBox(height: m.space1),
+                    FittedBox(
+                      child: Text(
+                        label,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              color: c.rewardDeep,
+                              fontWeight: FontWeight.w800,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        SizedBox(height: m.space2),
+        _Note(l.retWidgetNote),
+        if (!_canPin) _Note(l.retWidgetManual, highlight: true),
+      ],
+    );
+  }
+
   Widget _streakStep(AppLocalizations l) => _Asked(
     question: l.retStreakAsk,
     children: [
@@ -520,6 +735,26 @@ final FutureProvider<int> _streakNowProvider = FutureProvider.autoDispose<int>((
     Err() => 0,
   };
 });
+
+/// Shows [child] once the hug ended, with a short fade («مدد الحركة»); until
+/// then it keeps its place so nothing jumps.
+class _AfterHug extends StatelessWidget {
+  const new({required this.shown, required this.child});
+
+  final bool shown;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    excluding: !shown,
+    child: AnimatedOpacity(
+      opacity: shown ? 1 : 0,
+      duration: context.motion.screen,
+      curve: context.motion.enter,
+      child: child,
+    ),
+  );
+}
 
 /// Papo asks, beside his small picture, then the choices.
 class _Asked extends StatelessWidget {

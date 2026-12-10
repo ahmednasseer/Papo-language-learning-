@@ -4169,5 +4169,82 @@
   "exSayWordsLater": "مش دلوقتي",
   "@exSayWordsLater": {
     "description": "Move this word card to the end of the stack."
+  },
+  "retHelloName": "رجعت يا {name}!",
+  "@retHelloName": {
+    "description": "Welcome-back greeting with the learner's first name from sign-in.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "أحمد"
+      }
+    }
+  },
+  "retRewardTitle": "برافو، المراجعة خلصت!",
+  "@retRewardTitle": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retRewardGems": "+{gems} جوهرة على المراجعة: افتكرت {words, plural, =1{كلمة واحدة} =2{كلمتين} few{{words} كلمات} many{{words} كلمة} other{{words} كلمة}} جه وقتها",
+  "@retRewardGems": {
+    "description": "Return reward («الجواهر على تعلّم حقيقي»): what the gems are for.",
+    "placeholders": {
+      "gems": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "retRewardGemsPlain": "+{gems} جوهرة على المراجعة اللي خلصتها",
+  "@retRewardGemsPlain": {
+    "description": "Return reward when the count of words is unknown.",
+    "placeholders": {
+      "gems": {
+        "type": "int"
+      }
+    }
+  },
+  "retRewardWhy": "الجواهر دي على المراجعة اللي عملتها بنفسك، مش هدية رجوع. بتوصل رصيدك أول ما نتأكد منها.",
+  "@retRewardWhy": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retRewardThisWeek": "المراجعة اتحسبت في ذاكرتك. جواهر مراجعة الرجوع خدتها الأسبوع ده، فمفيش جواهر تانية عليها لحد الأسبوع الجاي.",
+  "@retRewardThisWeek": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWidgetAsk": "أحطلك سلسلتك على الشاشة الرئيسية؟",
+  "@retWidgetAsk": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWidgetNote": "تشوف سلسلتك وPapo من غير ما تفتح التطبيق. مش بيبعت إشعارات، ولما تدوس عليه يفتح Papo.",
+  "@retWidgetNote": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWidgetGo": "ضيف الويدجت",
+  "@retWidgetGo": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWidgetManual": "موبايلك مش بيضيفه من هنا: دوس مطوّل على الشاشة الرئيسية، وبعدين «ويدجت»، واختار Papo.",
+  "@retWidgetManual": {
+    "description": "Welcome-back journey («رحلة الالتزام»)."
+  },
+  "retWidgetPreview": "شكل الويدجت: Papo و{label}",
+  "@retWidgetPreview": {
+    "description": "Screen-reader label of the widget preview.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetStreak": "{count, plural, =0{ابدأ النهارده} =1{يوم واحد} =2{يومين} few{{count} أيام} many{{count} يوم} other{{count} يوم}}",
+  "@widgetStreak": {
+    "description": "Streak line on the Android home-screen widget.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

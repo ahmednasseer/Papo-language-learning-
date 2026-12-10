@@ -4629,6 +4629,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مش دلوقتي'**
   String get exSayWordsLater;
+
+  /// Welcome-back greeting with the learner's first name from sign-in.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجعت يا {name}!'**
+  String retHelloName(String name);
+
+  /// Welcome-back journey («رحلة الالتزام»).
+  ///
+  /// In ar, this message translates to:
+  /// **'برافو، المراجعة خلصت!'**
+  String get retRewardTitle;
+
+  /// Return reward («الجواهر على تعلّم حقيقي»): what the gems are for.
+  ///
+  /// In ar, this message translates to:
+  /// **'+{gems} جوهرة على المراجعة: افتكرت {words, plural, =1{كلمة واحدة} =2{كلمتين} few{{words} كلمات} many{{words} كلمة} other{{words} كلمة}} جه وقتها'**
+  String retRewardGems(int gems, int words);
+
+  /// Return reward when the count of words is unknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'+{gems} جوهرة على المراجعة اللي خلصتها'**
+  String retRewardGemsPlain(int gems);
+
+  /// Welcome-back journey («رحلة الالتزام»).
+  ///
+  /// In ar, this message translates to:
+  /// **'الجواهر دي على المراجعة اللي عملتها بنفسك، مش هدية رجوع. بتوصل رصيدك أول ما نتأكد منها.'**
+  String get retRewardWhy;
+
+  /// Welcome-back journey («رحلة الالتزام»).
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة اتحسبت في ذاكرتك. جواهر مراجعة الرجوع خدتها الأسبوع ده، فمفيش جواهر تانية عليها لحد الأسبوع الجاي.'**
+  String get retRewardThisWeek;
+
+  /// Welcome-back journey («رحلة الالتزام»).
+  ///
+  /// In ar, this message translates to:
+  /// **'أحطلك سلسلتك على الشاشة الرئيسية؟'**
+  String get retWidgetAsk;
+
+  /// Welcome-back journey («رحلة الالتزام»).
+  ///
+  /// In ar, this message translates to:
+  /// **'تشوف سلسلتك وPapo من غير ما تفتح التطبيق. مش بيبعت إشعارات، ولما تدوس عليه يفتح Papo.'**
+  String get retWidgetNote;
+
+  /// Welcome-back journey («رحلة الالتزام»).
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف الويدجت'**
+  String get retWidgetGo;
+
+  /// Welcome-back journey («رحلة الالتزام»).
+  ///
+  /// In ar, this message translates to:
+  /// **'موبايلك مش بيضيفه من هنا: دوس مطوّل على الشاشة الرئيسية، وبعدين «ويدجت»، واختار Papo.'**
+  String get retWidgetManual;
+
+  /// Screen-reader label of the widget preview.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل الويدجت: Papo و{label}'**
+  String retWidgetPreview(String label);
+
+  /// Streak line on the Android home-screen widget.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{ابدأ النهارده} =1{يوم واحد} =2{يومين} few{{count} أيام} many{{count} يوم} other{{count} يوم}}'**
+  String widgetStreak(int count);
 }
 
 class _AppLocalizationsDelegate
