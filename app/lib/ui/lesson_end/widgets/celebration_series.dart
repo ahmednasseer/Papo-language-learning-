@@ -1,29 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:papo/data/repositories/progress_repository.dart';
-import 'package:papo/domain/models/exercise.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
-import 'package:papo/ui/core/widgets/german_text.dart';
-import 'package:papo/ui/core/widgets/papo_mascot.dart';
+import 'package:papo/ui/lesson_end/widgets/end_steps.dart';
 
-/// The lesson-end series before the summary («سلسلة احتفال نهاية الدرس»):
-/// short screens, each one real fact about this lesson, every one skipped by
-/// one tap, and «تخطّي» jumps to the summary. Papo's dance is the 1.5 s
-/// [PapoScene.celebrate] and then stops («احتفال قصير»).
+/// The frame of the lesson-end series («سلسلة احتفال نهاية الدرس»): one
+/// [EndStep] at a time under a row of dots and «تخطّي». A tap anywhere moves
+/// on; «تخطّي» and the last tap go to the summary. With «احتفالات قليلة» or
+/// reduced motion the caller skips the series and shows the one still
+/// summary («مدد الحركة»).
 ///
-/// A screen is shown only when its fact happened: the no-mistakes title only
-/// for a perfect lesson. With «احتفالات قليلة» or reduced motion the caller
-/// skips the series and shows the one still summary («مدد الحركة»).
+/// The steps come from `endStepsFor`; this frame knows nothing about them,
+/// so a new step is one entry in that list.
 class CelebrationSeries extends StatefulWidget {
-  const new({
-    required this.result,
-    required this.lesson,
-    required this.onFinished,
-    super.key,
-  });
+  const new({required this.steps, required this.onFinished, super.key});
 
-  final LessonResult result;
-  final Lesson? lesson;
+  final List<EndStep> steps;
   final VoidCallback onFinished;
 
   @override
@@ -33,178 +24,127 @@ class CelebrationSeries extends StatefulWidget {
 class _CelebrationSeriesState extends State<CelebrationSeries> {
   int _page = 0;
 
-  List<Widget Function(BuildContext)> get _pages => [
-    _done,
-    if (widget.result.perfect) _noMistakes,
-    _numbers,
-    if (widget.lesson != null) _canNow,
-  ];
-
   void _next() {
-    if (_page + 1 >= _pages.length) {
+    if (_page + 1 >= widget.steps.length) {
       widget.onFinished();
     } else {
       setState(() => _page++);
     }
   }
 
-  Widget _done(BuildContext context) {
-    final m = context.metrics;
-    final l10n = AppLocalizations.of(context);
-    return _Page(
-      top: PapoMascot(
-        size: m.nodeSizeCurrent * 1.8,
-        mood: PapoMood.celebrate,
-        scene: PapoScene.celebrate,
-      ),
-      title: l10n.doneTitle(widget.result.perfect.toString()),
-      body: widget.lesson?.titleAr,
-    );
-  }
-
-  Widget _noMistakes(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return _Page(title: l10n.endNoMistakesTitle, body: l10n.endNoMistakesBody);
-  }
-
-  Widget _numbers(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final r = widget.result;
-    return _Page(
-      title: l10n.endNumbersTitle,
-      body: l10n.donePendingNote,
-      extra: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: context.metrics.space3,
-        runSpacing: context.metrics.space3,
-        children: [
-          _Stat(value: l10n.doneXp(r.xp), label: 'XP'),
-          if (r.newWords > 0)
-            _Stat(value: '+${r.newWords}', label: l10n.endWordsLabel),
-        ],
-      ),
-    );
-  }
-
-  Widget _canNow(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final lesson = widget.lesson!;
-    final c = context.colors;
-    return _Page(
-      title: l10n.doneCanNow('other'),
-      body: lesson.canDoAr,
-      extra: GermanText(
-        lesson.canDoDe,
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.titleMedium
-            ?.copyWith(color: c.brandDeep),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
+    if (widget.steps.isEmpty) return const SizedBox.shrink();
     final m = context.metrics;
-    final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    return Semantics(
-      button: true,
-      label: l10n.endTapToContinue,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _next,
-        child: Column(
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                onPressed: widget.onFinished,
-                child: Text(l10n.endSkip),
+    final l10n = AppLocalizations.of(context);
+    final step = widget.steps[_page];
+    final ink = step.onBrand ? c.onBrand : c.inkMuted;
+    final page = Theme(
+      // Text on the brand page reads light without each page restyling it.
+      data: step.onBrand
+          ? Theme.of(context).copyWith(
+              textTheme: Theme.of(context).textTheme
+                  .apply(bodyColor: c.onBrand, displayColor: c.onBrand),
+            )
+          : Theme.of(context),
+      child: Builder(builder: step.build),
+    );
+    return AnimatedContainer(
+      duration: context.motion.screen,
+      color: step.onBrand ? c.brand : c.background,
+      child: Semantics(
+        button: true,
+        label: l10n.endTapToContinue,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _next,
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  m.space5,
+                  m.space2,
+                  m.space2,
+                  0,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _Dots(
+                        count: widget.steps.length,
+                        current: _page,
+                        onBrand: step.onBrand,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: widget.onFinished,
+                      style: TextButton.styleFrom(foregroundColor: ink),
+                      child: Text(l10n.endSkip),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: KeyedSubtree(
-                key: ValueKey(_page),
-                child: _pages[_page](context),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: context.motion.screen,
+                  child: KeyedSubtree(
+                    key: ValueKey('end-${step.id}'),
+                    child: page,
+                  ),
+                ),
               ),
-            ),
-            Padding(
-              padding: EdgeInsetsDirectional.all(m.space4),
-              child: Text(
-                l10n.endTapToContinue,
-                style: Theme.of(context).textTheme.bodySmall
-                    ?.copyWith(color: c.inkMuted),
+              Padding(
+                padding: EdgeInsetsDirectional.all(m.space5),
+                child: Text(
+                  l10n.endTapToContinue,
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: ink),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _Page extends StatelessWidget {
-  const new({required this.title, this.top, this.body, this.extra});
+/// Where the learner is in the series: the current dot is a short pill.
+class _Dots extends StatelessWidget {
+  const new({
+    required this.count,
+    required this.current,
+    required this.onBrand,
+  });
 
-  final Widget? top;
-  final String title;
-  final String? body;
-  final Widget? extra;
-
-  @override
-  Widget build(BuildContext context) {
-    final m = context.metrics;
-    final text = Theme.of(context).textTheme;
-    final body = this.body;
-    final top = this.top;
-    final extra = this.extra;
-    return SingleChildScrollView(
-      padding: EdgeInsetsDirectional.all(m.space5),
-      child: Column(
-        children: [
-          if (top != null) ...[top, SizedBox(height: m.space4)],
-          Semantics(
-            header: true,
-            liveRegion: true,
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: text.headlineSmall,
-            ),
-          ),
-          if (body != null) ...[
-            SizedBox(height: m.space2),
-            Text(body, textAlign: TextAlign.center, style: text.bodyLarge),
-          ],
-          if (extra != null) ...[SizedBox(height: m.space4), extra],
-        ],
-      ),
-    );
-  }
-}
-
-class _Stat extends StatelessWidget {
-  const new({required this.value, required this.label});
-
-  final String value;
-  final String label;
+  final int count;
+  final int current;
+  final bool onBrand;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final m = context.metrics;
-    final text = Theme.of(context).textTheme;
-    return Container(
-      padding: EdgeInsetsDirectional.all(m.space4),
-      decoration: BoxDecoration(
-        color: c.brandSoft,
-        borderRadius: BorderRadius.circular(m.space3),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+    final l10n = AppLocalizations.of(context);
+    final on = onBrand ? c.onBrand : c.brand;
+    final off = onBrand ? c.brandRing : c.border;
+    return Semantics(
+      label: l10n.endStepOf(current + 1, count),
+      excludeSemantics: true,
+      child: Row(
         children: [
-          Text(value, style: text.headlineSmall),
-          Text(label, style: text.bodySmall?.copyWith(color: c.inkMuted)),
+          for (var i = 0; i < count; i++)
+            AnimatedContainer(
+              duration: context.motion.select,
+              width: i == current ? m.space5 : m.space2,
+              height: m.space2,
+              margin: EdgeInsetsDirectional.only(end: m.space1),
+              decoration: BoxDecoration(
+                color: i == current ? on : off,
+                borderRadius: BorderRadius.circular(m.radiusPill),
+              ),
+            ),
         ],
       ),
     );
