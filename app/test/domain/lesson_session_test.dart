@@ -126,4 +126,32 @@ void main() {
       expect(StreakPreview.days([DateTime(2026, 11, 25)], today), 1);
     });
   });
+
+  test(
+    'lesson stats are what really happened («سلسلة احتفال نهاية الدرس»)',
+    () {
+      final clean = LessonStats.of(runAllRight(start()));
+      expect(clean.graded, 3, reason: 'speak and match are practice');
+      expect(clean.firstTry, 3);
+      expect(clean.spoken, 1);
+      expect(clean.fixed, 0);
+
+      // Pick image missed twice, then fixed on its second pass.
+      var s = start().acknowledge();
+      s = s.submit(wrongPick).advance().submit(wrongPick).advance();
+      final fixed = LessonStats.of(runAllRight(s));
+      expect(fixed.firstTry, 2);
+      expect(fixed.fixed, 1);
+    },
+  );
+
+  test('the week ends today, oldest first', () {
+    final today = DateTime(2026, 12, 9, 20);
+    final week = StreakPreview.week([
+      DateTime(2026, 12, 9, 8),
+      DateTime(2026, 12, 7, 23),
+      DateTime(2026, 11, 30),
+    ], today);
+    expect(week, [false, false, false, false, true, false, true]);
+  });
 }

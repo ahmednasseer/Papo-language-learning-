@@ -265,7 +265,8 @@ class OutboxEvent extends DataClass implements Insertable<OutboxEvent> {
   final String type;
   final String payloadJson;
 
-  /// Event schema version, so the server can accept old apps («نسخة schema في كل حدث»).
+  /// Event schema version, so the server can accept old apps («نسخة schema في
+  /// كل حدث»).
   final int schemaVersion;
   final DateTime createdAt;
   final String status;
@@ -641,6 +642,60 @@ class $LessonCompletionsTable extends LessonCompletions
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _secondsMeta = const VerificationMeta(
+    'seconds',
+  );
+  @override
+  late final GeneratedColumn<int> seconds = GeneratedColumn<int>(
+    'seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _gradedMeta = const VerificationMeta('graded');
+  @override
+  late final GeneratedColumn<int> graded = GeneratedColumn<int>(
+    'graded',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _firstTryMeta = const VerificationMeta(
+    'firstTry',
+  );
+  @override
+  late final GeneratedColumn<int> firstTry = GeneratedColumn<int>(
+    'first_try',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _spokenMeta = const VerificationMeta('spoken');
+  @override
+  late final GeneratedColumn<int> spoken = GeneratedColumn<int>(
+    'spoken',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _fixedMeta = const VerificationMeta('fixed');
+  @override
+  late final GeneratedColumn<int> fixed = GeneratedColumn<int>(
+    'fixed',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -649,6 +704,11 @@ class $LessonCompletionsTable extends LessonCompletions
     xpPending,
     perfect,
     newWords,
+    seconds,
+    graded,
+    firstTry,
+    spoken,
+    fixed,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -708,6 +768,36 @@ class $LessonCompletionsTable extends LessonCompletions
     } else if (isInserting) {
       context.missing(_newWordsMeta);
     }
+    if (data.containsKey('seconds')) {
+      context.handle(
+        _secondsMeta,
+        seconds.isAcceptableOrUnknown(data['seconds']!, _secondsMeta),
+      );
+    }
+    if (data.containsKey('graded')) {
+      context.handle(
+        _gradedMeta,
+        graded.isAcceptableOrUnknown(data['graded']!, _gradedMeta),
+      );
+    }
+    if (data.containsKey('first_try')) {
+      context.handle(
+        _firstTryMeta,
+        firstTry.isAcceptableOrUnknown(data['first_try']!, _firstTryMeta),
+      );
+    }
+    if (data.containsKey('spoken')) {
+      context.handle(
+        _spokenMeta,
+        spoken.isAcceptableOrUnknown(data['spoken']!, _spokenMeta),
+      );
+    }
+    if (data.containsKey('fixed')) {
+      context.handle(
+        _fixedMeta,
+        fixed.isAcceptableOrUnknown(data['fixed']!, _fixedMeta),
+      );
+    }
     return context;
   }
 
@@ -741,6 +831,26 @@ class $LessonCompletionsTable extends LessonCompletions
         DriftSqlType.int,
         data['${effectivePrefix}new_words'],
       )!,
+      seconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seconds'],
+      )!,
+      graded: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}graded'],
+      )!,
+      firstTry: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}first_try'],
+      )!,
+      spoken: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}spoken'],
+      )!,
+      fixed: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fixed'],
+      )!,
     );
   }
 
@@ -756,10 +866,19 @@ class LessonCompletion extends DataClass
   final String lessonId;
   final DateTime completedAt;
 
-  /// Device-side XP, overwritten by the server's number after sync («رقم السيرفر يكسب»).
+  /// Device-side XP, overwritten by the server's number after sync («رقم
+  /// السيرفر يكسب»).
   final int xpPending;
   final bool perfect;
   final int newWords;
+
+  /// Facts for the lesson-end numbers and title («سلسلة احتفال نهاية الدرس»).
+  /// Added in schema 3; older rows read 0, so their end screen hides them.
+  final int seconds;
+  final int graded;
+  final int firstTry;
+  final int spoken;
+  final int fixed;
   const LessonCompletion({
     required this.id,
     required this.lessonId,
@@ -767,6 +886,11 @@ class LessonCompletion extends DataClass
     required this.xpPending,
     required this.perfect,
     required this.newWords,
+    required this.seconds,
+    required this.graded,
+    required this.firstTry,
+    required this.spoken,
+    required this.fixed,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -777,6 +901,11 @@ class LessonCompletion extends DataClass
     map['xp_pending'] = Variable<int>(xpPending);
     map['perfect'] = Variable<bool>(perfect);
     map['new_words'] = Variable<int>(newWords);
+    map['seconds'] = Variable<int>(seconds);
+    map['graded'] = Variable<int>(graded);
+    map['first_try'] = Variable<int>(firstTry);
+    map['spoken'] = Variable<int>(spoken);
+    map['fixed'] = Variable<int>(fixed);
     return map;
   }
 
@@ -788,6 +917,11 @@ class LessonCompletion extends DataClass
       xpPending: Value(xpPending),
       perfect: Value(perfect),
       newWords: Value(newWords),
+      seconds: Value(seconds),
+      graded: Value(graded),
+      firstTry: Value(firstTry),
+      spoken: Value(spoken),
+      fixed: Value(fixed),
     );
   }
 
@@ -803,6 +937,11 @@ class LessonCompletion extends DataClass
       xpPending: serializer.fromJson<int>(json['xpPending']),
       perfect: serializer.fromJson<bool>(json['perfect']),
       newWords: serializer.fromJson<int>(json['newWords']),
+      seconds: serializer.fromJson<int>(json['seconds']),
+      graded: serializer.fromJson<int>(json['graded']),
+      firstTry: serializer.fromJson<int>(json['firstTry']),
+      spoken: serializer.fromJson<int>(json['spoken']),
+      fixed: serializer.fromJson<int>(json['fixed']),
     );
   }
   @override
@@ -815,6 +954,11 @@ class LessonCompletion extends DataClass
       'xpPending': serializer.toJson<int>(xpPending),
       'perfect': serializer.toJson<bool>(perfect),
       'newWords': serializer.toJson<int>(newWords),
+      'seconds': serializer.toJson<int>(seconds),
+      'graded': serializer.toJson<int>(graded),
+      'firstTry': serializer.toJson<int>(firstTry),
+      'spoken': serializer.toJson<int>(spoken),
+      'fixed': serializer.toJson<int>(fixed),
     };
   }
 
@@ -825,6 +969,11 @@ class LessonCompletion extends DataClass
     int? xpPending,
     bool? perfect,
     int? newWords,
+    int? seconds,
+    int? graded,
+    int? firstTry,
+    int? spoken,
+    int? fixed,
   }) => LessonCompletion(
     id: id ?? this.id,
     lessonId: lessonId ?? this.lessonId,
@@ -832,6 +981,11 @@ class LessonCompletion extends DataClass
     xpPending: xpPending ?? this.xpPending,
     perfect: perfect ?? this.perfect,
     newWords: newWords ?? this.newWords,
+    seconds: seconds ?? this.seconds,
+    graded: graded ?? this.graded,
+    firstTry: firstTry ?? this.firstTry,
+    spoken: spoken ?? this.spoken,
+    fixed: fixed ?? this.fixed,
   );
   LessonCompletion copyWithCompanion(LessonCompletionsCompanion data) {
     return LessonCompletion(
@@ -843,6 +997,11 @@ class LessonCompletion extends DataClass
       xpPending: data.xpPending.present ? data.xpPending.value : this.xpPending,
       perfect: data.perfect.present ? data.perfect.value : this.perfect,
       newWords: data.newWords.present ? data.newWords.value : this.newWords,
+      seconds: data.seconds.present ? data.seconds.value : this.seconds,
+      graded: data.graded.present ? data.graded.value : this.graded,
+      firstTry: data.firstTry.present ? data.firstTry.value : this.firstTry,
+      spoken: data.spoken.present ? data.spoken.value : this.spoken,
+      fixed: data.fixed.present ? data.fixed.value : this.fixed,
     );
   }
 
@@ -854,14 +1013,30 @@ class LessonCompletion extends DataClass
           ..write('completedAt: $completedAt, ')
           ..write('xpPending: $xpPending, ')
           ..write('perfect: $perfect, ')
-          ..write('newWords: $newWords')
+          ..write('newWords: $newWords, ')
+          ..write('seconds: $seconds, ')
+          ..write('graded: $graded, ')
+          ..write('firstTry: $firstTry, ')
+          ..write('spoken: $spoken, ')
+          ..write('fixed: $fixed')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, lessonId, completedAt, xpPending, perfect, newWords);
+  int get hashCode => Object.hash(
+    id,
+    lessonId,
+    completedAt,
+    xpPending,
+    perfect,
+    newWords,
+    seconds,
+    graded,
+    firstTry,
+    spoken,
+    fixed,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -871,7 +1046,12 @@ class LessonCompletion extends DataClass
           other.completedAt == this.completedAt &&
           other.xpPending == this.xpPending &&
           other.perfect == this.perfect &&
-          other.newWords == this.newWords);
+          other.newWords == this.newWords &&
+          other.seconds == this.seconds &&
+          other.graded == this.graded &&
+          other.firstTry == this.firstTry &&
+          other.spoken == this.spoken &&
+          other.fixed == this.fixed);
 }
 
 class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
@@ -881,6 +1061,11 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
   final Value<int> xpPending;
   final Value<bool> perfect;
   final Value<int> newWords;
+  final Value<int> seconds;
+  final Value<int> graded;
+  final Value<int> firstTry;
+  final Value<int> spoken;
+  final Value<int> fixed;
   const LessonCompletionsCompanion({
     this.id = const Value.absent(),
     this.lessonId = const Value.absent(),
@@ -888,6 +1073,11 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
     this.xpPending = const Value.absent(),
     this.perfect = const Value.absent(),
     this.newWords = const Value.absent(),
+    this.seconds = const Value.absent(),
+    this.graded = const Value.absent(),
+    this.firstTry = const Value.absent(),
+    this.spoken = const Value.absent(),
+    this.fixed = const Value.absent(),
   });
   LessonCompletionsCompanion.insert({
     this.id = const Value.absent(),
@@ -896,6 +1086,11 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
     required int xpPending,
     required bool perfect,
     required int newWords,
+    this.seconds = const Value.absent(),
+    this.graded = const Value.absent(),
+    this.firstTry = const Value.absent(),
+    this.spoken = const Value.absent(),
+    this.fixed = const Value.absent(),
   }) : lessonId = Value(lessonId),
        completedAt = Value(completedAt),
        xpPending = Value(xpPending),
@@ -908,6 +1103,11 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
     Expression<int>? xpPending,
     Expression<bool>? perfect,
     Expression<int>? newWords,
+    Expression<int>? seconds,
+    Expression<int>? graded,
+    Expression<int>? firstTry,
+    Expression<int>? spoken,
+    Expression<int>? fixed,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -916,6 +1116,11 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
       if (xpPending != null) 'xp_pending': xpPending,
       if (perfect != null) 'perfect': perfect,
       if (newWords != null) 'new_words': newWords,
+      if (seconds != null) 'seconds': seconds,
+      if (graded != null) 'graded': graded,
+      if (firstTry != null) 'first_try': firstTry,
+      if (spoken != null) 'spoken': spoken,
+      if (fixed != null) 'fixed': fixed,
     });
   }
 
@@ -926,6 +1131,11 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
     Value<int>? xpPending,
     Value<bool>? perfect,
     Value<int>? newWords,
+    Value<int>? seconds,
+    Value<int>? graded,
+    Value<int>? firstTry,
+    Value<int>? spoken,
+    Value<int>? fixed,
   }) {
     return LessonCompletionsCompanion(
       id: id ?? this.id,
@@ -934,6 +1144,11 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
       xpPending: xpPending ?? this.xpPending,
       perfect: perfect ?? this.perfect,
       newWords: newWords ?? this.newWords,
+      seconds: seconds ?? this.seconds,
+      graded: graded ?? this.graded,
+      firstTry: firstTry ?? this.firstTry,
+      spoken: spoken ?? this.spoken,
+      fixed: fixed ?? this.fixed,
     );
   }
 
@@ -958,6 +1173,21 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
     if (newWords.present) {
       map['new_words'] = Variable<int>(newWords.value);
     }
+    if (seconds.present) {
+      map['seconds'] = Variable<int>(seconds.value);
+    }
+    if (graded.present) {
+      map['graded'] = Variable<int>(graded.value);
+    }
+    if (firstTry.present) {
+      map['first_try'] = Variable<int>(firstTry.value);
+    }
+    if (spoken.present) {
+      map['spoken'] = Variable<int>(spoken.value);
+    }
+    if (fixed.present) {
+      map['fixed'] = Variable<int>(fixed.value);
+    }
     return map;
   }
 
@@ -969,7 +1199,12 @@ class LessonCompletionsCompanion extends UpdateCompanion<LessonCompletion> {
           ..write('completedAt: $completedAt, ')
           ..write('xpPending: $xpPending, ')
           ..write('perfect: $perfect, ')
-          ..write('newWords: $newWords')
+          ..write('newWords: $newWords, ')
+          ..write('seconds: $seconds, ')
+          ..write('graded: $graded, ')
+          ..write('firstTry: $firstTry, ')
+          ..write('spoken: $spoken, ')
+          ..write('fixed: $fixed')
           ..write(')'))
         .toString();
   }
@@ -3076,6 +3311,11 @@ typedef $$LessonCompletionsTableCreateCompanionBuilder =
       required int xpPending,
       required bool perfect,
       required int newWords,
+      Value<int> seconds,
+      Value<int> graded,
+      Value<int> firstTry,
+      Value<int> spoken,
+      Value<int> fixed,
     });
 typedef $$LessonCompletionsTableUpdateCompanionBuilder =
     LessonCompletionsCompanion Function({
@@ -3085,6 +3325,11 @@ typedef $$LessonCompletionsTableUpdateCompanionBuilder =
       Value<int> xpPending,
       Value<bool> perfect,
       Value<int> newWords,
+      Value<int> seconds,
+      Value<int> graded,
+      Value<int> firstTry,
+      Value<int> spoken,
+      Value<int> fixed,
     });
 
 class $$LessonCompletionsTableFilterComposer
@@ -3123,6 +3368,31 @@ class $$LessonCompletionsTableFilterComposer
 
   ColumnFilters<int> get newWords => $composableBuilder(
     column: $table.newWords,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seconds => $composableBuilder(
+    column: $table.seconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get graded => $composableBuilder(
+    column: $table.graded,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get firstTry => $composableBuilder(
+    column: $table.firstTry,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get spoken => $composableBuilder(
+    column: $table.spoken,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fixed => $composableBuilder(
+    column: $table.fixed,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3165,6 +3435,31 @@ class $$LessonCompletionsTableOrderingComposer
     column: $table.newWords,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get seconds => $composableBuilder(
+    column: $table.seconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get graded => $composableBuilder(
+    column: $table.graded,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get firstTry => $composableBuilder(
+    column: $table.firstTry,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get spoken => $composableBuilder(
+    column: $table.spoken,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fixed => $composableBuilder(
+    column: $table.fixed,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$LessonCompletionsTableAnnotationComposer
@@ -3195,6 +3490,21 @@ class $$LessonCompletionsTableAnnotationComposer
 
   GeneratedColumn<int> get newWords =>
       $composableBuilder(column: $table.newWords, builder: (column) => column);
+
+  GeneratedColumn<int> get seconds =>
+      $composableBuilder(column: $table.seconds, builder: (column) => column);
+
+  GeneratedColumn<int> get graded =>
+      $composableBuilder(column: $table.graded, builder: (column) => column);
+
+  GeneratedColumn<int> get firstTry =>
+      $composableBuilder(column: $table.firstTry, builder: (column) => column);
+
+  GeneratedColumn<int> get spoken =>
+      $composableBuilder(column: $table.spoken, builder: (column) => column);
+
+  GeneratedColumn<int> get fixed =>
+      $composableBuilder(column: $table.fixed, builder: (column) => column);
 }
 
 class $$LessonCompletionsTableTableManager
@@ -3243,6 +3553,11 @@ class $$LessonCompletionsTableTableManager
                 Value<int> xpPending = const Value.absent(),
                 Value<bool> perfect = const Value.absent(),
                 Value<int> newWords = const Value.absent(),
+                Value<int> seconds = const Value.absent(),
+                Value<int> graded = const Value.absent(),
+                Value<int> firstTry = const Value.absent(),
+                Value<int> spoken = const Value.absent(),
+                Value<int> fixed = const Value.absent(),
               }) => LessonCompletionsCompanion(
                 id: id,
                 lessonId: lessonId,
@@ -3250,6 +3565,11 @@ class $$LessonCompletionsTableTableManager
                 xpPending: xpPending,
                 perfect: perfect,
                 newWords: newWords,
+                seconds: seconds,
+                graded: graded,
+                firstTry: firstTry,
+                spoken: spoken,
+                fixed: fixed,
               ),
           createCompanionCallback:
               ({
@@ -3259,6 +3579,11 @@ class $$LessonCompletionsTableTableManager
                 required int xpPending,
                 required bool perfect,
                 required int newWords,
+                Value<int> seconds = const Value.absent(),
+                Value<int> graded = const Value.absent(),
+                Value<int> firstTry = const Value.absent(),
+                Value<int> spoken = const Value.absent(),
+                Value<int> fixed = const Value.absent(),
               }) => LessonCompletionsCompanion.insert(
                 id: id,
                 lessonId: lessonId,
@@ -3266,6 +3591,11 @@ class $$LessonCompletionsTableTableManager
                 xpPending: xpPending,
                 perfect: perfect,
                 newWords: newWords,
+                seconds: seconds,
+                graded: graded,
+                firstTry: firstTry,
+                spoken: spoken,
+                fixed: fixed,
               ),
           withReferenceMapper: (p0) => p0
               .map(

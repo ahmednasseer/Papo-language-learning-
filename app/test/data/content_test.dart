@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:papo/domain/engine/grader.dart';
 import 'package:papo/data/content/assessment_codec.dart';
 import 'package:papo/data/content/content_codec.dart';
+import 'package:papo/domain/engine/grader.dart';
 import 'package:papo/domain/models/audio_id.dart';
 import 'package:papo/domain/models/content_pack.dart';
 import 'package:papo/domain/models/exercise.dart';
@@ -99,5 +99,13 @@ void main() {
     for (final id in s.stories.first.wordIds) {
       expect(words, contains(id));
     }
+  });
+
+  test('«اسمع ووصّل» is marked in content, plain matching is not', () {
+    MatchPairsExercise match(String id) =>
+        lessonById(id.substring(0, 8)).items.firstWhere((i) => i.id == id)
+            as MatchPairsExercise;
+    expect(match('a1-u1-l3-e6').audioOnly, isTrue);
+    expect(match('a1-u1-l1-e5').audioOnly, isFalse);
   });
 }

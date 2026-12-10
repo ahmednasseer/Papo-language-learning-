@@ -61,12 +61,47 @@ final class LessonResult {
     required this.perfect,
     required this.newWords,
     required this.streakDays,
+    this.seconds = 0,
+    this.graded = 0,
+    this.firstTry = 0,
+    this.spoken = 0,
+    this.fixed = 0,
+    this.firstToday = false,
+    this.totalWords = 0,
+    this.week = const [],
   });
   final String lessonId;
   final int xp;
   final bool perfect;
   final int newWords;
   final int streakDays;
+
+  /// Time in the lesson; 0 when it was not timed (older rows).
+  final int seconds;
+
+  /// Graded exercises and how many were right on the first try: the accuracy
+  /// card («سلسلة احتفال نهاية الدرس»).
+  final int graded;
+  final int firstTry;
+
+  /// Times German was said out loud, and mistakes fixed later in the lesson:
+  /// the earned title.
+  final int spoken;
+  final int fixed;
+
+  /// The first lesson finished today: the streak step shows once a day
+  /// («السلسلة بدرس واحد»).
+  final bool firstToday;
+
+  /// Words of every lesson finished so far, counted once per lesson.
+  final int totalWords;
+
+  /// The last seven days, oldest first, `true` where a lesson was finished.
+  final List<bool> week;
+
+  /// Share of graded exercises right on the first try, 0–100; `null` when
+  /// nothing was graded.
+  int? get accuracy => graded == 0 ? null : (firstTry * 100 / graded).round();
 }
 
 abstract interface class ProgressRepository {
@@ -141,6 +176,11 @@ class LocalProgressRepository implements ProgressRepository {
         final now = _clock.now();
         final lesson = session.lesson;
         final xp = XpPreview.forSession(session);
+        final stats = LessonStats.of(session);
+        final started = session.startedAt;
+        final seconds = started == null
+            ? 0
+            : now.difference(started).inSeconds.clamp(0, 24 * 3600);
         await _db.transaction(() async {
           await _db
               .into(_db.lessonCompletions)
@@ -151,6 +191,11 @@ class LocalProgressRepository implements ProgressRepository {
                   xpPending: xp,
                   perfect: session.isPerfect,
                   newWords: lesson.newWords.length,
+                  seconds: Value(seconds),
+                  graded: Value(stats.graded),
+                  firstTry: Value(stats.firstTry),
+                  spoken: Value(stats.spoken),
+                  fixed: Value(stats.fixed),
                 ),
               );
           await _learner.applyLesson(session, now);
@@ -211,15 +256,27 @@ class LocalProgressRepository implements ProgressRepository {
               ..limit(1))
             .getSingle();
     final all = await _db.select(_db.lessonCompletions).get();
+    final days = all.map((r) => r.completedAt);
+    final wordsByLesson = <String, int>{
+      for (final r in all)
+        if (!r.lessonId.startsWith('review-')) r.lessonId: r.newWords,
+    };
     return LessonResult(
       lessonId: row.lessonId,
       xp: row.xpPending,
       perfect: row.perfect,
       newWords: row.newWords,
-      streakDays: StreakPreview.days(
-        all.map((r) => r.completedAt),
-        _clock.now(),
+      streakDays: StreakPreview.days(days, _clock.now()),
+      seconds: row.seconds,
+      graded: row.graded,
+      firstTry: row.firstTry,
+      spoken: row.spoken,
+      fixed: row.fixed,
+      firstToday: !all.any(
+        (r) => r.id < row.id && _sameDay(r.completedAt, row.completedAt),
       ),
+      totalWords: wordsByLesson.values.fold(0, (a, b) => a + b),
+      week: StreakPreview.week(days, _clock.now()),
     );
   }
 

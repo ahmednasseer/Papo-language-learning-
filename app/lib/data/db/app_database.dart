@@ -46,6 +46,14 @@ class LessonCompletions extends Table {
   IntColumn get xpPending => integer()();
   BoolColumn get perfect => boolean()();
   IntColumn get newWords => integer()();
+
+  /// Facts for the lesson-end numbers and title («سلسلة احتفال نهاية الدرس»).
+  /// Added in schema 3; older rows read 0, so their end screen hides them.
+  IntColumn get seconds => integer().withDefault(const Constant(0))();
+  IntColumn get graded => integer().withDefault(const Constant(0))();
+  IntColumn get firstTry => integer().withDefault(const Constant(0))();
+  IntColumn get spoken => integer().withDefault(const Constant(0))();
+  IntColumn get fixed => integer().withDefault(const Constant(0))();
 }
 
 /// One row per knowledge component: word, grammar card or form feature
@@ -135,7 +143,7 @@ class AppDatabase extends _$AppDatabase {
   });
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -148,6 +156,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(keyValues);
         await m.createTable(mistakes);
         await m.createTable(recordings);
+      }
+      if (from < 3) {
+        final t = lessonCompletions;
+        for (final c in [t.seconds, t.graded, t.firstTry, t.spoken, t.fixed]) {
+          await m.addColumn(t, c);
+        }
       }
     },
     beforeOpen: (details) async {

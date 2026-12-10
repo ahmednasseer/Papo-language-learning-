@@ -283,6 +283,7 @@ abstract final class ContentCodec {
           kcIds: r.stringsOrEmpty('kc'),
           pairs: pairs,
           germanOrder: order,
+          audioOnly: r.boolean('audioOnly'),
         );
       default:
         throw FormatException('unknown item type $type in $id');

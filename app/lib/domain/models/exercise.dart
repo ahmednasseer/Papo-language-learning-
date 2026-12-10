@@ -295,11 +295,17 @@ final class MatchPairsExercise extends Exercise {
     required super.feedback,
     required this.pairs,
     required this.germanOrder,
+    this.audioOnly = false,
     super.kcIds,
     super.rung = LadderRung.recognise,
   });
 
   final List<MatchPair> pairs;
+
+  /// «اسمع ووصّل»: the German side is sound only, so the learner matches what
+  /// they hear («تدريب النطق»: hearing first). Each word shows written the
+  /// moment its pair is matched («المسموع يظهر مكتوب», ADR-0035).
+  final bool audioOnly;
 
   /// Shuffled order of the German column, fixed in content so tests and
   /// screen readers see the same order.

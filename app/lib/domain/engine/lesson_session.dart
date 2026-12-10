@@ -69,7 +69,7 @@ final class AttemptRecord {
 /// - first wrong answer on an exercise → hint, same exercise again («تلميح قبل
 /// الإجابة»);
 /// - second wrong → show answer + reason, and the exercise comes back once at
-///   the end of the lesson ("سؤال غلطت فيه قبل كده"), so the learner retrieves
+///   the end of the lesson («خطأ سابق»), so the learner retrieves
 ///   it again («الاسترجاع من الدماغ»);
 /// - an exercise never comes back more than once, so the lesson always ends.
 final class LessonSession {
@@ -82,10 +82,13 @@ final class LessonSession {
     required this.step,
     required this.attempts,
     this.nearMissed = const {},
+    this.startedAt,
   });
 
-  factory start(Lesson lesson) => LessonSession._(
+  /// [startedAt] feeds the lesson-end time card («سلسلة احتفال نهاية الدرس»).
+  factory start(Lesson lesson, {DateTime? startedAt}) => LessonSession._(
     lesson: lesson,
+    startedAt: startedAt,
     queue: List.unmodifiable(List<int>.generate(lesson.items.length, (i) => i)),
     position: 0,
     hinted: const {},
@@ -104,6 +107,9 @@ final class LessonSession {
 
   /// Exercises that already used their one free «قرّبت» try.
   final Set<String> nearMissed;
+
+  /// When the learner opened the lesson; `null` when nobody timed it.
+  final DateTime? startedAt;
 
   /// Exercises answered right on the first try, one after another, up to now.
   /// Shown as «N صح ورا بعض» («احتفال قصير»: a number, not a show).
@@ -222,6 +228,7 @@ final class LessonSession {
     step: step ?? this.step,
     attempts: attempts ?? this.attempts,
     nearMissed: nearMissed ?? this.nearMissed,
+    startedAt: startedAt,
   );
 }
 
@@ -234,6 +241,65 @@ abstract final class XpPreview {
 
   static int forSession(LessonSession session) =>
       session.isPerfect ? perfectLesson : lesson;
+}
+
+/// What the learner really did in one lesson, for the lesson-end title and
+/// numbers («سلسلة احتفال نهاية الدرس»: every screen says a true fact).
+final class LessonStats {
+  const new({
+    required this.graded,
+    required this.firstTry,
+    required this.spoken,
+    required this.fixed,
+  });
+
+  factory of(LessonSession session) {
+    final byId = {
+      for (final item in session.lesson.items)
+        if (item is Exercise) item.id: item,
+    };
+    final graded = <String>{};
+    final firstTry = <String>{};
+    final wrongOnce = <String>{};
+    final fixed = <String>{};
+    for (final a in session.attempts) {
+      final e = byId[a.exerciseId];
+      if (e == null || Grader.isAlwaysPractice(e)) continue;
+      graded.add(a.exerciseId);
+      if (a.correct && a.attempt == 1) firstTry.add(a.exerciseId);
+      if (!a.correct) wrongOnce.add(a.exerciseId);
+      if (a.correct && wrongOnce.contains(a.exerciseId)) {
+        fixed.add(a.exerciseId);
+      }
+    }
+    var spoken = 0;
+    for (final item in session.lesson.items) {
+      spoken += switch (item) {
+        SpeakExercise() => 1,
+        SayWordsExercise(:final words) => words.length,
+        _ => 0,
+      };
+    }
+    return LessonStats(
+      graded: graded.length,
+      firstTry: firstTry.length,
+      spoken: spoken,
+      fixed: fixed.length,
+    );
+  }
+
+  /// Graded exercises (speaking and matching are practice, not graded).
+  final int graded;
+
+  /// Graded exercises right on the first try: the accuracy card.
+  final int firstTry;
+
+  /// Times the learner said German out loud: speak items and «قول الكلمات»
+  /// words.
+  final int spoken;
+
+  /// Exercises missed once and later answered right («صلّحت N غلطات»).
+  final int fixed;
 }
 
 /// Plain-text form of an answer, as the learner would read it back.
