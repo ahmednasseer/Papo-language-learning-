@@ -15,9 +15,19 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 /// شخصية»); the
 /// email is kept by Firebase, never copied into Papo's own tables.
 final class AuthUser {
-  const new({required this.uid, this.email});
+  const new({required this.uid, this.email, this.displayName});
   final String uid;
   final String? email;
+
+  /// The name Google or Facebook gave, read from Firebase on the device only
+  /// for Papo's greeting; never copied into Papo's tables or sent anywhere.
+  final String? displayName;
+
+  /// The first word of [displayName], or null when there is none.
+  String? get firstName {
+    final parts = (displayName ?? '').trim().split(RegExp(r'\s+'));
+    return parts.first.isEmpty ? null : parts.first;
+  }
 }
 
 /// Sign-in with Firebase Auth (ADR-0007, ADR-0032). No passwords to remember
@@ -75,8 +85,9 @@ class FirebaseAuthService implements AuthService {
 
   fb.FirebaseAuth get _auth => fb.FirebaseAuth.instance;
 
-  static AuthUser? _map(fb.User? u) =>
-      u == null ? null : AuthUser(uid: u.uid, email: u.email);
+  static AuthUser? _map(fb.User? u) => u == null
+      ? null
+      : AuthUser(uid: u.uid, email: u.email, displayName: u.displayName);
 
   @override
   bool get available => true;

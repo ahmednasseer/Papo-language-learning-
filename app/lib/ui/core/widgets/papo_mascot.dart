@@ -75,6 +75,9 @@ enum PapoScene {
 
   new(this.asset);
   final String asset;
+
+  /// Length of the [hug] scene: the welcome-back words wait for it to end.
+  static const Duration hugLength = Duration(milliseconds: 4200);
 }
 
 /// How the mascot is drawn. Tests and "reduce motion" use the still image.
@@ -82,6 +85,13 @@ enum MascotRenderer { rive, still }
 
 final mascotRendererProvider = Provider<MascotRenderer>(
   (ref) => MascotRenderer.rive,
+);
+
+/// Whether one-shot scenes such as [PapoScene.hug] really play, so a screen
+/// can wait for one to end. Follows [mascotRendererProvider]; tests override
+/// it to check the waiting without the Rive runtime.
+final papoScenesPlayProvider = Provider<bool>(
+  (ref) => ref.watch(mascotRendererProvider) == MascotRenderer.rive,
 );
 
 /// Papo, the wolf pup («شخصية Papo»), drawn with Rive («Rive للشخصية وSVGA
