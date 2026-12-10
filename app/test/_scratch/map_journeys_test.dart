@@ -11,6 +11,7 @@ import 'package:papo/app/providers.dart';
 import 'package:papo/core/result.dart';
 import 'package:papo/data/repositories/progress_repository.dart';
 import 'package:papo/domain/engine/lesson_session.dart';
+import 'package:papo/ui/core/widgets/papo_mascot.dart';
 
 import '../../testing/pump_app.dart';
 
@@ -71,6 +72,14 @@ Future<void> _fonts() async {
 Future<void> _phone(WidgetTester t) async {
   t.view.devicePixelRatio = 1.5;
   t.view.physicalSize = const Size(390 * 1.5, 844 * 1.5);
+  // Decode every scene still up front, so no shot catches one still loading.
+  final ctx = t.element(find.byType(MaterialApp));
+  await t.runAsync(() async {
+    for (final s in PapoScene.values) {
+      await precacheImage(AssetImage(s.still), ctx);
+      await precacheImage(AssetImage(s.endStill), ctx);
+    }
+  });
   await t.pumpAndSettle();
 }
 
@@ -131,11 +140,11 @@ void main() {
       ],
     );
     await _phone(t);
-    await tapVisible(t, find.text('افتح الصندوق!'));
-    await _shot(t, 'chest', 'node_ready');
-    await t.pageBack();
+    await revealIn(t, find.text('افتح الصندوق!'));
+    await t.ensureVisible(find.text('افتح الصندوق!'));
     await t.pumpAndSettle();
-    await tapVisible(t, find.text('افتح الصندوق!'));
+    await _shot(t, 'chest', 'node_ready');
+    await t.tap(find.text('افتح الصندوق!'));
     await t.pumpAndSettle();
     await _shot(t, 'chest', 'known_contents');
     await _label(t, 'افتح الصندوق');
