@@ -44,6 +44,14 @@ CONTRAST_PAIRS = [
     ("gem", "card", 3.0),
     ("live", "card", 3.0),
     ("brand", "card", 3.0),
+    # map units (white unit header and node text), the chest sky and the flame night («الخريطة»)
+    ("onBrand", "unit1", 4.5),
+    ("onBrand", "unit2", 4.5),
+    ("onBrand", "unit3", 4.5),
+    ("onBrand", "unit4", 4.5),
+    ("onBrand", "chestSky", 4.5),
+    ("onBrand", "nightSky", 4.5),
+    ("reward", "nightSky", 3.0),  # the big streak number on the flame screen
 ]
 
 

@@ -142,11 +142,11 @@ abstract class AppLocalizations {
   /// **'درس {number}، جاي قريب'**
   String homeNodeSoon(int number);
 
-  /// Chest node, locked.
+  /// Chest node, locked: reward and the lesson that opens it.
   ///
   /// In ar, this message translates to:
-  /// **'صندوق الوحدة: {gems} جوهرة و{freezes} تجميدة. بيتفتح لما تخلص الوحدة'**
-  String homeChest(int gems, int freezes);
+  /// **'صندوق الوحدة: {gems} جوهرة و{freezes} تجميدة. بيتفتح بعد الدرس {at}'**
+  String homeChest(int gems, int freezes, int at);
 
   /// Streak count for screen readers and the lesson-end card.
   ///
@@ -3784,10 +3784,10 @@ abstract class AppLocalizations {
   /// **'صندوق الوحدة اتفتح'**
   String get homeChestClaimed;
 
-  /// Tap on the locked chest («الصندوق محتواه باين»).
+  /// Snack bar on a locked chest.
   ///
   /// In ar, this message translates to:
-  /// **'الصندوق بيتفتح لما تخلّص كل دروس الوحدة، واللي جواه مكتوب فوقه.'**
+  /// **'الصندوق بيتفتح لما تخلّص الدروس اللي قبله، واللي جواه مكتوب فوقه.'**
   String get homeChestLockedHint;
 
   /// Tap on a locked lesson: what to do first («كل حالة مكتوبة»).
@@ -4629,6 +4629,204 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مش دلوقتي'**
   String get exSayWordsLater;
+
+  /// Lesson card on the map: position and length.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدرس {number} من {total} · {minutes} دقايق تقريبًا'**
+  String homeLessonCardMeta(int number, int total, int minutes);
+
+  /// Lesson card start button with the XP it gives.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ · +{xp} XP'**
+  String homeLessonCardStart(int xp);
+
+  /// Lesson card button for a finished lesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيده'**
+  String get homeLessonCardRedo;
+
+  /// Lesson card note for a finished lesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلّصته قبل كده، والمراجعة بتثبّته.'**
+  String get homeLessonCardRedoNote;
+
+  /// Floating button that scrolls the map back to the current lesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجع للدرس الحالي'**
+  String get homeJumpToCurrent;
+
+  /// Trophy node at the end of a unit (screen reader).
+  ///
+  /// In ar, this message translates to:
+  /// **'كأس الوحدة {unit}'**
+  String homeTrophy(int unit);
+
+  /// Snack bar on a locked trophy.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكأس آخر الوحدة: خلّص كل دروسها الأول.'**
+  String get homeTrophyLocked;
+
+  /// Snack bar on a won trophy.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلّصت الوحدة {unit} كلها! راجعها بعد 3 أيام علشان تاج الإتقان.'**
+  String homeTrophyDone(int unit);
+
+  /// Tag on a unit header that opens after another unit.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الوحدة {unit}'**
+  String homeUnitAfter(int unit);
+
+  /// Snack bar on a node of a unit that is not downloaded.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوحدة دي بتنزل أول ما تخلّص اللي قبلها.'**
+  String get homeUnitSoonHint;
+
+  /// Chest screen title.
+  ///
+  /// In ar, this message translates to:
+  /// **'صندوق الوحدة {unit}'**
+  String chestTitle(int unit);
+
+  /// Chest screen, before opening: the list of contents follows.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتكسب:'**
+  String get chestYouWillGet;
+
+  /// Chest screen hint before opening.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على الصندوق علشان تفتحه!'**
+  String get chestTapToOpen;
+
+  /// Chest screen main button.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الصندوق'**
+  String get chestOpen;
+
+  /// Chest screen title after opening.
+  ///
+  /// In ar, this message translates to:
+  /// **'كسبت!'**
+  String get chestWon;
+
+  /// Chest screen button after opening.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجمعهم'**
+  String get chestCollect;
+
+  /// Chest screen when the lessons before it are not done.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيتفتح بعد الدرس {at}. اللي جواه مكتوب من دلوقتي.'**
+  String chestNotReady(int at);
+
+  /// Chest screen for a chest already opened.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتحته قبل كده، واللي كان جواه اتضاف لرصيدك.'**
+  String get chestAlreadyOpened;
+
+  /// Chest screen note: the contents are fixed.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللي جواه مكتوب قبل ما تفتح. اللمعة والحركة بس هي المفاجأة.'**
+  String get chestKnownNote;
+
+  /// Chest screen secondary button.
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجع للخريطة'**
+  String get chestBack;
+
+  /// Label under the gem count on the chest screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'جوهرة'**
+  String get chestGemsUnit;
+
+  /// Label under the freeze count on the chest screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجميد سلسلة'**
+  String get chestFreezeUnit;
+
+  /// Screen-reader label of the chest picture before opening.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصندوق، دوس تفتحه'**
+  String get chestArtLabel;
+
+  /// Flame moment: the swipe hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسحب لفوق علشان تولّع الشعلة!'**
+  String get flameSwipe;
+
+  /// Flame moment: button for people who cannot swipe.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولّع الشعلة'**
+  String get flameLight;
+
+  /// Flame moment title after lighting.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{ولا يوم لسه} =1{يوم واحد في سلسلتك!} =2{يومين في سلسلتك!} few{{count} أيام في سلسلتك!} many{{count} يوم في سلسلتك!} other{{count} يوم في سلسلتك!}}'**
+  String flameDays(int count);
+
+  /// Flame moment body, no threat («سلسلة بتسامح»).
+  ///
+  /// In ar, this message translates to:
+  /// **'درس واحد كل يوم بيكفّي. ولو يوم فاتك، التجميد بيحمي سلسلتك ببلاش.'**
+  String get flameBody;
+
+  /// Flame moment button.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل'**
+  String get flameContinue;
+
+  /// Screen-reader label of one day on the streak week row.
+  ///
+  /// In ar, this message translates to:
+  /// **'{day, select, mon{الاتنين} tue{التلات} wed{الأربع} thu{الخميس} fri{الجمعة} sat{السبت} sun{الحد} other{}}: {done, select, yes{ذاكرت} other{لسه}}'**
+  String weekdayStudied(String day, String done);
+
+  /// Streak screen: this week's row.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع ده'**
+  String get streakWeekTitle;
+
+  /// Streak screen: the next streak goal.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف السلسلة'**
+  String get streakGoalTitle;
+
+  /// Streak screen: progress to the next goal.
+  ///
+  /// In ar, this message translates to:
+  /// **'{days} من {goal} يوم'**
+  String streakGoalProgress(int days, int goal);
+
+  /// Streak screen hero: the best streak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطول سلسلة: {days} يوم'**
+  String streakHeroBest(int days);
 }
 
 class _AppLocalizationsDelegate

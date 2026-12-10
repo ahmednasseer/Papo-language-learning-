@@ -46,8 +46,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String homeChest(int gems, int freezes) {
-    return 'صندوق الوحدة: $gems جوهرة و$freezes تجميدة. بيتفتح لما تخلص الوحدة';
+  String homeChest(int gems, int freezes, int at) {
+    return 'صندوق الوحدة: $gems جوهرة و$freezes تجميدة. بيتفتح بعد الدرس $at';
   }
 
   @override
@@ -2422,7 +2422,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeChestLockedHint =>
-      'الصندوق بيتفتح لما تخلّص كل دروس الوحدة، واللي جواه مكتوب فوقه.';
+      'الصندوق بيتفتح لما تخلّص الدروس اللي قبله، واللي جواه مكتوب فوقه.';
 
   @override
   String get homeNodeLockedHint => 'الدرس ده بيتفتح لما تخلّص اللي قبله.';
@@ -2910,4 +2910,152 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exSayWordsLater => 'مش دلوقتي';
+
+  @override
+  String homeLessonCardMeta(int number, int total, int minutes) {
+    return 'الدرس $number من $total · $minutes دقايق تقريبًا';
+  }
+
+  @override
+  String homeLessonCardStart(int xp) {
+    return 'ابدأ · +$xp XP';
+  }
+
+  @override
+  String get homeLessonCardRedo => 'عيده';
+
+  @override
+  String get homeLessonCardRedoNote => 'خلّصته قبل كده، والمراجعة بتثبّته.';
+
+  @override
+  String get homeJumpToCurrent => 'ارجع للدرس الحالي';
+
+  @override
+  String homeTrophy(int unit) {
+    return 'كأس الوحدة $unit';
+  }
+
+  @override
+  String get homeTrophyLocked => 'الكأس آخر الوحدة: خلّص كل دروسها الأول.';
+
+  @override
+  String homeTrophyDone(int unit) {
+    return 'خلّصت الوحدة $unit كلها! راجعها بعد 3 أيام علشان تاج الإتقان.';
+  }
+
+  @override
+  String homeUnitAfter(int unit) {
+    return 'بعد الوحدة $unit';
+  }
+
+  @override
+  String get homeUnitSoonHint => 'الوحدة دي بتنزل أول ما تخلّص اللي قبلها.';
+
+  @override
+  String chestTitle(int unit) {
+    return 'صندوق الوحدة $unit';
+  }
+
+  @override
+  String get chestYouWillGet => 'هتكسب:';
+
+  @override
+  String get chestTapToOpen => 'اضغط على الصندوق علشان تفتحه!';
+
+  @override
+  String get chestOpen => 'افتح الصندوق';
+
+  @override
+  String get chestWon => 'كسبت!';
+
+  @override
+  String get chestCollect => 'اجمعهم';
+
+  @override
+  String chestNotReady(int at) {
+    return 'بيتفتح بعد الدرس $at. اللي جواه مكتوب من دلوقتي.';
+  }
+
+  @override
+  String get chestAlreadyOpened =>
+      'فتحته قبل كده، واللي كان جواه اتضاف لرصيدك.';
+
+  @override
+  String get chestKnownNote =>
+      'اللي جواه مكتوب قبل ما تفتح. اللمعة والحركة بس هي المفاجأة.';
+
+  @override
+  String get chestBack => 'ارجع للخريطة';
+
+  @override
+  String get chestGemsUnit => 'جوهرة';
+
+  @override
+  String get chestFreezeUnit => 'تجميد سلسلة';
+
+  @override
+  String get chestArtLabel => 'الصندوق، دوس تفتحه';
+
+  @override
+  String get flameSwipe => 'اسحب لفوق علشان تولّع الشعلة!';
+
+  @override
+  String get flameLight => 'ولّع الشعلة';
+
+  @override
+  String flameDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم في سلسلتك!',
+      many: '$count يوم في سلسلتك!',
+      few: '$count أيام في سلسلتك!',
+      two: 'يومين في سلسلتك!',
+      one: 'يوم واحد في سلسلتك!',
+      zero: 'ولا يوم لسه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flameBody =>
+      'درس واحد كل يوم بيكفّي. ولو يوم فاتك، التجميد بيحمي سلسلتك ببلاش.';
+
+  @override
+  String get flameContinue => 'كمّل';
+
+  @override
+  String weekdayStudied(String day, String done) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'mon': 'الاتنين',
+      'tue': 'التلات',
+      'wed': 'الأربع',
+      'thu': 'الخميس',
+      'fri': 'الجمعة',
+      'sat': 'السبت',
+      'sun': 'الحد',
+      'other': '',
+    });
+    String _temp1 = intl.Intl.selectLogic(done, {
+      'yes': 'ذاكرت',
+      'other': 'لسه',
+    });
+    return '$_temp0: $_temp1';
+  }
+
+  @override
+  String get streakWeekTitle => 'الأسبوع ده';
+
+  @override
+  String get streakGoalTitle => 'هدف السلسلة';
+
+  @override
+  String streakGoalProgress(int days, int goal) {
+    return '$days من $goal يوم';
+  }
+
+  @override
+  String streakHeroBest(int days) {
+    return 'أطول سلسلة: $days يوم';
+  }
 }

@@ -42,6 +42,18 @@ class PapoColors extends ThemeExtension<PapoColors> {
     required this.lockedInk,
     required this.lockedEdge,
     required this.scrim,
+    required this.unit1,
+    required this.unit1Edge,
+    required this.unit2,
+    required this.unit2Edge,
+    required this.unit3,
+    required this.unit3Edge,
+    required this.unit4,
+    required this.unit4Edge,
+    required this.chestSky,
+    required this.chestSkyGlow,
+    required this.nightSky,
+    required this.nightSkyGlow,
   });
 
   static const PapoColors light = PapoColors(
@@ -79,6 +91,18 @@ class PapoColors extends ThemeExtension<PapoColors> {
     lockedInk: Color(0xFF5E5A6E),
     lockedEdge: Color(0xFFD3CEDD),
     scrim: Color(0x991E1B2E),
+    unit1: Color(0xFF0F7B5F),
+    unit1Edge: Color(0xFF0B5A45),
+    unit2: Color(0xFF1D4ED8),
+    unit2Edge: Color(0xFF1E3A8A),
+    unit3: Color(0xFF4B3FD8),
+    unit3Edge: Color(0xFF2E2690),
+    unit4: Color(0xFFB4400E),
+    unit4Edge: Color(0xFF7A2A08),
+    chestSky: Color(0xFF1D4ED8),
+    chestSkyGlow: Color(0xFF60A5FA),
+    nightSky: Color(0xFF1E1B2E),
+    nightSkyGlow: Color(0xFF3A3550),
   );
 
   static const PapoColors dark = PapoColors(
@@ -116,6 +140,18 @@ class PapoColors extends ThemeExtension<PapoColors> {
     lockedInk: Color(0xFFBDB8CC),
     lockedEdge: Color(0xFF1A1826),
     scrim: Color(0xB3000000),
+    unit1: Color(0xFF0E7358),
+    unit1Edge: Color(0xFF073B2D),
+    unit2: Color(0xFF2557D6),
+    unit2Edge: Color(0xFF13296B),
+    unit3: Color(0xFF5A4FE0),
+    unit3Edge: Color(0xFF2E2690),
+    unit4: Color(0xFFA93C0C),
+    unit4Edge: Color(0xFF5C2006),
+    chestSky: Color(0xFF1E40AF),
+    chestSkyGlow: Color(0xFF3B82F6),
+    nightSky: Color(0xFF0D0B16),
+    nightSkyGlow: Color(0xFF2A2738),
   );
 
   final Color brand;
@@ -152,6 +188,18 @@ class PapoColors extends ThemeExtension<PapoColors> {
   final Color lockedInk;
   final Color lockedEdge;
   final Color scrim;
+  final Color unit1;
+  final Color unit1Edge;
+  final Color unit2;
+  final Color unit2Edge;
+  final Color unit3;
+  final Color unit3Edge;
+  final Color unit4;
+  final Color unit4Edge;
+  final Color chestSky;
+  final Color chestSkyGlow;
+  final Color nightSky;
+  final Color nightSkyGlow;
 
   @override
   PapoColors copyWith({
@@ -189,6 +237,18 @@ class PapoColors extends ThemeExtension<PapoColors> {
     Color? lockedInk,
     Color? lockedEdge,
     Color? scrim,
+    Color? unit1,
+    Color? unit1Edge,
+    Color? unit2,
+    Color? unit2Edge,
+    Color? unit3,
+    Color? unit3Edge,
+    Color? unit4,
+    Color? unit4Edge,
+    Color? chestSky,
+    Color? chestSkyGlow,
+    Color? nightSky,
+    Color? nightSkyGlow,
   }) => PapoColors(
     brand: brand ?? this.brand,
     brandPressed: brandPressed ?? this.brandPressed,
@@ -224,6 +284,18 @@ class PapoColors extends ThemeExtension<PapoColors> {
     lockedInk: lockedInk ?? this.lockedInk,
     lockedEdge: lockedEdge ?? this.lockedEdge,
     scrim: scrim ?? this.scrim,
+    unit1: unit1 ?? this.unit1,
+    unit1Edge: unit1Edge ?? this.unit1Edge,
+    unit2: unit2 ?? this.unit2,
+    unit2Edge: unit2Edge ?? this.unit2Edge,
+    unit3: unit3 ?? this.unit3,
+    unit3Edge: unit3Edge ?? this.unit3Edge,
+    unit4: unit4 ?? this.unit4,
+    unit4Edge: unit4Edge ?? this.unit4Edge,
+    chestSky: chestSky ?? this.chestSky,
+    chestSkyGlow: chestSkyGlow ?? this.chestSkyGlow,
+    nightSky: nightSky ?? this.nightSky,
+    nightSkyGlow: nightSkyGlow ?? this.nightSkyGlow,
   );
 
   @override
@@ -265,6 +337,18 @@ class PapoColors extends ThemeExtension<PapoColors> {
       lockedInk: l(lockedInk, other.lockedInk),
       lockedEdge: l(lockedEdge, other.lockedEdge),
       scrim: l(scrim, other.scrim),
+      unit1: l(unit1, other.unit1),
+      unit1Edge: l(unit1Edge, other.unit1Edge),
+      unit2: l(unit2, other.unit2),
+      unit2Edge: l(unit2Edge, other.unit2Edge),
+      unit3: l(unit3, other.unit3),
+      unit3Edge: l(unit3Edge, other.unit3Edge),
+      unit4: l(unit4, other.unit4),
+      unit4Edge: l(unit4Edge, other.unit4Edge),
+      chestSky: l(chestSky, other.chestSky),
+      chestSkyGlow: l(chestSkyGlow, other.chestSkyGlow),
+      nightSky: l(nightSky, other.nightSky),
+      nightSkyGlow: l(nightSkyGlow, other.nightSkyGlow),
     );
   }
 }

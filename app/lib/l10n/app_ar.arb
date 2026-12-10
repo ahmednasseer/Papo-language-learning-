@@ -76,9 +76,9 @@
       }
     }
   },
-  "homeChest": "صندوق الوحدة: {gems} جوهرة و{freezes} تجميدة. بيتفتح لما تخلص الوحدة",
+  "homeChest": "صندوق الوحدة: {gems} جوهرة و{freezes} تجميدة. بيتفتح بعد الدرس {at}",
   "@homeChest": {
-    "description": "Chest node, locked.",
+    "description": "Chest node, locked: reward and the lesson that opens it.",
     "placeholders": {
       "gems": {
         "type": "int",
@@ -87,6 +87,10 @@
       "freezes": {
         "type": "int",
         "description": "freezes"
+      },
+      "at": {
+        "type": "int",
+        "description": "at"
       }
     }
   },
@@ -3456,9 +3460,9 @@
   "@homeChestClaimed": {
     "description": "Screen reader label of the claimed chest."
   },
-  "homeChestLockedHint": "الصندوق بيتفتح لما تخلّص كل دروس الوحدة، واللي جواه مكتوب فوقه.",
+  "homeChestLockedHint": "الصندوق بيتفتح لما تخلّص الدروس اللي قبله، واللي جواه مكتوب فوقه.",
   "@homeChestLockedHint": {
-    "description": "Tap on the locked chest («الصندوق محتواه باين»)."
+    "description": "Snack bar on a locked chest."
   },
   "homeNodeLockedHint": "الدرس ده بيتفتح لما تخلّص اللي قبله.",
   "@homeNodeLockedHint": {
@@ -4169,5 +4173,219 @@
   "exSayWordsLater": "مش دلوقتي",
   "@exSayWordsLater": {
     "description": "Move this word card to the end of the stack."
+  },
+  "homeLessonCardMeta": "الدرس {number} من {total} · {minutes} دقايق تقريبًا",
+  "@homeLessonCardMeta": {
+    "description": "Lesson card on the map: position and length.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "number"
+      },
+      "total": {
+        "type": "int",
+        "description": "total"
+      },
+      "minutes": {
+        "type": "int",
+        "description": "minutes"
+      }
+    }
+  },
+  "homeLessonCardStart": "ابدأ · +{xp} XP",
+  "@homeLessonCardStart": {
+    "description": "Lesson card start button with the XP it gives.",
+    "placeholders": {
+      "xp": {
+        "type": "int",
+        "description": "xp"
+      }
+    }
+  },
+  "homeLessonCardRedo": "عيده",
+  "@homeLessonCardRedo": {
+    "description": "Lesson card button for a finished lesson."
+  },
+  "homeLessonCardRedoNote": "خلّصته قبل كده، والمراجعة بتثبّته.",
+  "@homeLessonCardRedoNote": {
+    "description": "Lesson card note for a finished lesson."
+  },
+  "homeJumpToCurrent": "ارجع للدرس الحالي",
+  "@homeJumpToCurrent": {
+    "description": "Floating button that scrolls the map back to the current lesson."
+  },
+  "homeTrophy": "كأس الوحدة {unit}",
+  "@homeTrophy": {
+    "description": "Trophy node at the end of a unit (screen reader).",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "homeTrophyLocked": "الكأس آخر الوحدة: خلّص كل دروسها الأول.",
+  "@homeTrophyLocked": {
+    "description": "Snack bar on a locked trophy."
+  },
+  "homeTrophyDone": "خلّصت الوحدة {unit} كلها! راجعها بعد 3 أيام علشان تاج الإتقان.",
+  "@homeTrophyDone": {
+    "description": "Snack bar on a won trophy.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "homeUnitAfter": "بعد الوحدة {unit}",
+  "@homeUnitAfter": {
+    "description": "Tag on a unit header that opens after another unit.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "homeUnitSoonHint": "الوحدة دي بتنزل أول ما تخلّص اللي قبلها.",
+  "@homeUnitSoonHint": {
+    "description": "Snack bar on a node of a unit that is not downloaded."
+  },
+  "chestTitle": "صندوق الوحدة {unit}",
+  "@chestTitle": {
+    "description": "Chest screen title.",
+    "placeholders": {
+      "unit": {
+        "type": "int",
+        "description": "unit"
+      }
+    }
+  },
+  "chestYouWillGet": "هتكسب:",
+  "@chestYouWillGet": {
+    "description": "Chest screen, before opening: the list of contents follows."
+  },
+  "chestTapToOpen": "اضغط على الصندوق علشان تفتحه!",
+  "@chestTapToOpen": {
+    "description": "Chest screen hint before opening."
+  },
+  "chestOpen": "افتح الصندوق",
+  "@chestOpen": {
+    "description": "Chest screen main button."
+  },
+  "chestWon": "كسبت!",
+  "@chestWon": {
+    "description": "Chest screen title after opening."
+  },
+  "chestCollect": "اجمعهم",
+  "@chestCollect": {
+    "description": "Chest screen button after opening."
+  },
+  "chestNotReady": "بيتفتح بعد الدرس {at}. اللي جواه مكتوب من دلوقتي.",
+  "@chestNotReady": {
+    "description": "Chest screen when the lessons before it are not done.",
+    "placeholders": {
+      "at": {
+        "type": "int",
+        "description": "at"
+      }
+    }
+  },
+  "chestAlreadyOpened": "فتحته قبل كده، واللي كان جواه اتضاف لرصيدك.",
+  "@chestAlreadyOpened": {
+    "description": "Chest screen for a chest already opened."
+  },
+  "chestKnownNote": "اللي جواه مكتوب قبل ما تفتح. اللمعة والحركة بس هي المفاجأة.",
+  "@chestKnownNote": {
+    "description": "Chest screen note: the contents are fixed."
+  },
+  "chestBack": "ارجع للخريطة",
+  "@chestBack": {
+    "description": "Chest screen secondary button."
+  },
+  "chestGemsUnit": "جوهرة",
+  "@chestGemsUnit": {
+    "description": "Label under the gem count on the chest screen."
+  },
+  "chestFreezeUnit": "تجميد سلسلة",
+  "@chestFreezeUnit": {
+    "description": "Label under the freeze count on the chest screen."
+  },
+  "chestArtLabel": "الصندوق، دوس تفتحه",
+  "@chestArtLabel": {
+    "description": "Screen-reader label of the chest picture before opening."
+  },
+  "flameSwipe": "اسحب لفوق علشان تولّع الشعلة!",
+  "@flameSwipe": {
+    "description": "Flame moment: the swipe hint."
+  },
+  "flameLight": "ولّع الشعلة",
+  "@flameLight": {
+    "description": "Flame moment: button for people who cannot swipe."
+  },
+  "flameDays": "{count, plural, =0{ولا يوم لسه} =1{يوم واحد في سلسلتك!} =2{يومين في سلسلتك!} few{{count} أيام في سلسلتك!} many{{count} يوم في سلسلتك!} other{{count} يوم في سلسلتك!}}",
+  "@flameDays": {
+    "description": "Flame moment title after lighting.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "flameBody": "درس واحد كل يوم بيكفّي. ولو يوم فاتك، التجميد بيحمي سلسلتك ببلاش.",
+  "@flameBody": {
+    "description": "Flame moment body, no threat («سلسلة بتسامح»)."
+  },
+  "flameContinue": "كمّل",
+  "@flameContinue": {
+    "description": "Flame moment button."
+  },
+  "weekdayStudied": "{day, select, mon{الاتنين} tue{التلات} wed{الأربع} thu{الخميس} fri{الجمعة} sat{السبت} sun{الحد} other{}}: {done, select, yes{ذاكرت} other{لسه}}",
+  "@weekdayStudied": {
+    "description": "Screen-reader label of one day on the streak week row.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "day"
+      },
+      "done": {
+        "type": "String",
+        "description": "done"
+      }
+    }
+  },
+  "streakWeekTitle": "الأسبوع ده",
+  "@streakWeekTitle": {
+    "description": "Streak screen: this week's row."
+  },
+  "streakGoalTitle": "هدف السلسلة",
+  "@streakGoalTitle": {
+    "description": "Streak screen: the next streak goal."
+  },
+  "streakGoalProgress": "{days} من {goal} يوم",
+  "@streakGoalProgress": {
+    "description": "Streak screen: progress to the next goal.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days"
+      },
+      "goal": {
+        "type": "int",
+        "description": "goal"
+      }
+    }
+  },
+  "streakHeroBest": "أطول سلسلة: {days} يوم",
+  "@streakHeroBest": {
+    "description": "Streak screen hero: the best streak.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days"
+      }
+    }
   }
 }

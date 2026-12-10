@@ -60,7 +60,13 @@ enum PapoMood {
 /// Each file has artboard `Papo` and state machine `Main`.
 ///
 /// [core] loops idle/talk/listen through the bool inputs `talking` and
-/// `listening`; the others play once and hold their last frame.
+/// `listening`; [hug], [peek] and [celebrate] play once and hold their last
+/// frame. [chest] and [flame] wait in a loop until the bool input `go`
+/// ([PapoMascot.play]) turns on, play their moment, then loop a calm end pose
+/// («مفيش وقفة ميتة»). [bird] is the map's small friend, always looping.
+///
+/// [still] is the picture for reduced motion and a failed load before `go`;
+/// [endStill] after it («بديل تقليل الحركة», «صورة Papo الثابتة شفافة»).
 enum PapoScene {
   core('assets/rive/papo_core.riv'),
 
@@ -71,10 +77,42 @@ enum PapoScene {
   peek('assets/rive/papo_peek.riv'),
 
   /// Lesson-end celebration, 1.5 s and done («احتفال قصير»).
-  celebrate('assets/rive/papo_celebrate.riv');
+  celebrate('assets/rive/papo_celebrate.riv'),
 
-  new(this.asset);
+  /// The unit chest: it bobs, then opens with light and the promised gems
+  /// (2.5 s), then Papo stays proud («الصندوق محتواه باين»).
+  chest(
+    'assets/rive/papo_chest.riv',
+    still: 'assets/images/papo_chest_closed.png',
+    endStill: 'assets/images/papo_chest.png',
+  ),
+
+  /// The streak flame: a dark flame with an ember, then it lights and Papo
+  /// hugs it (2.6 s), then the hug breathes.
+  flame(
+    'assets/rive/papo_flame.riv',
+    still: 'assets/images/papo_flame_dark.png',
+    endStill: 'assets/images/papo_flame.png',
+  ),
+
+  /// A sparrow beside the map path: pecks, hops, blinks (4.4 s loop).
+  bird(
+    'assets/rive/papo_bird.riv',
+    still: 'assets/images/papo_bird.png',
+    endStill: 'assets/images/papo_bird.png',
+  );
+
+  new(
+    this.asset, {
+    this.still = 'assets/images/papo.png',
+    this.endStill = 'assets/images/papo.png',
+  });
   final String asset;
+  final String still;
+  final String endStill;
+
+  /// Scenes that wait for [PapoMascot.play].
+  bool get waits => this == chest || this == flame;
 }
 
 /// How the mascot is drawn. Tests and "reduce motion" use the still image.
@@ -97,9 +135,13 @@ class PapoMascot extends ConsumerStatefulWidget {
     this.talking = false,
     this.listening = false,
     this.scene,
+    this.play = false,
     this.semanticLabel,
     super.key,
   });
+
+  /// For [PapoScene.chest] and [PapoScene.flame]: start the moment.
+  final bool play;
 
   final double size;
   final PapoMood mood;
@@ -152,6 +194,11 @@ class _PapoMascotState extends ConsumerState<PapoMascot> {
       sm.boolean('listening')?.value =
           widget.listening || widget.mood == PapoMood.listen;
     }
+    if (sm != null && _scene.waits) {
+      // Same: the moment's `go` input is a state-machine bool.
+      // ignore: deprecated_member_use
+      sm.boolean('go')?.value = widget.play;
+    }
   }
 
   @override
@@ -159,7 +206,8 @@ class _PapoMascotState extends ConsumerState<PapoMascot> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.mood != widget.mood ||
         oldWidget.talking != widget.talking ||
-        oldWidget.listening != widget.listening) {
+        oldWidget.listening != widget.listening ||
+        oldWidget.play != widget.play) {
       _push();
     }
   }
@@ -171,7 +219,7 @@ class _PapoMascotState extends ConsumerState<PapoMascot> {
   }
 
   Widget _still() => Image.asset(
-    'assets/images/papo.png',
+    _scene.waits && widget.play ? _scene.endStill : _scene.still,
     width: widget.size,
     height: widget.size * 1.1,
     fit: BoxFit.contain,
@@ -183,6 +231,7 @@ class _PapoMascotState extends ConsumerState<PapoMascot> {
   Widget _reducedStill() => widget.scene == null
       ? _still()
       : TweenAnimationBuilder<double>(
+          key: ValueKey(widget.play),
           tween: Tween(begin: 0, end: 1),
           duration: const Duration(milliseconds: 150),
           builder: (context, t, child) => Opacity(opacity: t, child: child),

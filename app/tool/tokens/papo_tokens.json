@@ -35,7 +35,10 @@
       "locked": "#E9E6EF",
       "lockedInk": "#5E5A6E",
       "lockedEdge": "#D3CEDD",
-      "scrim": "#991E1B2E"
+      "scrim": "#991E1B2E",
+      "unit1": "#0F7B5F", "unit1Edge": "#0B5A45", "unit2": "#1D4ED8", "unit2Edge": "#1E3A8A",
+      "unit3": "#4B3FD8", "unit3Edge": "#2E2690", "unit4": "#B4400E", "unit4Edge": "#7A2A08",
+      "chestSky": "#1D4ED8", "chestSkyGlow": "#60A5FA", "nightSky": "#1E1B2E", "nightSkyGlow": "#3A3550"
     },
     "dark": {
       "brand": "#6459EC",
@@ -71,7 +74,10 @@
       "locked": "#2A2738",
       "lockedInk": "#BDB8CC",
       "lockedEdge": "#1A1826",
-      "scrim": "#B3000000"
+      "scrim": "#B3000000",
+      "unit1": "#0E7358", "unit1Edge": "#073B2D", "unit2": "#2557D6", "unit2Edge": "#13296B",
+      "unit3": "#5A4FE0", "unit3Edge": "#2E2690", "unit4": "#A93C0C", "unit4Edge": "#5C2006",
+      "chestSky": "#1E40AF", "chestSkyGlow": "#3B82F6", "nightSky": "#0D0B16", "nightSkyGlow": "#2A2738"
     }
   },
   "space": { "s1": 4, "s2": 8, "s3": 12, "s4": 16, "s5": 24, "s6": 32, "s7": 48 },
