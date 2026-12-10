@@ -10,6 +10,7 @@ import 'package:papo/ui/goethe/mock_exam_screen.dart';
 import 'package:papo/ui/goethe/placement_screen.dart';
 import 'package:papo/ui/grammar/my_grammar_screen.dart';
 import 'package:papo/ui/grammar/unit_guide_screen.dart';
+import 'package:papo/ui/home/chest_screen.dart';
 import 'package:papo/ui/home/home_screen.dart';
 import 'package:papo/ui/lesson/lesson_screen.dart';
 import 'package:papo/ui/lesson_end/lesson_end_screen.dart';
@@ -108,6 +109,12 @@ GoRouter buildRouter({
               LessonEndScreen(lessonId: state.pathParameters['lessonId']!),
         ),
       ],
+    ),
+    // «باب واحد لكل صفحة»: the chest on the map is the only door.
+    GoRoute(
+      path: '/chest/:packId',
+      builder: (_, state) =>
+          ChestScreen(packId: state.pathParameters['packId']!),
     ),
     GoRoute(
       path: '/guide/:packId',

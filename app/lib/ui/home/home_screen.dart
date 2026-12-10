@@ -13,14 +13,18 @@ import 'package:papo/ui/core/widgets/papo_icon.dart';
 import 'package:papo/ui/core/widgets/papo_kit.dart';
 import 'package:papo/ui/core/widgets/papo_mascot.dart';
 import 'package:papo/ui/core/widgets/state_message.dart';
+import 'package:papo/ui/home/chest_screen.dart';
 import 'package:papo/ui/home/home_view_model.dart';
-import 'package:papo/ui/home/widgets/chest_sheet.dart';
-import 'package:papo/ui/home/widgets/path_node.dart';
+import 'package:papo/ui/home/widgets/path_rewards.dart';
 import 'package:papo/ui/home/widgets/stats_bar.dart';
+import 'package:papo/ui/home/widgets/unit_map.dart';
+import 'package:papo/ui/home/widgets/unit_path.dart';
 import 'package:papo/ui/home/widgets/welcome_back_shown.dart';
 
-/// Tab 1, home (P2): counters, unit card, lesson path, grammar card, next
-/// unit. One main action: the current lesson («إجراء رئيسي واحد»).
+/// Tab 1, home (P2, design A-Map): counters, then the map of units, each in
+/// its own colour with a sticky header, the chest in the middle and the
+/// trophy at the end. One main action: the current lesson («إجراء رئيسي
+/// واحد»).
 class HomeScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -58,93 +62,124 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _HomeBody extends ConsumerWidget {
+class _HomeBody extends ConsumerStatefulWidget {
   const new({required this.state});
 
   final HomeUiState state;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final m = context.metrics;
+  ConsumerState<_HomeBody> createState() => _HomeBodyState();
+}
+
+/// The map: one section per unit (design A-Map), the current unit with its
+/// progress line and grammar card.
+class _HomeBodyState extends ConsumerState<_HomeBody> {
+  final GlobalKey _currentKey = GlobalKey();
+
+  /// The lesson whose card is open, as (unit, lesson number).
+  (int, int)? _open;
+
+  void _hint(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+
+  void _onNode(HomeUnit unit, HomeNode node) {
     final l10n = AppLocalizations.of(context);
-    final pack = state.pack;
-    final grammarId = pack.grammarLessonId;
-    final claimed = ref.watch(chestClaimedProvider(pack.packId)).value ?? false;
-    final chest = !state.chestOpen
-        ? ChestState.locked
-        : claimed
+    switch (node.status) {
+      case NodeStatus.current || NodeStatus.done:
+        final key = (unit.number, node.number);
+        setState(() => _open = _open == key ? null : key);
+      case NodeStatus.soon:
+        _hint(
+          unit.packId == null ? l10n.homeUnitSoonHint : l10n.homeNodeSoonHint,
+        );
+      case NodeStatus.locked:
+        _hint(l10n.homeNodeLockedHint);
+    }
+  }
+
+  void _onChest(HomeUnit unit, ChestState chest) {
+    if (chest == ChestState.locked || unit.packId == null) {
+      _hint(AppLocalizations.of(context).homeChestLockedHint);
+    } else {
+      unawaited(context.push('/chest/${unit.packId}'));
+    }
+  }
+
+  UnitSection _section(HomeUnit unit) {
+    final state = widget.state;
+    final id = unit.packId;
+    final claimed =
+        id != null && (ref.watch(chestClaimedProvider(id)).value ?? false);
+    final chest = claimed
         ? ChestState.claimed
-        : ChestState.ready;
+        : unit.chestReady
+        ? ChestState.ready
+        : ChestState.locked;
+    final l10n = AppLocalizations.of(context);
+    final current =
+        unit.status == UnitStatus.current || (unit.packId == state.pack.packId);
+    return UnitSection(
+      unit: unit,
+      top: current ? _ProgressLine(state: state) : null,
+      body: Column(
+        children: [
+          UnitPath(
+            unit: unit,
+            chest: chest,
+            xp: state.lessonXp,
+            currentKey: current ? _currentKey : null,
+            openNode: _open?.$1 == unit.number ? _open?.$2 : null,
+            papoMood: state.todayMinutes > 0 ? PapoMood.happy : PapoMood.wave,
+            actions: UnitPathActions(
+              onNode: (n) => _onNode(unit, n),
+              onStart: (n) {
+                setState(() => _open = null);
+                if (n.lessonId case final id?) {
+                  unawaited(context.push('/lesson/$id'));
+                }
+              },
+              onChest: () => _onChest(unit, chest),
+              onTrophy: () => _hint(
+                unit.done
+                    ? l10n.homeTrophyDone(unit.number)
+                    : l10n.homeTrophyLocked,
+              ),
+            ),
+          ),
+          if (current) ..._grammar(state),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _grammar(HomeUiState state) {
+    final pack = state.pack;
+    final id = pack.grammarLessonId;
+    final lesson = id == null ? null : pack.lessons[id];
+    if (id == null || lesson == null) return const [];
+    return [
+      _GrammarCard(
+        title: lesson.titleDe,
+        minutes: lesson.minutes,
+        done: state.grammarDone,
+        onTap: () => context.push('/lesson/$id'),
+      ),
+      SizedBox(height: context.metrics.space4),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
     return Column(
       children: [
         StatsBar(progress: state.progress),
         Expanded(
-          child: ListView(
-            padding: EdgeInsetsDirectional.fromSTEB(
-              m.space4,
-              m.space4,
-              m.space4,
-              m.space6,
-            ),
-            children: [
-              _UnitCard(state: state),
-              SizedBox(height: m.space4),
-              LessonPath(
-                nodes: state.nodes,
-                onStart: (node) {
-                  if (node.lessonId case final id?) {
-                    unawaited(context.push('/lesson/$id'));
-                  }
-                },
-                onLocked: (node) => ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        node.status == NodeStatus.soon
-                            ? l10n.homeNodeSoonHint
-                            : l10n.homeNodeLockedHint,
-                      ),
-                    ),
-                  ),
-                mascot: PapoMascot(
-                  size: m.nodeSizeCurrent * 1.15,
-                  mood: state.todayMinutes > 0 ? PapoMood.happy : PapoMood.wave,
-                ),
-                chest: ChestNode(
-                  state: chest,
-                  gems: pack.chest.gems,
-                  freezes: pack.chest.freezes,
-                  done: state.lessonsDone,
-                  total: state.nodes.length,
-                  onOpen: () => chest == ChestState.locked
-                      ? ScaffoldMessenger.of(context)
-                            .showSnackBar(
-                              SnackBar(content: Text(l10n.homeChestLockedHint)),
-                            )
-                            .closed
-                            .ignore()
-                      : unawaited(showChestSheet(context)),
-                ),
-              ),
-              SizedBox(height: m.space4),
-              if (grammarId != null && pack.lessons[grammarId] != null)
-                _GrammarCard(
-                  title: pack.lessons[grammarId]!.titleDe,
-                  minutes: pack.lessons[grammarId]!.minutes,
-                  done: state.grammarDone,
-                  onTap: () => context.push('/lesson/$grammarId'),
-                ),
-              if (pack.next case final next?) ...[
-                SizedBox(height: m.space4),
-                _NextUnitCard(
-                  label: l10n.homeUnitLabel(next.unit, pack.level),
-                  titleAr: next.titleAr,
-                  titleDe: next.titleDe,
-                  open: state.chestOpen,
-                ),
-              ],
-            ],
+          child: UnitMap(
+            currentKey: _currentKey,
+            sections: [for (final u in state.units) _section(u)],
+            onGuide: (u) => context.push('/guide/${u.packId}'),
           ),
         ),
       ],
@@ -152,7 +187,10 @@ class _HomeBody extends ConsumerWidget {
   }
 }
 
-class _UnitCard extends StatelessWidget {
+/// The current unit's honest progress: share of A1 and today's minutes
+/// against the learner's own goal («محطات قريبة باينة», «بداية ونهاية
+/// حلوة»).
+class _ProgressLine extends StatelessWidget {
   const new({required this.state});
 
   final HomeUiState state;
@@ -162,84 +200,19 @@ class _UnitCard extends StatelessWidget {
     final c = context.colors;
     final m = context.metrics;
     final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    final pack = state.pack;
-    final done = state.lessonsDone;
     final percent = state.levelPercent;
+    final level = state.pack.level;
     final levelLine = percent < 1
-        ? l10n.homeLevelUnderOne(pack.level)
-        : l10n.homeLevelPercent(percent.floor(), pack.level);
-    final todayLine = l10n.homeTodayMinutes(
-      state.todayMinutes,
-      state.goalMinutes,
-    );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.brand,
-        // Design: 18 corners, compact lines, the guide button centred.
-        borderRadius: BorderRadius.circular(m.radiusCard),
-        boxShadow: [
-          BoxShadow(color: c.brandDeep, offset: Offset(0, m.cardEdge)),
-        ],
-      ),
-      child: Padding(
-        padding: EdgeInsetsDirectional.all(m.space4),
-        child: Row(
-          children: [
-            Expanded(
-              child: Semantics(
-                container: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${l10n.homeUnitLabel(pack.unit, pack.level)} · '
-                      '${l10n.homeLessonsDone(done, state.nodes.length)}',
-                      style: text.labelMedium?.copyWith(color: c.onBrand),
-                    ),
-                    Text(
-                      pack.titleAr,
-                      style: text.titleLarge?.copyWith(
-                        color: c.onBrand,
-                        height: 1.3,
-                      ),
-                    ),
-                    GermanText(
-                      pack.titleDe,
-                      style: text.bodyMedium?.copyWith(
-                        color: c.onBrand,
-                        height: 1.3,
-                      ),
-                    ),
-                    SizedBox(height: m.space1),
-                    Text(
-                      '$levelLine · $todayLine',
-                      style: text.labelMedium?.copyWith(
-                        color: c.onBrand,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(width: m.space2),
-            IconButton(
-              onPressed: () => context.push('/guide/${pack.packId}'),
-              tooltip: l10n.homeGuide(pack.unit),
-              style: IconButton.styleFrom(
-                // Design: a 52 rounded square, not a circle.
-                fixedSize: Size.square(m.minTouch + m.space1),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(m.radiusSmall),
-                ),
-                side: BorderSide(color: c.brandRing, width: 2),
-                foregroundColor: c.onBrand,
-              ),
-              icon: const PapoIcon(PapoIcons.book),
-            ),
-          ],
-        ),
+        ? l10n.homeLevelUnderOne(level)
+        : l10n.homeLevelPercent(percent.floor(), level);
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(m.space4, m.space1, m.space4, 0),
+      child: Text(
+        '$levelLine · '
+        '${l10n.homeTodayMinutes(state.todayMinutes, state.goalMinutes)}',
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.labelMedium
+            ?.copyWith(color: c.inkMuted),
       ),
     );
   }
@@ -290,10 +263,10 @@ class _GrammarCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: m.space1,
                     children: [
                       Text(l10n.homeGrammarLabel, style: text.titleMedium),
-                      SizedBox(width: m.space1),
                       GermanText(title, style: text.titleMedium),
                     ],
                   ),
@@ -305,60 +278,6 @@ class _GrammarCard extends StatelessWidget {
               ),
             ),
             if (done) PapoIcon(PapoIcons.checkCircle, color: c.correctAccent),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _NextUnitCard extends StatelessWidget {
-  const new({
-    required this.label,
-    required this.titleAr,
-    required this.titleDe,
-    required this.open,
-  });
-
-  final String label;
-  final String titleAr;
-  final String titleDe;
-  final bool open;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    return PapoCard(
-      color: c.locked,
-      borderColor: c.lockedEdge,
-      child: Semantics(
-        container: true,
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    label,
-                    style: text.labelMedium?.copyWith(color: c.lockedInk),
-                  ),
-                  Text(titleAr, style: text.titleMedium),
-                  GermanText(
-                    titleDe,
-                    style: text.bodySmall?.copyWith(color: c.lockedInk),
-                  ),
-                ],
-              ),
-            ),
-            PapoTag(
-              label: open ? l10n.homeNextOpen : l10n.homeNextLocked,
-              background: open ? c.correctSurface : c.card,
-              foreground: open ? c.correctInk : c.lockedInk,
-              icon: open ? PapoIcons.lockOpen : PapoIcons.lock,
-            ),
           ],
         ),
       ),

@@ -1,86 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/haptics.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/papo_icon.dart';
-import 'package:papo/ui/core/widgets/svga/svga_view.dart';
 import 'package:papo/ui/home/home_view_model.dart';
-
-/// The lesson path (P2-Learn): round 3D nodes close together on a calm
-/// S-curve (no trail between them, as in the design), Papo beside the first
-/// bend, and the unit chest at the end. One main action, the current lesson
-/// («إجراء رئيسي واحد»). Status is colour, icon and the screen-reader label
-/// together, never colour alone («أدوار الألوان»). Every node is 72dp or
-/// more («حجم اللمس 48»).
-class LessonPath extends StatelessWidget {
-  const new({
-    required this.nodes,
-    required this.chest,
-    required this.onStart,
-    required this.onLocked,
-    this.mascot,
-    super.key,
-  });
-
-  final List<HomeNode> nodes;
-
-  /// The unit chest, last on the path.
-  final Widget chest;
-  final ValueChanged<HomeNode> onStart;
-  final ValueChanged<HomeNode> onLocked;
-
-  /// Papo, standing beside the first bend (Rive, «Rive للشخصية وSVGA
-  /// للأيقونات»).
-  final Widget? mascot;
-
-  /// Where item [i] sits, as a fraction of the free half width toward the
-  /// end side. From the design (0, 56, 84, 56, 0 px on a 360 screen), then
-  /// the curve swings to the other side for longer units.
-  static double bend(int i) => 0.66 * math.sin(math.pi * i / 4);
-
-  @override
-  Widget build(BuildContext context) {
-    final m = context.metrics;
-    final count = nodes.length + 1; // + chest
-    final rows = <Widget>[];
-    for (var i = 0; i < count; i++) {
-      // Design: 14px between items; each node already reserves its 6dp edge
-      // below it, so 8 more makes the 14.
-      if (i > 0) rows.add(SizedBox(height: m.space2));
-      final item = i < nodes.length
-          ? PathNode(
-              node: nodes[i],
-              onStart: () => onStart(nodes[i]),
-              onLocked: () => onLocked(nodes[i]),
-            )
-          : chest;
-      final aligned = Align(
-        alignment: AlignmentDirectional(bend(i), 0),
-        child: item,
-      );
-      rows.add(
-        i == 2 && mascot != null
-            ? Stack(
-                alignment: Alignment.center,
-                children: [
-                  aligned,
-                  Align(
-                    alignment: const AlignmentDirectional(-0.92, 0),
-                    child: ExcludeSemantics(child: mascot),
-                  ),
-                ],
-              )
-            : aligned,
-      );
-    }
-    return Padding(
-      padding: EdgeInsetsDirectional.symmetric(vertical: m.space2),
-      child: Column(children: rows),
-    );
-  }
-}
 
 /// One lesson on the path: a raised round button that presses down under the
 /// finger in 80ms («مدد الحركة»: touch 50–100ms), with a selection tick
@@ -90,10 +13,22 @@ class PathNode extends StatefulWidget {
     required this.node,
     required this.onStart,
     this.onLocked,
+    this.face,
+    this.edge,
+    this.showBubble = true,
     super.key,
   });
 
   final HomeNode node;
+
+  /// The unit's colour for done and current lessons («الخريطة»: a colour
+  /// per unit); the brand purple when `null`.
+  final Color? face;
+  final Color? edge;
+
+  /// The «ابدأ» bubble above the current lesson; hidden while its lesson card
+  /// is open.
+  final bool showBubble;
   final VoidCallback? onStart;
 
   /// A locked lesson says what to do first instead of doing nothing.
@@ -118,14 +53,16 @@ class _PathNodeState extends State<PathNode> {
     final tappable =
         node.status == NodeStatus.current || node.status == NodeStatus.done;
 
+    final unitFace = widget.face ?? c.brand;
+    final unitEdge = widget.edge ?? c.brandDeep;
     final (
       Color face,
       Color edge,
       Color ink,
       PapoIconData icon,
     ) = switch (node.status) {
-      NodeStatus.done => (c.brand, c.brandDeep, c.onBrand, PapoIcons.check),
-      NodeStatus.current => (c.brand, c.brandDeep, c.onBrand, PapoIcons.star),
+      NodeStatus.done => (unitFace, unitEdge, c.onBrand, PapoIcons.check),
+      NodeStatus.current => (unitFace, unitEdge, c.onBrand, PapoIcons.star),
       NodeStatus.locked => (
         c.locked,
         c.lockedEdge,
@@ -165,10 +102,13 @@ class _PathNodeState extends State<PathNode> {
               width: size + 20,
               height: size + 20,
               decoration: BoxDecoration(
-                color: c.brandRing,
+                color: unitFace.withValues(alpha: .3),
                 shape: BoxShape.circle,
                 boxShadow: [
-                  BoxShadow(color: c.brandRing, offset: Offset(0, m.nodeEdge)),
+                  BoxShadow(
+                    color: unitFace.withValues(alpha: .3),
+                    offset: Offset(0, m.nodeEdge),
+                  ),
                 ],
               ),
             ),
@@ -233,7 +173,7 @@ class _PathNodeState extends State<PathNode> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (current) ...[
+            if (current && widget.showBubble) ...[
               PathBubble(text: l10n.homeNodeStart),
               SizedBox(height: m.space1),
             ],
@@ -330,112 +270,4 @@ class _TailPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TailPainter old) => old.fill != fill || old.line != line;
-}
-
-/// Where the unit chest stands.
-enum ChestState { locked, ready, claimed }
-
-/// The unit chest at the end of the path: one more round step, like the
-/// design (the unit's progress lives in the unit card, «محطات قريبة باينة»).
-/// Its reward is fixed and always written above it, never random
-/// («ممنوع العشوائية», «الصندوق محتواه باين»). Ready: the lid wiggles once
-/// and sparkles (SVGA, «Rive للشخصية وSVGA للأيقونات»).
-class ChestNode extends StatelessWidget {
-  const new({
-    required this.state,
-    required this.gems,
-    required this.freezes,
-    required this.done,
-    required this.total,
-    required this.onOpen,
-    super.key,
-  });
-
-  final ChestState state;
-  final int gems;
-  final int freezes;
-
-  /// Lessons done out of [total] in this unit.
-  final int done;
-  final int total;
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final m = context.metrics;
-    final l10n = AppLocalizations.of(context);
-    final ready = state == ChestState.ready;
-    // Design: the chest is one more step on the path, the same round 3D
-    // node as a lesson (84 when it is the next thing to do, else 72).
-    final size = ready ? m.nodeSizeCurrent : m.nodeSize;
-    final chestSize = size * 0.6;
-
-    final art = switch (state) {
-      ChestState.ready => SvgaIcon(
-        'chest_ready',
-        fallback: PapoIcons.chest,
-        size: chestSize,
-      ),
-      ChestState.claimed => PapoIcon(PapoIcons.chestOpen, size: chestSize),
-      ChestState.locked => PapoIcon(PapoIcons.chest, size: chestSize),
-    };
-
-    // Locked: soft orange with a soft edge; ready: full orange; claimed:
-    // faded and flat, like the design.
-    final node = Opacity(
-      opacity: state == ChestState.claimed ? 0.6 : 1,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: ready ? c.reward : c.rewardSoft,
-          shape: BoxShape.circle,
-          boxShadow: [
-            if (state != ChestState.claimed)
-              BoxShadow(
-                color: ready ? c.rewardEdge : c.rewardSoftEdge,
-                offset: Offset(0, m.nodeEdge),
-              ),
-          ],
-        ),
-        alignment: Alignment.center,
-        child: art,
-      ),
-    );
-
-    final label = switch (state) {
-      ChestState.ready => l10n.homeChestReady(gems, freezes),
-      ChestState.claimed => l10n.homeChestClaimed,
-      ChestState.locked => l10n.homeChest(gems, freezes),
-    };
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          PapoHaptics.select();
-          onOpen();
-        },
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            PathBubble(
-              text: switch (state) {
-                ChestState.ready => l10n.homeChestOpenNow,
-                ChestState.claimed => l10n.homeChestClaimed,
-                ChestState.locked => l10n.homeChestReward(gems, freezes),
-              },
-              reward: ready,
-            ),
-            SizedBox(height: m.space1),
-            node,
-            SizedBox(height: m.nodeEdge),
-          ],
-        ),
-      ),
-    );
-  }
 }

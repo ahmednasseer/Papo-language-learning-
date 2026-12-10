@@ -4,9 +4,12 @@ import 'package:papo/core/app_failure.dart';
 import 'package:papo/core/result.dart';
 import 'package:papo/data/repositories/progress_repository.dart';
 import 'package:papo/data/repositories/settings_repository.dart';
+import 'package:papo/domain/engine/lesson_session.dart';
 import 'package:papo/domain/models/content_pack.dart';
 
 enum NodeStatus { done, current, locked, soon }
+
+enum UnitStatus { done, current, locked }
 
 final class HomeNode {
   const new({
@@ -14,11 +17,57 @@ final class HomeNode {
     required this.status,
     required this.lessonId,
     required this.titleAr,
+    this.minutes = 0,
   });
   final int number;
   final NodeStatus status;
   final String? lessonId;
   final String titleAr;
+
+  /// About how long the lesson takes, for the lesson card on the map.
+  final int minutes;
+}
+
+/// One unit on the map («الخريطة»): its own colour, its lessons, the chest in
+/// the middle and the trophy at the end. A unit that is not downloaded yet
+/// ([packId] `null`) shows its title and waiting nodes, never a dead end
+/// («مفيش مسار مقطوع»).
+final class HomeUnit {
+  const new({
+    required this.number,
+    required this.level,
+    required this.titleAr,
+    required this.titleDe,
+    required this.status,
+    required this.nodes,
+    this.packId,
+    this.chest,
+  });
+
+  final int number;
+  final String level;
+  final String titleAr;
+  final String titleDe;
+  final UnitStatus status;
+  final List<HomeNode> nodes;
+  final String? packId;
+
+  /// Fixed and written before it opens («الصندوق محتواه باين»); `null` for a
+  /// unit that is not downloaded.
+  final ChestReward? chest;
+
+  /// The chest stands after this many lessons: the middle of the unit.
+  int get chestAt => (nodes.length / 2).ceil();
+
+  /// The lessons before the chest are done: it opens by learning, never by
+  /// buying («الجواهر من التعلم أو المتجر»).
+  bool get chestReady =>
+      packId != null &&
+      nodes.take(chestAt).every((n) => n.status == NodeStatus.done);
+
+  int get lessonsDone => nodes.where((n) => n.status == NodeStatus.done).length;
+
+  bool get done => status == UnitStatus.done;
 }
 
 final class HomeUiState {
@@ -31,6 +80,7 @@ final class HomeUiState {
     required this.todayMinutes,
     required this.goalMinutes,
     required this.levelPercent,
+    this.units = const [],
     this.welcomeBack = false,
   });
 
@@ -56,6 +106,9 @@ final class HomeUiState {
   final ProgressSnapshot progress;
   final List<HomeNode> nodes;
 
+  /// Every unit on the map, in order, the current one included.
+  final List<HomeUnit> units;
+
   /// All lessons of the unit are done: the fixed chest reward is ready.
   final bool chestOpen;
   final bool grammarDone;
@@ -70,6 +123,9 @@ final class HomeUiState {
   final double levelPercent;
 
   int get lessonsDone => nodes.where((n) => n.status == NodeStatus.done).length;
+
+  /// XP a new lesson gives, written on its card before it starts.
+  int get lessonXp => XpPreview.lesson;
 }
 
 final class HomeLoadError implements Exception {
@@ -106,6 +162,84 @@ class HomeViewModel extends AsyncNotifier<HomeUiState> {
     await future;
   }
 
+  /// The map: units before the current one are done, the current one carries
+  /// [currentNodes], later downloaded units wait, and the next unit that is
+  /// not downloaded yet closes the map with waiting nodes.
+  static List<HomeUnit> units(
+    List<ContentPack> packs,
+    ContentPack current,
+    List<HomeNode> currentNodes,
+    ProgressSnapshot snap,
+  ) {
+    final at = packs.indexOf(current);
+    final out = <HomeUnit>[];
+    for (final (i, p) in packs.indexed) {
+      final status = i < at
+          ? UnitStatus.done
+          : i == at
+          ? (currentNodes.every((n) => n.status == NodeStatus.done)
+                ? UnitStatus.done
+                : UnitStatus.current)
+          : UnitStatus.locked;
+      out.add(
+        HomeUnit(
+          number: p.unit,
+          level: p.level,
+          titleAr: p.titleAr,
+          titleDe: p.titleDe,
+          status: status,
+          packId: p.packId,
+          chest: p.chest,
+          nodes: i == at ? currentNodes : _nodesOf(p, snap, done: i < at),
+        ),
+      );
+    }
+    final next = packs.last.next;
+    if (next != null && packs.every((p) => p.unit != next.unit)) {
+      out.add(
+        HomeUnit(
+          number: next.unit,
+          level: packs.last.level,
+          titleAr: next.titleAr,
+          titleDe: next.titleDe,
+          status: UnitStatus.locked,
+          nodes: [
+            for (var n = 1; n <= soonNodes; n++)
+              HomeNode(
+                number: n,
+                status: NodeStatus.soon,
+                lessonId: null,
+                titleAr: '',
+              ),
+          ],
+        ),
+      );
+    }
+    return out;
+  }
+
+  /// How many waiting nodes a not-downloaded unit shows.
+  static const int soonNodes = 4;
+
+  static List<HomeNode> _nodesOf(
+    ContentPack p,
+    ProgressSnapshot snap, {
+    required bool done,
+  }) => [
+    for (final (i, id) in p.path.indexed)
+      HomeNode(
+        number: i + 1,
+        status: p.lessons[id] == null
+            ? NodeStatus.soon
+            : done || snap.completedLessonIds.contains(id)
+            ? NodeStatus.done
+            : NodeStatus.locked,
+        lessonId: p.lessons[id] == null ? null : id,
+        titleAr: p.lessons[id]?.titleAr ?? '',
+        minutes: p.lessons[id]?.minutes ?? 0,
+      ),
+  ];
+
   /// Finished lessons are done, the first unfinished lesson is current,
   /// the rest wait. Lessons not in the pack yet say "جاي قريب".
   static HomeUiState buildState(
@@ -140,6 +274,7 @@ class HomeViewModel extends AsyncNotifier<HomeUiState> {
           status: status,
           lessonId: lesson == null ? null : id,
           titleAr: lesson?.titleAr ?? '',
+          minutes: lesson?.minutes ?? 0,
         ),
       );
     }
@@ -153,6 +288,7 @@ class HomeViewModel extends AsyncNotifier<HomeUiState> {
     );
     return HomeUiState(
       pack: pack,
+      units: List.unmodifiable(units(packs, pack, nodes, snap)),
       progress: snap,
       nodes: List.unmodifiable(nodes),
       chestOpen: nodes.every((n) => n.status == NodeStatus.done),
