@@ -15,6 +15,7 @@ import 'package:papo/ui/lesson/lesson_view_model.dart';
 import 'package:papo/ui/lesson/widgets/choice_view.dart';
 import 'package:papo/ui/lesson/widgets/combo_burst.dart';
 import 'package:papo/ui/lesson/widgets/feedback_panel.dart';
+import 'package:papo/ui/lesson/widgets/fixed_peek.dart';
 import 'package:papo/ui/lesson/widgets/lesson_top_bar.dart';
 import 'package:papo/ui/lesson/widgets/listen_type_view.dart';
 import 'package:papo/ui/lesson/widgets/match_view.dart';
@@ -103,6 +104,12 @@ class _LessonBody extends ConsumerWidget {
     final step = session.step;
     final current = session.current;
     final exercise = session.currentExercise;
+    final calm =
+        (ref.watch(settingsControllerProvider).value?.fewerCelebrations ??
+            false) ||
+        context.motion.reduced;
+    // A miss fixed on its second pass («بعد الغلط نسأل تاني»).
+    final fixed = !calm && step is ShowingCorrect && session.isRetry;
     final footer = switch (current) {
       ListenExamplesStep() => _Footer(
         child: PapoButton(label: l10n.lessonGotIt, onPressed: vm.acknowledge),
@@ -127,14 +134,11 @@ class _LessonBody extends ConsumerWidget {
         key: ValueKey('fb-${session.position}-$step'),
         step: step,
         practice: exercise != null && Grader.isAlwaysPractice(exercise),
+        peek: !fixed,
         onNext: vm.next,
       ),
     };
 
-    final calm =
-        (ref.watch(settingsControllerProvider).value?.fewerCelebrations ??
-            false) ||
-        context.motion.reduced;
     final burst =
         !calm &&
         step is ShowingCorrect &&
@@ -149,12 +153,22 @@ class _LessonBody extends ConsumerWidget {
           onClose: () => _confirmLeave(context, session),
         ),
         Expanded(
-          child: SingleChildScrollView(
-            padding: EdgeInsetsDirectional.all(m.space4),
-            child: KeyedSubtree(
-              key: ValueKey('item-${session.position}'),
-              child: _ItemView(lessonId: lessonId, state: state),
-            ),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: SingleChildScrollView(
+                  padding: EdgeInsetsDirectional.all(m.space4),
+                  child: KeyedSubtree(
+                    key: ValueKey('item-${session.position}'),
+                    child: _ItemView(lessonId: lessonId, state: state),
+                  ),
+                ),
+              ),
+              if (fixed)
+                Positioned.fill(
+                  child: FixedPeek(key: ValueKey('fixed-${session.position}')),
+                ),
+            ],
           ),
         ),
         AnimatedSwitcher(

@@ -98,7 +98,10 @@ class LessonViewModel extends AsyncNotifier<LessonUiState> {
           };
     final micOk = await ref.read(recorderServiceProvider).hasPermission();
     final s = LessonUiState(
-      session: LessonSession.start(lesson),
+      session: LessonSession.start(
+        lesson,
+        startedAt: ref.read(clockProvider).now(),
+      ),
       draft: const Draft(),
       mic: micOk ? MicStep.ready : MicStep.ask,
     );
@@ -248,6 +251,10 @@ class LessonViewModel extends AsyncNotifier<LessonUiState> {
     if (arIndex != null && d.matched.contains(arIndex)) return;
     if (deIndex != null && d.matched.contains(deIndex)) return;
     _select();
+    // «اسمع ووصّل»: a sound tile speaks on every tap; that is the question.
+    if (ex.audioOnly && deIndex != null) {
+      unawaited(play(ex.pairs[deIndex].audioId));
+    }
     final a = arIndex ?? d.selectedAr;
     final b = deIndex ?? d.selectedDe;
     if (a == null || b == null) {
@@ -260,7 +267,10 @@ class LessonViewModel extends AsyncNotifier<LessonUiState> {
     }
     if (a == b) {
       final matched = {...d.matched, a};
-      unawaited(play(ex.pairs[a].audioId));
+      // A sound tile was just heard; say the word again only for text tiles.
+      if (!ex.audioOnly || deIndex == null) {
+        unawaited(play(ex.pairs[a].audioId));
+      }
       _emit(
         s.copyWith(
           draft: d.copyWith(

@@ -35,15 +35,7 @@ class SignInScreen extends StatelessWidget {
         child: Center(
           child: SingleChildScrollView(
             padding: EdgeInsetsDirectional.all(m.space5),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                PapoMascot(size: m.nodeSizeCurrent * 1.4),
-                SizedBox(height: m.space4),
-                const _SignInPanel(returning: false, inSheet: false),
-              ],
-            ),
+            child: const _SignInPanel(returning: false, inSheet: false),
           ),
         ),
       ),
@@ -125,6 +117,10 @@ class _SignInPanelState extends ConsumerState<_SignInPanel> {
           style: text.bodyMedium?.copyWith(color: c.inkMuted),
         ),
         SizedBox(height: m.space4),
+        // Papo stands right over the buttons, so the account feels like
+        // keeping a friend's notes, not a form («Papo صاحبك مش أداة»).
+        _PapoOverButtons(big: !widget.inSheet),
+        SizedBox(height: m.space3),
         if (!auth.available)
           PapoCard(
             color: c.brandSoft,
@@ -168,6 +164,46 @@ class _SignInPanelState extends ConsumerState<_SignInPanel> {
             child: Text(l.signInLater),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Papo with one line in a bubble, just above the sign-in buttons.
+class _PapoOverButtons extends StatelessWidget {
+  const new({required this.big});
+
+  final bool big;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final m = context.metrics;
+    final l = AppLocalizations.of(context);
+    final size = m.nodeSizeCurrent * (big ? 1.5 : 1.1);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        PapoMascot(size: size, mood: PapoMood.happy),
+        SizedBox(width: m.space2),
+        Expanded(
+          child: Container(
+            margin: EdgeInsetsDirectional.only(bottom: size * 0.35),
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: m.space3,
+              vertical: m.space2,
+            ),
+            decoration: BoxDecoration(
+              color: c.card,
+              border: Border.all(color: c.border, width: 2),
+              borderRadius: BorderRadius.circular(m.radiusSmall),
+            ),
+            child: Text(
+              l.signInPapoLine,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+          ),
+        ),
       ],
     );
   }

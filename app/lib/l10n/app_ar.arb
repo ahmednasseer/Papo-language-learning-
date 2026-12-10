@@ -143,7 +143,7 @@
       }
     }
   },
-  "lessonRetryBadge": "سؤال غلطت فيه قبل كده",
+  "lessonRetryBadge": "خطأ سابق",
   "@lessonRetryBadge": {
     "description": "Badge on an exercise that comes back at the end."
   },
@@ -4169,5 +4169,206 @@
   "exSayWordsLater": "مش دلوقتي",
   "@exSayWordsLater": {
     "description": "Move this word card to the end of the stack."
+  },
+  "endLessonOf": "الدرس {number} من {count}",
+  "@endLessonOf": {
+    "description": "Under «خلصت الدرس!»: where this lesson sits in its unit.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "number"
+      },
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "endDoneTitle": "خلصت الدرس!",
+  "@endDoneTitle": {
+    "description": "First lesson-end screen, Papo celebrates.",
+    "x-register": "voice"
+  },
+  "endTitleEyebrow": "لقبك النهارده",
+  "@endTitleEyebrow": {
+    "description": "Small line above the earned title.",
+    "x-register": "voice"
+  },
+  "endTitleSpeaking": "نجم الكلام",
+  "@endTitleSpeaking": {
+    "description": "Earned title: said German out loud 3 times or more.",
+    "x-register": "voice"
+  },
+  "endTitleSpeakingBody": "{count, plural, =1{قلت ألماني بصوتك مرة.} =2{قلت ألماني بصوتك مرتين.} few{قلت ألماني بصوتك {count} مرات.} many{قلت ألماني بصوتك {count} مرة.} other{قلت ألماني بصوتك {count} مرة.}}",
+  "@endTitleSpeakingBody": {
+    "description": "Body under «نجم الكلام».",
+    "x-register": "voice",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "endTitleFixed": "{count, plural, =1{صلّحت غلطة} =2{صلّحت غلطتين} few{صلّحت {count} غلطات} many{صلّحت {count} غلطة} other{صلّحت {count} غلطة}}",
+  "@endTitleFixed": {
+    "description": "Earned title: mistakes answered right later in the lesson.",
+    "x-register": "voice",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "endTitleFixedBody": "غلطت ورجعت جاوبت صح، وده اللي بيثبّت المعلومة.",
+  "@endTitleFixedBody": {
+    "description": "Body under the fixed-mistakes title.",
+    "x-register": "voice"
+  },
+  "endStatTime": "الوقت",
+  "@endStatTime": {
+    "description": "Lesson-end stat card label: time in the lesson."
+  },
+  "endStatAccuracy": "الدقة",
+  "@endStatAccuracy": {
+    "description": "Lesson-end stat card label: right on the first try."
+  },
+  "endStatXp": "XP",
+  "@endStatXp": {
+    "description": "Lesson-end stat card label: XP earned."
+  },
+  "endStatsLabel": "الوقت {time}، الدقة {accuracy}، {xp}",
+  "@endStatsLabel": {
+    "description": "Screen-reader summary of the three stat cards.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "description": "time"
+      },
+      "accuracy": {
+        "type": "String",
+        "description": "accuracy"
+      },
+      "xp": {
+        "type": "String",
+        "description": "xp"
+      }
+    }
+  },
+  "endCanNowTitle": "بقيت تقدر",
+  "@endCanNowTitle": {
+    "description": "Title of the «بقيت تقدر» lesson-end screen.",
+    "x-register": "voice"
+  },
+  "endTotalWords": "كلماتك كلها",
+  "@endTotalWords": {
+    "description": "Label: every word learned so far."
+  },
+  "endWordsCount": "{count} كلمة",
+  "@endWordsCount": {
+    "description": "Number of words, after «كلماتك كلها».",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "endPathA1": "طريقك لـ A1",
+  "@endPathA1": {
+    "description": "Label of the A1 progress bar."
+  },
+  "endStreakDays": "{count, plural, =1{أول يوم في سلسلتك!} =2{يومين ورا بعض!} few{{count} أيام ورا بعض!} many{{count} يوم ورا بعض!} other{{count} يوم ورا بعض!}}",
+  "@endStreakDays": {
+    "description": "Streak step title.",
+    "x-register": "voice",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "endStreakBody": "درس واحد في اليوم بيكمّل السلسلة.",
+  "@endStreakBody": {
+    "description": "Streak step body («السلسلة بدرس واحد»).",
+    "x-register": "voice"
+  },
+  "endWeekLabel": "الأيام السبعة اللي فاتت: {done} من 7 فيهم درس",
+  "@endWeekLabel": {
+    "description": "Screen-reader label of the week dots.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "done"
+      }
+    }
+  },
+  "endLeagueRank": "إنت في المركز {rank} في {tier}",
+  "@endLeagueRank": {
+    "description": "League card on the last lesson-end screen.",
+    "x-register": "voice",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "description": "rank"
+      },
+      "tier": {
+        "type": "String",
+        "description": "tier"
+      }
+    }
+  },
+  "endLeagueSafe": "صعود بس، ومفيش نزول",
+  "@endLeagueSafe": {
+    "description": "Under the league card («دوري آمن»)."
+  },
+  "endNextTitle": "الجاي؟",
+  "@endNextTitle": {
+    "description": "Heading over Papo AI and live cards.",
+    "x-register": "voice"
+  },
+  "endToMap": "على الخريطة",
+  "@endToMap": {
+    "description": "Main button of the last lesson-end screen."
+  },
+  "endStepOf": "شاشة {number} من {count}",
+  "@endStepOf": {
+    "description": "Screen-reader label of the series dots.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "number"
+      },
+      "count": {
+        "type": "int",
+        "description": "count"
+      }
+    }
+  },
+  "lessonFixedPeek": "صلّحتها!",
+  "@lessonFixedPeek": {
+    "description": "Papo peeks up when a missed question is answered right.",
+    "x-register": "voice"
+  },
+  "exMatchAudioTitle": "اسمع ووصّل كل صوت بمعناه",
+  "@exMatchAudioTitle": {
+    "description": "Instruction of audio-only matching (base layer)."
+  },
+  "exMatchPlay": "اسمع الكلمة {number}",
+  "@exMatchPlay": {
+    "description": "Screen-reader label of an audio tile.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "description": "number"
+      }
+    }
+  },
+  "signInPapoLine": "احفظ تقدمك وكمّل من أي موبايل.",
+  "@signInPapoLine": {
+    "description": "Papo line above the sign-in buttons.",
+    "x-register": "voice"
   }
 }

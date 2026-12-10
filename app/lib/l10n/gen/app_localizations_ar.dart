@@ -97,7 +97,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get lessonRetryBadge => 'سؤال غلطت فيه قبل كده';
+  String get lessonRetryBadge => 'خطأ سابق';
 
   @override
   String get exPickImageTitle => 'اختر الصورة الصحيحة';
@@ -2910,4 +2910,133 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exSayWordsLater => 'مش دلوقتي';
+
+  @override
+  String endLessonOf(int number, int count) {
+    return 'الدرس $number من $count';
+  }
+
+  @override
+  String get endDoneTitle => 'خلصت الدرس!';
+
+  @override
+  String get endTitleEyebrow => 'لقبك النهارده';
+
+  @override
+  String get endTitleSpeaking => 'نجم الكلام';
+
+  @override
+  String endTitleSpeakingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قلت ألماني بصوتك $count مرة.',
+      many: 'قلت ألماني بصوتك $count مرة.',
+      few: 'قلت ألماني بصوتك $count مرات.',
+      two: 'قلت ألماني بصوتك مرتين.',
+      one: 'قلت ألماني بصوتك مرة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String endTitleFixed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'صلّحت $count غلطة',
+      many: 'صلّحت $count غلطة',
+      few: 'صلّحت $count غلطات',
+      two: 'صلّحت غلطتين',
+      one: 'صلّحت غلطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get endTitleFixedBody =>
+      'غلطت ورجعت جاوبت صح، وده اللي بيثبّت المعلومة.';
+
+  @override
+  String get endStatTime => 'الوقت';
+
+  @override
+  String get endStatAccuracy => 'الدقة';
+
+  @override
+  String get endStatXp => 'XP';
+
+  @override
+  String endStatsLabel(String time, String accuracy, String xp) {
+    return 'الوقت $time، الدقة $accuracy، $xp';
+  }
+
+  @override
+  String get endCanNowTitle => 'بقيت تقدر';
+
+  @override
+  String get endTotalWords => 'كلماتك كلها';
+
+  @override
+  String endWordsCount(int count) {
+    return '$count كلمة';
+  }
+
+  @override
+  String get endPathA1 => 'طريقك لـ A1';
+
+  @override
+  String endStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم ورا بعض!',
+      many: '$count يوم ورا بعض!',
+      few: '$count أيام ورا بعض!',
+      two: 'يومين ورا بعض!',
+      one: 'أول يوم في سلسلتك!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get endStreakBody => 'درس واحد في اليوم بيكمّل السلسلة.';
+
+  @override
+  String endWeekLabel(int done) {
+    return 'الأيام السبعة اللي فاتت: $done من 7 فيهم درس';
+  }
+
+  @override
+  String endLeagueRank(int rank, String tier) {
+    return 'إنت في المركز $rank في $tier';
+  }
+
+  @override
+  String get endLeagueSafe => 'صعود بس، ومفيش نزول';
+
+  @override
+  String get endNextTitle => 'الجاي؟';
+
+  @override
+  String get endToMap => 'على الخريطة';
+
+  @override
+  String endStepOf(int number, int count) {
+    return 'شاشة $number من $count';
+  }
+
+  @override
+  String get lessonFixedPeek => 'صلّحتها!';
+
+  @override
+  String get exMatchAudioTitle => 'اسمع ووصّل كل صوت بمعناه';
+
+  @override
+  String exMatchPlay(int number) {
+    return 'اسمع الكلمة $number';
+  }
+
+  @override
+  String get signInPapoLine => 'احفظ تقدمك وكمّل من أي موبايل.';
 }

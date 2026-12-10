@@ -10,6 +10,10 @@ import 'package:papo/ui/lesson/lesson_draft.dart';
 /// end side. A wrong pair only shakes softly («الكلام من غير X أحمر»); a right
 /// pair plays
 /// the German word and stays green with a check.
+///
+/// With [MatchPairsExercise.audioOnly] («اسمع ووصّل») the German tiles are a
+/// speaker and a wave: tapping one plays the word, and the word appears
+/// written once its pair is matched («المسموع يظهر مكتوب»).
 class MatchView extends StatelessWidget {
   const new({
     required this.exercise,
@@ -32,7 +36,10 @@ class MatchView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.exMatchTitle, style: Theme.of(context).textTheme.titleLarge),
+        Text(
+          exercise.audioOnly ? l10n.exMatchAudioTitle : l10n.exMatchTitle,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
         SizedBox(height: m.space4),
         for (var row = 0; row < pairs.length; row++)
           Padding(
@@ -56,6 +63,8 @@ class MatchView extends StatelessWidget {
                     child: _Tile(
                       label: pairs[exercise.germanOrder[row]].de,
                       german: true,
+                      soundOnly: exercise.audioOnly,
+                      soundLabel: l10n.exMatchPlay(row + 1),
                       matched: draft.matched.contains(
                         exercise.germanOrder[row],
                       ),
@@ -81,10 +90,14 @@ class _Tile extends StatelessWidget {
     required this.selected,
     required this.wrong,
     required this.onTap,
+    this.soundOnly = false,
+    this.soundLabel = '',
   });
 
   final String label;
   final bool german;
+  final bool soundOnly;
+  final String soundLabel;
   final bool matched;
   final bool selected;
   final bool wrong;
@@ -103,8 +116,11 @@ class _Tile extends StatelessWidget {
         ? (c.rewardSoft, c.reward)
         : (c.card, c.border);
     final shift = wrong && !context.motion.reduced ? m.space1 : 0.0;
+    final hidden = soundOnly && !matched;
     return Semantics(
       button: true,
+      label: hidden ? soundLabel : null,
+      excludeSemantics: hidden,
       selected: selected,
       enabled: !matched,
       child: AnimatedSlide(
@@ -130,7 +146,9 @@ class _Tile extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: german
+                    child: hidden
+                        ? _SoundWave(selected: selected)
+                        : german
                         ? GermanText(label, style: style)
                         : Text(label, style: style),
                   ),
@@ -146,6 +164,40 @@ class _Tile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// A speaker and a short wave in place of the written word.
+class _SoundWave extends StatelessWidget {
+  const new({required this.selected});
+
+  final bool selected;
+
+  /// Bar heights as parts of the icon size: a fixed, calm shape.
+  static const List<double> _bars = [0.35, 0.7, 1, 0.55, 0.85, 0.4];
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final m = context.metrics;
+    final ink = selected ? c.brand : c.brandDeep;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        PapoIcon(PapoIcons.speaker, color: ink, size: m.space5),
+        SizedBox(width: m.space2),
+        for (final h in _bars)
+          Container(
+            width: m.space1,
+            height: m.space5 * h,
+            margin: EdgeInsetsDirectional.only(end: m.space1 / 2),
+            decoration: BoxDecoration(
+              color: ink,
+              borderRadius: BorderRadius.circular(m.radiusPill),
+            ),
+          ),
+      ],
     );
   }
 }

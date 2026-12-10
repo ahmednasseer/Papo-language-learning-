@@ -17,8 +17,13 @@ class FeedbackPanel extends StatelessWidget {
     required this.step,
     required this.onNext,
     this.practice = false,
+    this.peek = true,
     super.key,
   });
+
+  /// The small Papo on a right answer; off while the bigger `FixedPeek`
+  /// shows, so there is one Papo at a time.
+  final bool peek;
 
   final LessonStep step;
   final VoidCallback onNext;
@@ -130,7 +135,7 @@ class FeedbackPanel extends StatelessWidget {
                       ),
                     ),
                     // Papo peeks at a correct answer: 1.3 s, then holds.
-                    if (ok)
+                    if (ok && peek)
                       PapoMascot(size: m.space6 * 2, scene: PapoScene.peek),
                   ],
                 ),

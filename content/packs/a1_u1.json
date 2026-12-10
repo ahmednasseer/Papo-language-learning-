@@ -1228,7 +1228,8 @@
           "hint": "",
           "answer": "eins · zwei · vier · acht · neun",
           "reason": "",
-          "nextTime": ""
+          "nextTime": "",
+          "audioOnly": true
         }
       ]
     },

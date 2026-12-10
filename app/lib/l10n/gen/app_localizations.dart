@@ -187,7 +187,7 @@ abstract class AppLocalizations {
   /// Badge on an exercise that comes back at the end.
   ///
   /// In ar, this message translates to:
-  /// **'سؤال غلطت فيه قبل كده'**
+  /// **'خطأ سابق'**
   String get lessonRetryBadge;
 
   /// Instruction (base layer, «طبقتين لغة»، «شكل الفصحى البيضاء»).
@@ -4629,6 +4629,168 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مش دلوقتي'**
   String get exSayWordsLater;
+
+  /// Under «خلصت الدرس!»: where this lesson sits in its unit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدرس {number} من {count}'**
+  String endLessonOf(int number, int count);
+
+  /// First lesson-end screen, Papo celebrates.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت الدرس!'**
+  String get endDoneTitle;
+
+  /// Small line above the earned title.
+  ///
+  /// In ar, this message translates to:
+  /// **'لقبك النهارده'**
+  String get endTitleEyebrow;
+
+  /// Earned title: said German out loud 3 times or more.
+  ///
+  /// In ar, this message translates to:
+  /// **'نجم الكلام'**
+  String get endTitleSpeaking;
+
+  /// Body under «نجم الكلام».
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{قلت ألماني بصوتك مرة.} =2{قلت ألماني بصوتك مرتين.} few{قلت ألماني بصوتك {count} مرات.} many{قلت ألماني بصوتك {count} مرة.} other{قلت ألماني بصوتك {count} مرة.}}'**
+  String endTitleSpeakingBody(int count);
+
+  /// Earned title: mistakes answered right later in the lesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{صلّحت غلطة} =2{صلّحت غلطتين} few{صلّحت {count} غلطات} many{صلّحت {count} غلطة} other{صلّحت {count} غلطة}}'**
+  String endTitleFixed(int count);
+
+  /// Body under the fixed-mistakes title.
+  ///
+  /// In ar, this message translates to:
+  /// **'غلطت ورجعت جاوبت صح، وده اللي بيثبّت المعلومة.'**
+  String get endTitleFixedBody;
+
+  /// Lesson-end stat card label: time in the lesson.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت'**
+  String get endStatTime;
+
+  /// Lesson-end stat card label: right on the first try.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدقة'**
+  String get endStatAccuracy;
+
+  /// Lesson-end stat card label: XP earned.
+  ///
+  /// In ar, this message translates to:
+  /// **'XP'**
+  String get endStatXp;
+
+  /// Screen-reader summary of the three stat cards.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت {time}، الدقة {accuracy}، {xp}'**
+  String endStatsLabel(String time, String accuracy, String xp);
+
+  /// Title of the «بقيت تقدر» lesson-end screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقيت تقدر'**
+  String get endCanNowTitle;
+
+  /// Label: every word learned so far.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلماتك كلها'**
+  String get endTotalWords;
+
+  /// Number of words, after «كلماتك كلها».
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} كلمة'**
+  String endWordsCount(int count);
+
+  /// Label of the A1 progress bar.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقك لـ A1'**
+  String get endPathA1;
+
+  /// Streak step title.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{أول يوم في سلسلتك!} =2{يومين ورا بعض!} few{{count} أيام ورا بعض!} many{{count} يوم ورا بعض!} other{{count} يوم ورا بعض!}}'**
+  String endStreakDays(int count);
+
+  /// Streak step body («السلسلة بدرس واحد»).
+  ///
+  /// In ar, this message translates to:
+  /// **'درس واحد في اليوم بيكمّل السلسلة.'**
+  String get endStreakBody;
+
+  /// Screen-reader label of the week dots.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام السبعة اللي فاتت: {done} من 7 فيهم درس'**
+  String endWeekLabel(int done);
+
+  /// League card on the last lesson-end screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت في المركز {rank} في {tier}'**
+  String endLeagueRank(int rank, String tier);
+
+  /// Under the league card («دوري آمن»).
+  ///
+  /// In ar, this message translates to:
+  /// **'صعود بس، ومفيش نزول'**
+  String get endLeagueSafe;
+
+  /// Heading over Papo AI and live cards.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجاي؟'**
+  String get endNextTitle;
+
+  /// Main button of the last lesson-end screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الخريطة'**
+  String get endToMap;
+
+  /// Screen-reader label of the series dots.
+  ///
+  /// In ar, this message translates to:
+  /// **'شاشة {number} من {count}'**
+  String endStepOf(int number, int count);
+
+  /// Papo peeks up when a missed question is answered right.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلّحتها!'**
+  String get lessonFixedPeek;
+
+  /// Instruction of audio-only matching (base layer).
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمع ووصّل كل صوت بمعناه'**
+  String get exMatchAudioTitle;
+
+  /// Screen-reader label of an audio tile.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمع الكلمة {number}'**
+  String exMatchPlay(int number);
+
+  /// Papo line above the sign-in buttons.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ تقدمك وكمّل من أي موبايل.'**
+  String get signInPapoLine;
 }
 
 class _AppLocalizationsDelegate

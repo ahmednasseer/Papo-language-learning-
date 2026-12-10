@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/papo_icon.dart';
+import 'package:papo/ui/core/widgets/papo_kit.dart';
 
 /// Close button, segmented progress («بداية ونهاية حلوة»), the retry badge
 /// and «N صح ورا بعض» from 3 right first tries. From 5 in a row the bar
@@ -91,13 +92,19 @@ class LessonTopBar extends StatelessWidget {
                   )
                 : const SizedBox.shrink(),
           ),
+          // «بعد الغلط نسأل تاني»: the learner knows this one is a second
+          // chance, so a miss here does not feel like a new failure.
           if (isRetry)
             Padding(
-              padding: EdgeInsetsDirectional.only(start: m.space4),
-              child: Text(
-                l10n.lessonRetryBadge,
-                style: Theme.of(context).textTheme.labelMedium
-                    ?.copyWith(color: c.rewardDeep),
+              padding: EdgeInsetsDirectional.only(
+                start: m.space4,
+                top: m.space1,
+              ),
+              child: PapoTag(
+                label: l10n.lessonRetryBadge,
+                icon: PapoIcons.replay,
+                background: c.rewardSoft,
+                foreground: c.rewardDeep,
               ),
             ),
         ],
