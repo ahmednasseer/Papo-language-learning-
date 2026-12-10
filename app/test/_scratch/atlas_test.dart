@@ -42,14 +42,14 @@ Future<void> _fonts() async {
     l.addFont(rootBundle.load('assets/fonts/Rubik-$f.ttf'));
   }
   await l.load();
-  final ar = FontLoader('Roboto');
-  ar.addFont(
-    Future.value(
-      ByteData.sublistView(
-        File(r'C:\Windows\Fonts\segoeui.ttf').readAsBytesSync(),
+  final ar = FontLoader('Roboto')
+    ..addFont(
+      Future.value(
+        ByteData.sublistView(
+          File(r'C:\Windows\Fonts\segoeui.ttf').readAsBytesSync(),
+        ),
       ),
-    ),
-  );
+    );
   await ar.load();
 }
 
