@@ -19,6 +19,9 @@ Papo is a German-learning app for Arabic speakers. The user writes Egyptian Arab
 
 ## Design
 
+- Any UI work (Flutter screen, admin dashboard page, artifact, component): load the `ui-ux-pro-max` skill first and follow «UI UX Pro Max في كل تصميم»; read `papo-brain/rules/37 تجربة المستخدم الاحترافية/`. Papo's own identity rules win on color, type and icons.
+- No page ships without «مراجعة سينيور قبل أي صفحة»: screenshots of every state go to the `senior-ui-ux-reviewer` agent, then to the owner for the final yes.
+
 Every artifact link lives in `papo-brain/ARTIFACTS.md`; add each new artifact there the moment it is created.
 
 Designs live on the Claude Design canvas https://claude.ai/artifact/FJ5pSnDayfq3eWJWJT85tn (page v1 = old screens, v2 = redesign). Read the live version before editing; images must be uploaded assets referenced by `/_blob/<id>`.
