@@ -84,23 +84,20 @@ void main() {
     await tester.pump(const Duration(milliseconds: 700));
     await _tapLabel(tester, 'متابعة');
 
-    // One end screen: "بقيت تقدر" in Arabic and German («بداية ونهاية حلوة»,
-    // «احتفال قصير»).
+    // The end series («سلسلة احتفال نهاية الدرس», «احتفال قصير»), then the
+    // summary; the series itself is walked in lesson_end_test.dart.
     expect(find.byType(LessonEndScreen), findsOneWidget);
-    // «سلسلة احتفال نهاية الدرس»: short screens first, «تخطّي» goes to the
-    // summary.
+    expect(find.text('خلصت الدرس!'), findsOneWidget);
     expect(find.text('تخطّي'), findsOneWidget);
     await expectAccessible(tester);
     await tester.tap(find.text('تخطّي'));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('بقيت تقدر:'), findsOneWidget);
-    expect(_de('Ich kann jetzt einen Kaffee bestellen.'), findsOneWidget);
-    expect(find.text('+20 XP'), findsOneWidget, reason: 'a hint is not a miss');
+    await tester.pumpAndSettle();
+    expect(find.text('الجاي؟'), findsOneWidget);
     // «الصلاحية في وقتها»: the one reminder is offered after the first success.
     expect(find.textContaining('تحب نفكّرك'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await expectAccessible(tester);
-    await _tapLabel(tester, 'تمام');
+    await _tapLabel(tester, 'على الخريطة');
   });
 
   testWidgets(

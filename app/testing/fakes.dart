@@ -17,7 +17,9 @@ import 'package:papo/data/repositories/lesson_repository.dart';
 import 'package:papo/data/repositories/progress_repository.dart';
 import 'package:papo/data/services/ai_service.dart';
 import 'package:papo/data/services/audio_service.dart';
+import 'package:papo/data/services/auth_service.dart';
 import 'package:papo/data/services/billing_service.dart';
+import 'package:papo/data/services/league_service.dart';
 import 'package:papo/data/services/live_service.dart';
 import 'package:papo/data/services/notification_service.dart';
 import 'package:papo/data/services/recorder_service.dart';
@@ -654,4 +656,97 @@ class FakeAiService implements AiService {
 
   @override
   Future<Result<void>> withdrawConsent() async => const Ok(null);
+}
+
+/// One lesson of unit 1 cut down to the given items, keeping its id, so a
+/// test reaches one exercise without walking the whole lesson.
+class OnlyItemsLessons implements LessonRepository {
+  new(this.from, this.ids);
+
+  final String from;
+  final List<String> ids;
+  final _real = PackLessonRepository(
+    source: const FilePackSource(),
+    showDrafts: true,
+    logger: AppLogger(),
+    decodeOffMainIsolate: false,
+  );
+
+  @override
+  Future<Result<List<ContentPack>>> packs() => _real.packs();
+
+  @override
+  Future<Result<Lesson>> lesson(String lessonId) async {
+    final r = await _real.lesson(from);
+    if (r case Ok(:final value)) {
+      return Ok(
+        Lesson(
+          id: lessonId,
+          kind: value.kind,
+          titleAr: value.titleAr,
+          titleDe: value.titleDe,
+          minutes: value.minutes,
+          canDoAr: value.canDoAr,
+          canDoDe: value.canDoDe,
+          tomorrowAr: value.tomorrowAr,
+          newWords: value.newWords,
+          items: [
+            for (final id in ids) value.items.firstWhere((i) => i.id == id),
+          ],
+        ),
+      );
+    }
+    return r;
+  }
+}
+
+/// A league the learner joined, with them in [rank].
+class FakeLeagueService implements LeagueService {
+  new({this.rank = 4});
+
+  final int rank;
+
+  @override
+  Future<Result<LeagueStanding>> standing() async => Ok(
+    LeagueStanding(
+      tierAr: 'دوري الفضة',
+      daysLeft: 3,
+      promotionSpots: 7,
+      entries: [
+        for (var i = 1; i <= 10; i++)
+          LeagueEntry(alias: 'م$i', xp: 300 - i * 10, isMe: i == rank),
+      ],
+    ),
+  );
+
+  @override
+  Future<Result<void>> join() async => const Ok(null);
+
+  @override
+  Future<Result<void>> leave() async => const Ok(null);
+}
+
+/// Sign-in can run here, but nobody is signed in: the sign-in buttons show.
+class SignedOutAuth implements AuthService {
+  @override
+  bool get available => true;
+  @override
+  AuthUser? get currentUser => null;
+  @override
+  Stream<AuthUser?> get changes => const Stream.empty();
+  @override
+  Future<Result<AuthUser>> signInWithGoogle() async =>
+      const Err(OfflineFailure());
+  @override
+  Future<Result<AuthUser>> signInWithFacebook() async =>
+      const Err(OfflineFailure());
+  @override
+  Future<Result<AuthUser>> signInWithApple() async =>
+      const Err(OfflineFailure());
+  @override
+  Future<String?> idToken() async => null;
+  @override
+  Future<void> signOut() async {}
+  @override
+  Future<Result<void>> deleteAccount() async => const Err(OfflineFailure());
 }
