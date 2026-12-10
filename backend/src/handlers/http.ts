@@ -235,6 +235,9 @@ export async function adminHandler(e: Event): Promise<APIGatewayProxyResultV2> {
   const req = body<Record<string, unknown>>(e);
   if (req === null) return json(400, { error: 'bad_request' });
   switch (lastSegment(e)) {
+    case 'me':
+      // The app asks once to decide whether to show the admin door.
+      return json(200, { admin: true });
     case 'applications':
       return json(200, { applications: await listApplications(teacherRepo) });
     case 'decide': {

@@ -4169,5 +4169,511 @@
   "exSayWordsLater": "مش دلوقتي",
   "@exSayWordsLater": {
     "description": "Move this word card to the end of the stack."
+  },
+  "failureNotSetUp": "الخدمة دي محتاجة سيرفر Papo، ولسه مش متوصّل في النسخة دي.",
+  "@failureNotSetUp": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "classRefusedTitle": "اكتب عنوان للحصة، 3 حروف على الأقل.",
+  "@classRefusedTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "classRefusedLevel": "اختار مستوى من A1 لـ B2.",
+  "@classRefusedLevel": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "classRefusedTime": "الميعاد لازم يكون بعد ربع ساعة على الأقل، وفي خلال شهرين.",
+  "@classRefusedTime": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "classRefusedSeats": "الأماكن من 1 لـ 6 بس.",
+  "@classRefusedSeats": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "classRefusedPrice": "اختار سعر من الأسعار الثابتة.",
+  "@classRefusedPrice": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "classRefusedOverlap": "عندك حصة تانية قريبة من الميعاد ده. اختار ميعاد تاني.",
+  "@classRefusedOverlap": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveRoomHeader": "حصة {level} · {title}",
+  "@liveRoomHeader": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "description": "level"
+      },
+      "title": {
+        "type": "String",
+        "description": "title"
+      }
+    }
+  },
+  "liveRoomId": "المعرّف: {id}",
+  "@liveRoomId": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "description": "id"
+      }
+    }
+  },
+  "liveLeave": "اطلع من الحصة",
+  "@liveLeave": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveTeacherBadge": "المدرّس",
+  "@liveTeacherBadge": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveSeatEmpty": "مكان فاضي",
+  "@liveSeatEmpty": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveSeatLocked": "مكان مقفول",
+  "@liveSeatLocked": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveMicOffLabel": "المايك مقفول",
+  "@liveMicOffLabel": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveWelcomeTitle": "أهلاً بيك في Papo لايف!",
+  "@liveWelcomeTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveWelcomeBody": "دي حصة تعليمية على Papo. اتكلم ألماني براحتك، واحترم المدرّس وزمايلك، وفريق Papo بيتابع الحصص طول الوقت. لو شفت أي حاجة مش مناسبة بلّغ عنها فورًا.",
+  "@liveWelcomeBody": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveCameraNote": "الكاميرا للمدرّس بس. إنت صوت بس، ومحدش بيشوفك.",
+  "@liveCameraNote": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveTeacherCameraNote": "الكاميرا شغالة عندك بس، والطلاب صوت بس.",
+  "@liveTeacherCameraNote": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveChat": "قول جملة",
+  "@liveChat": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveChatTitle": "جمل جاهزة للحصة",
+  "@liveChatTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveChatNote": "الشات في الحصة جمل جاهزة بس، علشان الحصة آمنة لكل الأعمار.",
+  "@liveChatNote": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReactions": "تفاعل",
+  "@liveReactions": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReactionsTitle": "تفاعل مع الحصة",
+  "@liveReactionsTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReactClap": "تصفيق",
+  "@liveReactClap": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReactHeart": "حب",
+  "@liveReactHeart": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReactLaugh": "ضحك",
+  "@liveReactLaugh": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReactThumb": "تمام",
+  "@liveReactThumb": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "livePhraseHello": "أهلاً بالجميع",
+  "@livePhraseHello": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "livePhraseRepeat": "ممكن تعيدي تاني؟",
+  "@livePhraseRepeat": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "livePhraseSlower": "أبطأ شوية لو سمحت",
+  "@livePhraseSlower": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "livePhraseQuestion": "عندي سؤال",
+  "@livePhraseQuestion": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "livePhraseUnderstood": "فهمت",
+  "@livePhraseUnderstood": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "livePhraseThanks": "شكرًا",
+  "@livePhraseThanks": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReportTitle": "بلّغ عن إيه؟",
+  "@liveReportTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReportAbuse": "كلام مسيء",
+  "@liveReportAbuse": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReportInappropriate": "محتوى مش مناسب",
+  "@liveReportInappropriate": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReportOther": "حاجة تانية",
+  "@liveReportOther": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveReportThanks": "وصل بلاغك، وفريق Papo هيراجعه دلوقتي.",
+  "@liveReportThanks": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndClass": "انهي الحصة",
+  "@liveEndClass": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndConfirm": "تنهي الحصة لكل الطلاب؟ الغرفة هتتقفل.",
+  "@liveEndConfirm": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndYes": "انهي",
+  "@liveEndYes": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveKeep": "كمّل الحصة",
+  "@liveKeep": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableNotSetUpTitle": "الحصص اللايف لسه مش شغالة هنا",
+  "@liveUnavailableNotSetUpTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableNotSetUpBody": "دخول الغرفة محتاج سيرفر الحصص والصوت، وده لسه مش متوصّل في النسخة دي.",
+  "@liveUnavailableNotSetUpBody": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableNotSetUpDo": "اتمرن على كلام الحصة مع Papo AI لحد ما الحصص تشتغل.",
+  "@liveUnavailableNotSetUpDo": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableOfflineTitle": "مش قادرين نوصل للحصة",
+  "@liveUnavailableOfflineTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableOfflineBody": "النت فاصل، أو سيرفر الحصص مش بيرد دلوقتي.",
+  "@liveUnavailableOfflineBody": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableOfflineDo": "اتأكد من النت وجرّب تاني.",
+  "@liveUnavailableOfflineDo": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableClosedTitle": "الغرفة مش مفتوحة ليك دلوقتي",
+  "@liveUnavailableClosedTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableClosedBody": "الغرفة بتفتح قبل الحصة بـ 10 دقايق، وللي حاجز الحصة بس.",
+  "@liveUnavailableClosedBody": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableClosedDo": "احجز الحصة من صفحة الحصص، أو ارجع في ميعادها.",
+  "@liveUnavailableClosedDo": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveUnavailableOtherTitle": "حصلت مشكلة في دخول الحصة",
+  "@liveUnavailableOtherTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveWhatToDo": "تعمل إيه؟",
+  "@liveWhatToDo": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveTryAgain": "جرّب تاني",
+  "@liveTryAgain": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveBackToClasses": "ارجع للحصص",
+  "@liveBackToClasses": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndedTitle": "الحصة خلصت",
+  "@liveEndedTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndedBody": "شكرًا إنك حضرت! المدرّس هيعلّم على الغلطات اللي محتاجة تمرين، وهتلاقيها في «بعد آخر حصة» في صفحة الحصص.",
+  "@liveEndedBody": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndedPractice": "اتمرن مع Papo AI",
+  "@liveEndedPractice": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndedTeacherTitle": "خلّصت الحصة",
+  "@liveEndedTeacherTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndedTeacherBody": "الغرفة اتقفلت لكل الطلاب. شكرًا على وقتك!",
+  "@liveEndedTeacherBody": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "liveEndedTeacherBack": "ارجع للوحتي",
+  "@liveEndedTeacherBack": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherNotSetUpTitle": "أدوات المدرّسين لسه مش شغالة هنا",
+  "@teacherNotSetUpTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherPendingTitle": "مستني الموافقة",
+  "@teacherPendingTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherPendingBody": "طلبك وصل يا {name}. فريق Papo بيراجع الطلبات في خلال 3 أيام.",
+  "@teacherPendingBody": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      }
+    }
+  },
+  "teacherStepSent": "قدّمت الطلب",
+  "@teacherStepSent": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherStepReview": "فريق Papo بيراجع طلبك",
+  "@teacherStepReview": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherStepCall": "مكالمة 15 دقيقة وحصة تجريبية قصيرة",
+  "@teacherStepCall": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherStepFirst": "أول حصة ليك على Papo",
+  "@teacherStepFirst": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherRefresh": "حدّث الحالة",
+  "@teacherRefresh": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherRejectedTitle": "طلبك ما اتقبلش المرة دي",
+  "@teacherRejectedTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherRejectedNote": "رسالة فريق Papo: {note}",
+  "@teacherRejectedNote": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "description": "note"
+      }
+    }
+  },
+  "teacherRejectedAgain": "تقدر تعدّل طلبك وتقدّم تاني.",
+  "@teacherRejectedAgain": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherHello": "أهلاً يا {name}",
+  "@teacherHello": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      }
+    }
+  },
+  "teacherApprovedLine": "إنت مدرّس معتمد على Papo. اعمل حصصك، وادخل الغرفة في ميعادها.",
+  "@teacherApprovedLine": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherNewClass": "اعمل حصة",
+  "@teacherNewClass": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherMyClasses": "حصصك الجاية",
+  "@teacherMyClasses": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherNoClasses": "لسه ما عملتش حصص. اعمل أول حصة ليك.",
+  "@teacherNoClasses": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherEnterRoom": "ادخل الغرفة",
+  "@teacherEnterRoom": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherRoomOpensLater": "الغرفة بتفتح قبل الحصة بـ 10 دقايق",
+  "@teacherRoomOpensLater": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "teacherClassMade": "اتعملت الحصة، وبقت ظاهرة للطلاب.",
+  "@teacherClassMade": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassTitle": "حصة جديدة",
+  "@newClassTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassName": "عنوان الحصة بالعربي",
+  "@newClassName": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassNameDe": "العنوان بالألماني (اختياري)",
+  "@newClassNameDe": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassLevel": "المستوى",
+  "@newClassLevel": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassKind": "نوع الحصة",
+  "@newClassKind": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassDay": "اليوم",
+  "@newClassDay": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassTime": "الساعة {time}",
+  "@newClassTime": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "description": "time"
+      }
+    }
+  },
+  "newClassSeats": "عدد الطلاب",
+  "@newClassSeats": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassSeatsMore": "زوّد مكان",
+  "@newClassSeatsMore": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassSeatsLess": "قلّل مكان",
+  "@newClassSeatsLess": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassPrice": "السعر",
+  "@newClassPrice": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassPriceNote": "السعر ثابت وظاهر للطلاب قبل الحجز، والإلغاء قبل الحصة بيرجّع الجواهر كلها. الحصص اللي ببلاش مهمة علشان التعلّم ما يتقفلش.",
+  "@newClassPriceNote": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassCreate": "اعمل الحصة",
+  "@newClassCreate": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "newClassSummary": "{day} الساعة {time} · 45 دقيقة",
+  "@newClassSummary": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "day"
+      },
+      "time": {
+        "type": "String",
+        "description": "time"
+      }
+    }
+  },
+  "adminTitle": "طلبات المدرّسين",
+  "@adminTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminOnly": "الصفحة دي لفريق Papo بس.",
+  "@adminOnly": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminEmpty": "مفيش طلبات دلوقتي.",
+  "@adminEmpty": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminPending": "مستني",
+  "@adminPending": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminApproved": "اتوافق",
+  "@adminApproved": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminRejected": "اترفض",
+  "@adminRejected": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminApprove": "وافق",
+  "@adminApprove": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminReject": "ارفض",
+  "@adminReject": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminRejectTitle": "ترفض طلب {name}؟",
+  "@adminRejectTitle": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      }
+    }
+  },
+  "adminRejectNote": "سبب قصير للمدرّس (اختياري)",
+  "@adminRejectNote": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
+  },
+  "adminCert": "الشهادة: {cert}",
+  "@adminCert": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "cert": {
+        "type": "String",
+        "description": "cert"
+      }
+    }
+  },
+  "adminApprovedSnack": "اتوافق على {name}.",
+  "@adminApprovedSnack": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      }
+    }
+  },
+  "adminRejectedSnack": "اترفض طلب {name}.",
+  "@adminRejectedSnack": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "description": "name"
+      }
+    }
+  },
+  "adminCancel": "رجوع",
+  "@adminCancel": {
+    "description": "Live and teacher journeys («مفيش مسار مقطوع», ADR-0035)."
   }
 }

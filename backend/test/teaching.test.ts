@@ -103,7 +103,7 @@ describe('teacher runs a class', () => {
     await book(new MemoryRepo(), live, 'a', 'k1', now);
     const atClass = new Date(Date.parse(inTwoHours) - 5 * 60_000);
     const t = joinTicket((await live.get('k1'))!, 't1', 1, SECRET, atClass)!;
-    expect(t).toMatchObject({ isTeacher: true, maxMembers: 5 });
+    expect(t).toMatchObject({ isTeacher: true, maxMembers: 5, titleAr: 'اطلب أكلك في مطعم', level: 'A1', seatsMax: 4 });
     expect(await endClass(live, 'a', 'k1', atClass)).toEqual({ ok: false, reason: 'not_teacher' });
     expect(await endClass(live, 't1', 'k1', atClass)).toEqual({ ok: true });
     expect(await endClass(live, 't1', 'k1', atClass)).toEqual({ ok: false, reason: 'already_ended' });

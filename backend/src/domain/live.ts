@@ -193,6 +193,10 @@ export interface JoinTicket {
   isTeacher: boolean;
   expiresIn: number;
   maxMembers: number;
+  /** The room header (P11): title, level and the seats the teacher opened. */
+  titleAr: string;
+  level: string;
+  seatsMax: number;
 }
 
 /** The user name in the room is an alias, never the real name («أقل بيانات شخصية»). */
@@ -210,5 +214,8 @@ export function joinTicket(c: LiveClassRecord, userId: string, appId: number, se
     isTeacher,
     expiresIn: TOKEN_SECONDS,
     maxMembers: seatsOf(c) + 1,
+    titleAr: c.titleAr,
+    level: c.level,
+    seatsMax: seatsOf(c),
   };
 }

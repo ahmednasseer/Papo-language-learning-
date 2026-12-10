@@ -68,28 +68,85 @@ class AwsLiveService implements LiveService {
     final r = await _post('classes');
     return switch (r) {
       Err(:final failure) => Err(failure),
-      Ok(value: (_, final body)) => Ok([
-        for (final raw in (body['classes'] as List<Object?>? ?? const []))
-          () {
-            final c = (raw! as Map).cast<String, Object?>();
-            return LiveClass(
-              id: c['id']! as String,
-              titleAr: c['titleAr'] as String? ?? '',
-              titleDe: c['titleDe'] as String? ?? '',
-              level: c['level'] as String? ?? 'A1',
-              teacherName: c['teacherName'] as String? ?? '',
-              teacherRating: (c['teacherRating'] as num?)?.toDouble() ?? 0,
-              startsAt: DateTime.parse(c['startsAt']! as String).toLocal(),
-              seatsTaken: (c['seatsTaken'] as num?)?.toInt() ?? 0,
-              seatsMax: (c['seatsMax'] as num?)?.toInt() ?? 6,
-              priceGems: (c['priceGems'] as num?)?.toInt() ?? 0,
-              booked: c['booked'] == true,
-              kind: LiveKind.fromServer(c['kind']),
-              teacherBio: c['teacherBio'] as String? ?? '',
-              teacherStudents: (c['teacherStudents'] as num?)?.toInt() ?? 0,
-            );
-          }(),
-      ]),
+      Ok(value: (_, final body)) => Ok(_classList(body['classes'])),
+    };
+  }
+
+  static List<LiveClass> _classList(Object? raw) => [
+    for (final item in (raw as List<Object?>? ?? const []))
+      () {
+        final c = (item! as Map).cast<String, Object?>();
+        return LiveClass(
+          id: c['id']! as String,
+          titleAr: c['titleAr'] as String? ?? '',
+          titleDe: c['titleDe'] as String? ?? '',
+          level: c['level'] as String? ?? 'A1',
+          teacherName: c['teacherName'] as String? ?? '',
+          teacherRating: (c['teacherRating'] as num?)?.toDouble() ?? 0,
+          startsAt: DateTime.parse(c['startsAt']! as String).toLocal(),
+          seatsTaken: (c['seatsTaken'] as num?)?.toInt() ?? 0,
+          seatsMax: (c['seatsMax'] as num?)?.toInt() ?? 6,
+          priceGems: (c['priceGems'] as num?)?.toInt() ?? 0,
+          booked: c['booked'] == true,
+          kind: LiveKind.fromServer(c['kind']),
+          teacherBio: c['teacherBio'] as String? ?? '',
+          teacherStudents: (c['teacherStudents'] as num?)?.toInt() ?? 0,
+        );
+      }(),
+  ];
+
+  @override
+  Future<Result<TeacherState>> teacherState() async {
+    final r = await _post('teacher-status');
+    return switch (r) {
+      Err(:final failure) => Err(failure),
+      Ok(value: (200, final b)) => Ok(
+        TeacherState(
+          status: TeacherStatus.fromServer(b['status']),
+          name: b['name'] as String? ?? '',
+          note: b['note'] as String? ?? '',
+          classes: _classList(b['classes']),
+        ),
+      ),
+      Ok() => const Err(UnexpectedFailure()),
+    };
+  }
+
+  @override
+  Future<Result<LiveClass>> createClass(NewClass c) async {
+    final r = await _post('create-class', {
+      'titleAr': c.titleAr,
+      'titleDe': c.titleDe,
+      'level': c.level,
+      'startsAt': c.startsAt.toUtc().toIso8601String(),
+      'seatsMax': c.seatsMax,
+      'priceGems': c.priceGems,
+      'kind': c.kind.name,
+    });
+    return switch (r) {
+      Err(:final failure) => Err(failure),
+      Ok(value: (200, final b)) => Ok(_classList([b['class']]).single),
+      Ok(value: (403, _)) => const Err(PermissionDeniedFailure()),
+      Ok(value: (_, final b)) => Err(switch (b['reason']) {
+        'bad_title' => const CreateClassFailure(CreateClassRefusal.title),
+        'bad_level' => const CreateClassFailure(CreateClassRefusal.level),
+        'bad_time' => const CreateClassFailure(CreateClassRefusal.time),
+        'bad_seats' => const CreateClassFailure(CreateClassRefusal.seats),
+        'bad_price' => const CreateClassFailure(CreateClassRefusal.price),
+        'overlap' => const CreateClassFailure(CreateClassRefusal.overlap),
+        _ => const UnexpectedFailure(),
+      }),
+    };
+  }
+
+  @override
+  Future<Result<void>> endClass(String classId) async {
+    final r = await _post('end-class', {'classId': classId});
+    return switch (r) {
+      Err(:final failure) => Err(failure),
+      // Already ended counts as done: the room is closed either way.
+      Ok(value: (200, _)) || Ok(value: (409, _)) => const Ok(null),
+      Ok() => const Err(PermissionDeniedFailure()),
     };
   }
 
@@ -215,9 +272,4 @@ class AwsLiveService implements LiveService {
       ]),
     };
   }
-
-  /// P13 dashboard needs the teacher tools; not on the server yet.
-  @override
-  Future<Result<TeacherDashboard>> dashboard() async =>
-      const Err(PermissionDeniedFailure());
 }

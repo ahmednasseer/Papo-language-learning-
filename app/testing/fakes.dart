@@ -15,6 +15,7 @@ import 'package:papo/data/outbox/outbox_store.dart';
 import 'package:papo/data/repositories/gem_shop_repository.dart';
 import 'package:papo/data/repositories/lesson_repository.dart';
 import 'package:papo/data/repositories/progress_repository.dart';
+import 'package:papo/data/services/admin_service.dart';
 import 'package:papo/data/services/ai_service.dart';
 import 'package:papo/data/services/audio_service.dart';
 import 'package:papo/data/services/billing_service.dart';
@@ -429,10 +430,94 @@ class FakeGemApi implements GemApi {
   }
 }
 
-/// Live classes with gifts, all in memory.
+/// Live classes with gifts, all in memory; also the teacher's side
+/// (apply, wait, create, enter as teacher, end) so every live journey runs
+/// without a backend («مفيش مسار مقطوع»).
 class FakeLiveService extends NoBackendLiveService {
-  new({this.room, this.list = const []});
+  new({
+    this.room,
+    this.list = const [],
+    this.teacher = const TeacherState(status: TeacherStatus.none),
+    this.joinFailure = const OfflineFailure(),
+    this.now,
+  });
   final LiveRoomConnection? room;
+
+  /// What `join` fails with when there is no room (default: no network).
+  final AppFailure joinFailure;
+
+  /// The teacher side of this signed-in user.
+  TeacherState teacher;
+  final List<String> ended = [];
+  DateTime Function()? now;
+  int _ids = 0;
+
+  /// The room the teacher entered, so a test can look inside.
+  FakeLiveRoom? teacherRoom;
+
+  @override
+  Future<Result<TeacherState>> teacherState() async => Ok(teacher);
+
+  @override
+  Future<Result<void>> applyAsTeacher({
+    required String name,
+    required String levels,
+    required String kinds,
+    required String certificate,
+  }) async {
+    teacher = TeacherState(status: TeacherStatus.pending, name: name);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<LiveClass>> createClass(NewClass c) async {
+    if (teacher.status != TeacherStatus.approved) {
+      return const Err(PermissionDeniedFailure());
+    }
+    if (c.seatsMax < 1 || c.seatsMax > 6) {
+      return const Err(CreateClassFailure(CreateClassRefusal.seats));
+    }
+    if (teacher.classes.any(
+      (x) => x.startsAt.difference(c.startsAt).inMinutes.abs() < 45,
+    )) {
+      return const Err(CreateClassFailure(CreateClassRefusal.overlap));
+    }
+    final made = LiveClass(
+      id: 'new${++_ids}',
+      titleAr: c.titleAr,
+      titleDe: c.titleDe,
+      level: c.level,
+      teacherName: teacher.name,
+      teacherRating: 0,
+      startsAt: c.startsAt,
+      seatsTaken: 0,
+      seatsMax: c.seatsMax,
+      priceGems: c.priceGems,
+      booked: false,
+      kind: c.kind,
+    );
+    teacher = TeacherState(
+      status: teacher.status,
+      name: teacher.name,
+      classes: [...teacher.classes, made]
+        ..sort((a, b) => a.startsAt.compareTo(b.startsAt)),
+    );
+    return Ok(made);
+  }
+
+  @override
+  Future<Result<void>> endClass(String classId) async {
+    ended.add(classId);
+    teacher = TeacherState(
+      status: teacher.status,
+      name: teacher.name,
+      classes: [
+        for (final c in teacher.classes)
+          if (c.id != classId) c,
+      ],
+    );
+    return const Ok(null);
+  }
 
   /// Classes for the P10 list; empty = the offline state.
   List<LiveClass> list;
@@ -472,8 +557,25 @@ class FakeLiveService extends NoBackendLiveService {
   ];
 
   @override
-  Future<Result<LiveRoomConnection>> join(String classId) async =>
-      room == null ? const Err(OfflineFailure()) : Ok(room!);
+  Future<Result<LiveRoomConnection>> join(String classId) async {
+    final mine = teacher.classes.where((c) => c.id == classId).firstOrNull;
+    if (mine != null) {
+      return Ok(
+        teacherRoom = FakeLiveRoom.teaching(
+          RoomInfo(
+            classId: mine.id,
+            titleAr: mine.titleAr,
+            level: mine.level,
+            seatsMax: mine.seatsMax,
+            isTeacher: true,
+          ),
+          teacherName: teacher.name,
+        ),
+      );
+    }
+    final r = room;
+    return r == null ? Err(joinFailure) : Ok(r);
+  }
 
   @override
   Future<Result<List<LiveGift>>> gifts() async => const Ok(giftList);
@@ -494,6 +596,233 @@ class FakeLiveService extends NoBackendLiveService {
   @override
   Future<Result<void>> reportContent(String classId, String reason) async =>
       const Ok(null);
+}
+
+/// A live room in memory: seats, the fixed-phrase chat and reactions, and
+/// the teacher ending the class.
+class FakeLiveRoom implements LiveRoomConnection {
+  new({
+    this.info = const RoomInfo(
+      classId: 'c1',
+      titleAr: 'اطلب أكلك في مطعم',
+      level: 'A1',
+      seatsMax: 6,
+      isTeacher: false,
+    ),
+    List<RoomSeat>? seats,
+    List<RoomMessage> history = const [],
+  }) : _seats = seats ?? lookSeats,
+       _history = history;
+
+  /// The teacher's own room: only the teacher is there at first.
+  factory teaching(RoomInfo info, {required String teacherName}) =>
+      FakeLiveRoom(
+        info: info,
+        seats: [
+          RoomSeat(
+            alias: teacherName,
+            isTeacher: true,
+            micOn: false,
+            handUp: false,
+            isMe: true,
+          ),
+        ],
+      );
+
+  /// A teacher, four learners and me, as in the P11 design.
+  static const List<RoomSeat> lookSeats = [
+    RoomSeat(
+      alias: 'م. سارة',
+      isTeacher: true,
+      micOn: true,
+      handUp: false,
+      isMe: false,
+    ),
+    RoomSeat(
+      alias: 'نور',
+      isTeacher: false,
+      micOn: false,
+      handUp: true,
+      isMe: false,
+      level: 'A1',
+    ),
+    RoomSeat(
+      alias: 'Ahmed',
+      isTeacher: false,
+      micOn: true,
+      handUp: false,
+      isMe: false,
+      level: 'A2',
+    ),
+    RoomSeat(
+      alias: 'رنا',
+      isTeacher: false,
+      micOn: false,
+      handUp: false,
+      isMe: false,
+      level: 'A1',
+    ),
+    RoomSeat(
+      alias: 'learner-5',
+      isTeacher: false,
+      micOn: false,
+      handUp: false,
+      isMe: true,
+      level: 'A1',
+    ),
+  ];
+
+  @override
+  final RoomInfo info;
+  List<RoomSeat> _seats;
+  final List<RoomMessage> _history;
+  final StreamController<List<RoomSeat>> _seatEvents =
+      StreamController.broadcast();
+  final StreamController<RoomMessage> _messages = StreamController.broadcast();
+  final Completer<void> _ended = Completer<void>();
+  final List<String> said = [];
+  final List<String> reactions = [];
+  bool left = false;
+  bool announcedEnd = false;
+
+  @override
+  Stream<List<RoomSeat>> get seats async* {
+    yield _seats;
+    yield* _seatEvents.stream;
+  }
+
+  @override
+  Stream<RoomMessage> get messages async* {
+    for (final m in _history) {
+      yield m;
+    }
+    yield* _messages.stream;
+  }
+
+  @override
+  Future<void> get ended => _ended.future;
+
+  /// The teacher ends the class (a test plays the teacher).
+  void endByTeacher() {
+    if (!_ended.isCompleted) _ended.complete();
+  }
+
+  void _me(RoomSeat Function(RoomSeat) change) {
+    _seats = [for (final s in _seats) s.isMe ? change(s) : s];
+    _seatEvents.add(_seats);
+  }
+
+  @override
+  Future<Result<void>> setMic({required bool on}) async {
+    _me(
+      (s) => RoomSeat(
+        alias: s.alias,
+        isTeacher: s.isTeacher,
+        micOn: on,
+        handUp: s.handUp,
+        isMe: true,
+        level: s.level,
+      ),
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> raiseHand({required bool up}) async {
+    _me(
+      (s) => RoomSeat(
+        alias: s.alias,
+        isTeacher: s.isTeacher,
+        micOn: s.micOn,
+        handUp: up,
+        isMe: true,
+        level: s.level,
+      ),
+    );
+    return const Ok(null);
+  }
+
+  RoomMessage _mine(RoomMessageKind kind, String id) => RoomMessage(
+    from: _seats.firstWhere((s) => s.isMe).alias,
+    kind: kind,
+    id: id,
+    isMe: true,
+    isTeacher: info.isTeacher,
+  );
+
+  @override
+  Future<Result<void>> say(String phraseId) async {
+    said.add(phraseId);
+    _messages.add(_mine(RoomMessageKind.phrase, phraseId));
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> react(String reactionId) async {
+    reactions.add(reactionId);
+    _messages.add(_mine(RoomMessageKind.reaction, reactionId));
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> announceEnd() async {
+    announcedEnd = true;
+    endByTeacher();
+    return const Ok(null);
+  }
+
+  @override
+  Future<void> leave() async => left = true;
+}
+
+/// The Papo team's side: teacher applications in memory. Approving
+/// changes [live]'s teacher state, so the whole journey runs in one test.
+class FakeAdminService implements AdminService {
+  new({this.admin = true, this.live, List<TeacherApplicationView>? list})
+    : list = list ?? [];
+  final bool admin;
+  final FakeLiveService? live;
+  final List<TeacherApplicationView> list;
+  final List<(String, bool, String)> decisions = [];
+
+  @override
+  Future<bool> isAdmin() async => admin;
+
+  @override
+  Future<Result<List<TeacherApplicationView>>> applications() async =>
+      admin ? Ok(List.of(list)) : const Err(PermissionDeniedFailure());
+
+  @override
+  Future<Result<void>> decide(
+    String userId, {
+    required bool approve,
+    String note = '',
+  }) async {
+    if (!admin) return const Err(PermissionDeniedFailure());
+    decisions.add((userId, approve, note));
+    final i = list.indexWhere((a) => a.userId == userId);
+    if (i >= 0) {
+      final a = list[i];
+      list[i] = TeacherApplicationView(
+        userId: a.userId,
+        name: a.name,
+        levels: a.levels,
+        kinds: a.kinds,
+        certificate: a.certificate,
+        status: approve ? TeacherStatus.approved : TeacherStatus.rejected,
+        appliedAt: a.appliedAt,
+      );
+    }
+    final l = live;
+    if (l != null) {
+      l.teacher = TeacherState(
+        status: approve ? TeacherStatus.approved : TeacherStatus.rejected,
+        name: l.teacher.name,
+        note: note,
+      );
+    }
+    return const Ok(null);
+  }
 }
 
 /// ZEGO engine stand-in: records calls; the test pushes room events.

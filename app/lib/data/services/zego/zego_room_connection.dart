@@ -19,6 +19,9 @@ final class ZegoJoinTicket {
     required this.teacherUserId,
     required this.isTeacher,
     required this.maxMembers,
+    this.titleAr = '',
+    this.level = '',
+    this.seatsMax = 6,
   });
 
   factory fromJson(Map<String, Object?> j) => ZegoJoinTicket(
@@ -30,6 +33,9 @@ final class ZegoJoinTicket {
     teacherUserId: j['teacherUserId']! as String,
     isTeacher: j['isTeacher'] == true,
     maxMembers: (j['maxMembers'] as num?)?.toInt() ?? 7,
+    titleAr: j['titleAr'] as String? ?? '',
+    level: j['level'] as String? ?? '',
+    seatsMax: (j['seatsMax'] as num?)?.toInt() ?? 6,
   );
 
   final int appId;
@@ -44,6 +50,15 @@ final class ZegoJoinTicket {
 
   /// «اللايف 6 بالكتير»: 6 learners + the teacher.
   final int maxMembers;
+
+  /// The room header (P11).
+  final String titleAr;
+  final String level;
+  final int seatsMax;
+
+  /// `class_<id>` → `<id>`.
+  String get classId =>
+      roomId.startsWith('class_') ? roomId.substring(6) : roomId;
 }
 
 /// A live class on ZEGOCLOUD (ADR-0011).
@@ -77,7 +92,24 @@ class ZegoRoomConnection implements LiveRoomConnection, LiveVideoSurface {
 
   final StreamController<List<RoomSeat>> _seats = StreamController.broadcast();
   final StreamController<Widget?> _teacherVideo = StreamController.broadcast();
+  final StreamController<RoomMessage> _messages = StreamController.broadcast();
+  final Completer<void> _ended = Completer<void>();
   List<RoomSeat> _lastSeats = const [];
+
+  @override
+  late final RoomInfo info = RoomInfo(
+    classId: _ticket.classId,
+    titleAr: _ticket.titleAr,
+    level: _ticket.level,
+    seatsMax: _ticket.seatsMax,
+    isTeacher: _ticket.isTeacher,
+  );
+
+  @override
+  Stream<RoomMessage> get messages => _messages.stream;
+
+  @override
+  Future<void> get ended => _ended.future;
 
   String get _myStream => '${_ticket.roomId}_${_ticket.userId}';
 
@@ -171,12 +203,30 @@ class ZegoRoomConnection implements LiveRoomConnection, LiveVideoSurface {
   void _onCommand(String from, String raw) {
     try {
       final j = (jsonDecode(raw) as Map).cast<String, Object?>();
-      if (j['t'] == 'hand') {
-        if (j['up'] == true) {
-          _hands.add(from);
-        } else {
-          _hands.remove(from);
-        }
+      switch (j['t']) {
+        case 'hand':
+          if (j['up'] == true) {
+            _hands.add(from);
+          } else {
+            _hands.remove(from);
+          }
+        case 'say' || 'react':
+          final id = j['id'];
+          if (id is! String || id.length > 32 || _messages.isClosed) return;
+          _messages.add(
+            RoomMessage(
+              from: _users[from] ?? '',
+              kind: j['t'] == 'say'
+                  ? RoomMessageKind.phrase
+                  : RoomMessageKind.reaction,
+              id: id,
+              isMe: false,
+              isTeacher: from == _ticket.teacherUserId,
+            ),
+          );
+        // Only the teacher can end the class for everyone.
+        case 'end' when from == _ticket.teacherUserId:
+          if (!_ended.isCompleted) _ended.complete();
       }
     } on Object {
       // Not ours; ignore.
@@ -241,6 +291,45 @@ class ZegoRoomConnection implements LiveRoomConnection, LiveVideoSurface {
     return const Ok(null);
   }
 
+  Future<Result<void>> _send(String type, String id) async {
+    final code = await _engine.sendCommand(
+      _ticket.roomId,
+      jsonEncode({'t': type, 'id': id}),
+    );
+    if (code != 0) return const Err(OfflineFailure());
+    if (!_messages.isClosed) {
+      _messages.add(
+        RoomMessage(
+          from: _ticket.userName,
+          kind: type == 'say'
+              ? RoomMessageKind.phrase
+              : RoomMessageKind.reaction,
+          id: id,
+          isMe: true,
+          isTeacher: _ticket.isTeacher,
+        ),
+      );
+    }
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> say(String phraseId) => _send('say', phraseId);
+
+  @override
+  Future<Result<void>> react(String reactionId) => _send('react', reactionId);
+
+  @override
+  Future<Result<void>> announceEnd() async {
+    if (!_ticket.isTeacher) return const Err(PermissionDeniedFailure());
+    final code = await _engine.sendCommand(
+      _ticket.roomId,
+      jsonEncode({'t': 'end'}),
+    );
+    if (!_ended.isCompleted) _ended.complete();
+    return code == 0 ? const Ok(null) : const Err(OfflineFailure());
+  }
+
   @override
   Future<void> leave() async {
     if (_left) return;
@@ -263,5 +352,6 @@ class ZegoRoomConnection implements LiveRoomConnection, LiveVideoSurface {
     }
     await _seats.close();
     await _teacherVideo.close();
+    await _messages.close();
   }
 }

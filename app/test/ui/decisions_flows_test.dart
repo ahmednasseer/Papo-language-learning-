@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:papo/app/providers.dart';
@@ -32,6 +34,24 @@ class _QuietRoom implements LiveRoomConnection {
   Future<Result<void>> setMic({required bool on}) async => const Ok(null);
   @override
   Future<Result<void>> raiseHand({required bool up}) async => const Ok(null);
+  @override
+  RoomInfo get info => const RoomInfo(
+    classId: 'c1',
+    titleAr: 'اطلب أكلك في مطعم',
+    level: 'A1',
+    seatsMax: 6,
+    isTeacher: false,
+  );
+  @override
+  Stream<RoomMessage> get messages => const Stream.empty();
+  @override
+  Future<void> get ended => Completer<void>().future;
+  @override
+  Future<Result<void>> say(String phraseId) async => const Ok(null);
+  @override
+  Future<Result<void>> react(String reactionId) async => const Ok(null);
+  @override
+  Future<Result<void>> announceEnd() async => const Ok(null);
   @override
   Future<void> leave() async {}
 }
@@ -114,7 +134,7 @@ void main() {
         overrides: [liveServiceProvider.overrideWithValue(live)],
       );
       await expectAccessible(tester);
-      await tapVisible(tester, find.text('هدية للمدرّس'));
+      await tapVisible(tester, find.bySemanticsLabel('هدية للمدرّس'));
       expect(find.text('كوباية شاي'), findsOneWidget);
       expect(find.text('10 جوهرة'), findsOneWidget);
       expect(
@@ -140,7 +160,7 @@ void main() {
       location: '/live/room/c1',
       overrides: [liveServiceProvider.overrideWithValue(live)],
     );
-    await tapVisible(tester, find.text('هدية للمدرّس'));
+    await tapVisible(tester, find.bySemanticsLabel('هدية للمدرّس'));
     await tester.tap(find.text('كتاب'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('أرسل'));

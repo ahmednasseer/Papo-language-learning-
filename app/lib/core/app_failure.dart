@@ -66,3 +66,18 @@ final class PurchaseBlockedFailure extends AppFailure {
 final class NotEnoughGemsFailure extends AppFailure {
   const new();
 }
+
+/// A service this build was made without (no backend URL, no ZEGOCLOUD
+/// app): the screen says what is missing and what to do instead
+/// («مفيش مسار مقطوع»).
+final class NotSetUpFailure extends AppFailure {
+  const new();
+}
+
+/// Why the server refused a new live class; each has its own message.
+enum CreateClassRefusal { title, level, time, seats, price, overlap }
+
+final class CreateClassFailure extends AppFailure {
+  const new(this.reason);
+  final CreateClassRefusal reason;
+}
