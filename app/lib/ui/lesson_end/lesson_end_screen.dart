@@ -18,6 +18,7 @@ import 'package:papo/ui/home/home_view_model.dart';
 import 'package:papo/ui/lesson_end/lesson_end_view_model.dart';
 import 'package:papo/ui/lesson_end/widgets/celebration_series.dart';
 import 'package:papo/ui/onboarding/sign_in_sheet.dart';
+import 'package:papo/ui/shop/flame_moment.dart';
 
 /// One lesson-end screen («احتفال قصير», «بداية ونهاية حلوة»): a short
 /// celebration that stops,
@@ -80,10 +81,18 @@ class _EndFlow extends StatefulWidget {
 
 class _EndFlowState extends State<_EndFlow> {
   bool _seriesDone = false;
+  bool _flameDone = false;
 
   @override
   Widget build(BuildContext context) {
     final still = widget.state.fewerCelebrations || context.motion.reduced;
+    // «ولّع الشعلة»: once a day, after the series and before the summary.
+    if ((still || _seriesDone) && widget.state.lightFlame && !_flameDone) {
+      return FlameMoment(
+        days: widget.state.result.streakDays,
+        onDone: () => setState(() => _flameDone = true),
+      );
+    }
     if (still || _seriesDone) {
       return _EndBody(state: widget.state, onDone: widget.onDone);
     }

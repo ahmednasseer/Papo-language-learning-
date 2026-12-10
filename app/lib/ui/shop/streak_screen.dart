@@ -11,9 +11,9 @@ import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/papo_icon.dart';
 import 'package:papo/ui/core/widgets/papo_kit.dart';
 import 'package:papo/ui/core/widgets/papo_mascot.dart';
-import 'package:papo/ui/core/widgets/svga/svga_view.dart';
 import 'package:papo/ui/home/home_view_model.dart';
 import 'package:papo/ui/shop/streak_calendar.dart';
+import 'package:papo/ui/shop/streak_week.dart';
 
 /// The server's streak state; the chest sheet refreshes it after a claim.
 final FutureProvider<Result<StreakState>> streakStateProvider =
@@ -21,8 +21,10 @@ final FutureProvider<Result<StreakState>> streakStateProvider =
       (ref) => ref.watch(economyRepositoryProvider).streak(),
     );
 
-/// «سلسلتي» (P6): calendar and free protection («سلسلة بتسامح», «حماية
-/// السلسلة»). One door: حسابي ← سلسلتي («باب واحد لكل صفحة»).
+/// «سلسلتي» (P6): the lit flame and the count, this week, the next goal, the
+/// month and free protection («سلسلة بتسامح», «حماية السلسلة»). One door:
+/// حسابي ← سلسلتي («باب واحد لكل صفحة»). Goals are milestones to look
+/// forward to, never a loss to fear («ممنوع العداد وبيع حماية السلسلة»).
 class StreakScreen extends StatelessWidget {
   const new({super.key});
 
@@ -56,39 +58,13 @@ class _StreakBody extends ConsumerWidget {
       AsyncValue(value: Ok(value: final s)) => ListView(
         padding: EdgeInsetsDirectional.all(m.space4),
         children: [
-          PapoCard(
-            color: c.rewardSoft,
-            borderColor: c.rewardSoft,
-            edgeColor: c.border,
-            child: Row(
-              children: [
-                SvgaIcon(
-                  'flame',
-                  fallback: PapoIcons.flame,
-                  size: m.space6 * 1.5,
-                ),
-                SizedBox(width: m.space2),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.streakDays(home?.progress.streakDays ?? 0),
-                        style: text.headlineSmall?.copyWith(
-                          color: c.rewardDeep,
-                        ),
-                      ),
-                      Text(
-                        l.streakBest(s.best),
-                        style: text.bodyMedium?.copyWith(color: c.inkMuted),
-                      ),
-                    ],
-                  ),
-                ),
-                PapoMascot(size: m.nodeSize, mood: PapoMood.happy),
-              ],
-            ),
-          ),
+          _StreakHero(days: home?.progress.streakDays ?? 0, best: s.best),
+          SizedBox(height: m.space4),
+          SectionTitle(l.streakWeekTitle),
+          SizedBox(height: m.space2),
+          StreakWeek(studied: s.studiedDays, today: DateTime.now()),
+          SizedBox(height: m.space4),
+          _StreakGoal(days: home?.progress.streakDays ?? 0),
           if ((home?.progress.streakDays ?? 0) == 0 &&
               s.studiedDays.isNotEmpty) ...[
             SizedBox(height: m.space2),
@@ -164,5 +140,110 @@ class _StreakBody extends ConsumerWidget {
       ),
       _ => const SizedBox.shrink(),
     };
+  }
+}
+
+/// The hero: Papo hugging the lit flame, the day count, the best streak.
+class _StreakHero extends StatelessWidget {
+  const new({required this.days, required this.best});
+
+  final int days;
+  final int best;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final m = context.metrics;
+    final l = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return Container(
+      padding: EdgeInsetsDirectional.all(m.space4),
+      decoration: BoxDecoration(
+        color: c.rewardSoft,
+        borderRadius: BorderRadius.circular(m.radiusLarge),
+        boxShadow: [
+          BoxShadow(color: c.rewardSoftEdge, offset: Offset(0, m.cardEdge)),
+        ],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              container: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '$days',
+                    style: text.displayMedium?.copyWith(color: c.rewardDeep),
+                  ),
+                  Text(
+                    l.streakDays(days),
+                    style: text.titleMedium?.copyWith(color: c.rewardDeep),
+                  ),
+                  SizedBox(height: m.space1),
+                  Text(
+                    l.streakHeroBest(best),
+                    style: text.bodyMedium?.copyWith(color: c.rewardDeep),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          PapoMascot(
+            size: m.nodeSizeCurrent * 1.6,
+            scene: PapoScene.flame,
+            play: days > 0,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The next streak goal (7, 14, 30, 50, 100, 180, 365 days) as a bar.
+class _StreakGoal extends StatelessWidget {
+  const new({required this.days});
+
+  final int days;
+
+  static const goals = [7, 14, 30, 50, 100, 180, 365];
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final m = context.metrics;
+    final l = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final goal = goals.firstWhere((g) => g > days, orElse: () => days + 1);
+    return PapoCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(l.streakGoalTitle, style: text.titleMedium)),
+              Text(
+                l.streakGoalProgress(days, goal),
+                style: text.labelLarge?.copyWith(color: c.rewardDeep),
+              ),
+            ],
+          ),
+          SizedBox(height: m.space2),
+          // The line above says it in words; the bar is decoration.
+          ExcludeSemantics(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(m.radiusPill),
+              child: LinearProgressIndicator(
+                value: days / goal,
+                minHeight: m.space3,
+                color: c.reward,
+                backgroundColor: c.locked,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

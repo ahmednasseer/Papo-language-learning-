@@ -15,7 +15,12 @@ final class LessonEndUiState {
     required this.askReminder,
     required this.askSaveProgress,
     required this.fewerCelebrations,
+    this.lightFlame = false,
   });
+
+  /// The first lesson of the day: the learner lights the streak flame
+  /// («ولّع الشعلة»). Not while the streak is paused («حماية السلسلة»).
+  final bool lightFlame;
 
   /// `null` for a review session: there is no authored lesson behind it.
   final Lesson? lesson;
@@ -59,6 +64,10 @@ class LessonEndViewModel extends AsyncNotifier<LessonEndUiState> {
         : progress.lastResult(lessonId));
     final settings = await ref.watch(settingsControllerProvider.future);
     final auth = ref.watch(authServiceProvider);
+    final today = switch (await progress.snapshot()) {
+      Ok(:final value) => value.todayLessonIds,
+      Err() => const <String>[],
+    };
     return switch (result) {
       Ok(:final value) => LessonEndUiState(
         lesson: lesson,
@@ -66,6 +75,7 @@ class LessonEndViewModel extends AsyncNotifier<LessonEndUiState> {
         askReminder: settings.reminderMinutes == null,
         askSaveProgress: auth.available && auth.currentUser == null,
         fewerCelebrations: settings.fewerCelebrations,
+        lightFlame: !isReview && !settings.streakPaused && today.length == 1,
       ),
       Err(:final failure) => throw LessonEndLoadError(failure),
     };
