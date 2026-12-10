@@ -2910,4 +2910,364 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exSayWordsLater => 'مش دلوقتي';
+
+  @override
+  String get failureNotSetUp =>
+      'الخدمة دي محتاجة سيرفر Papo، ولسه مش متوصّل في النسخة دي.';
+
+  @override
+  String get classRefusedTitle => 'اكتب عنوان للحصة، 3 حروف على الأقل.';
+
+  @override
+  String get classRefusedLevel => 'اختار مستوى من A1 لـ B2.';
+
+  @override
+  String get classRefusedTime =>
+      'الميعاد لازم يكون بعد ربع ساعة على الأقل، وفي خلال شهرين.';
+
+  @override
+  String get classRefusedSeats => 'الأماكن من 1 لـ 6 بس.';
+
+  @override
+  String get classRefusedPrice => 'اختار سعر من الأسعار الثابتة.';
+
+  @override
+  String get classRefusedOverlap =>
+      'عندك حصة تانية قريبة من الميعاد ده. اختار ميعاد تاني.';
+
+  @override
+  String liveRoomHeader(String level, String title) {
+    return 'حصة $level · $title';
+  }
+
+  @override
+  String liveRoomId(String id) {
+    return 'المعرّف: $id';
+  }
+
+  @override
+  String get liveLeave => 'اطلع من الحصة';
+
+  @override
+  String get liveTeacherBadge => 'المدرّس';
+
+  @override
+  String get liveSeatEmpty => 'مكان فاضي';
+
+  @override
+  String get liveSeatLocked => 'مكان مقفول';
+
+  @override
+  String get liveMicOffLabel => 'المايك مقفول';
+
+  @override
+  String get liveWelcomeTitle => 'أهلاً بيك في Papo لايف!';
+
+  @override
+  String get liveWelcomeBody =>
+      'دي حصة تعليمية على Papo. اتكلم ألماني براحتك، واحترم المدرّس وزمايلك، وفريق Papo بيتابع الحصص طول الوقت. لو شفت أي حاجة مش مناسبة بلّغ عنها فورًا.';
+
+  @override
+  String get liveCameraNote => 'الكاميرا للمدرّس بس. إنت صوت بس، ومحدش بيشوفك.';
+
+  @override
+  String get liveTeacherCameraNote => 'الكاميرا شغالة عندك بس، والطلاب صوت بس.';
+
+  @override
+  String get liveChat => 'قول جملة';
+
+  @override
+  String get liveChatTitle => 'جمل جاهزة للحصة';
+
+  @override
+  String get liveChatNote =>
+      'الشات في الحصة جمل جاهزة بس، علشان الحصة آمنة لكل الأعمار.';
+
+  @override
+  String get liveReactions => 'تفاعل';
+
+  @override
+  String get liveReactionsTitle => 'تفاعل مع الحصة';
+
+  @override
+  String get liveReactClap => 'تصفيق';
+
+  @override
+  String get liveReactHeart => 'حب';
+
+  @override
+  String get liveReactLaugh => 'ضحك';
+
+  @override
+  String get liveReactThumb => 'تمام';
+
+  @override
+  String get livePhraseHello => 'أهلاً بالجميع';
+
+  @override
+  String get livePhraseRepeat => 'ممكن تعيدي تاني؟';
+
+  @override
+  String get livePhraseSlower => 'أبطأ شوية لو سمحت';
+
+  @override
+  String get livePhraseQuestion => 'عندي سؤال';
+
+  @override
+  String get livePhraseUnderstood => 'فهمت';
+
+  @override
+  String get livePhraseThanks => 'شكرًا';
+
+  @override
+  String get liveReportTitle => 'بلّغ عن إيه؟';
+
+  @override
+  String get liveReportAbuse => 'كلام مسيء';
+
+  @override
+  String get liveReportInappropriate => 'محتوى مش مناسب';
+
+  @override
+  String get liveReportOther => 'حاجة تانية';
+
+  @override
+  String get liveReportThanks => 'وصل بلاغك، وفريق Papo هيراجعه دلوقتي.';
+
+  @override
+  String get liveEndClass => 'انهي الحصة';
+
+  @override
+  String get liveEndConfirm => 'تنهي الحصة لكل الطلاب؟ الغرفة هتتقفل.';
+
+  @override
+  String get liveEndYes => 'انهي';
+
+  @override
+  String get liveKeep => 'كمّل الحصة';
+
+  @override
+  String get liveUnavailableNotSetUpTitle => 'الحصص اللايف لسه مش شغالة هنا';
+
+  @override
+  String get liveUnavailableNotSetUpBody =>
+      'دخول الغرفة محتاج سيرفر الحصص والصوت، وده لسه مش متوصّل في النسخة دي.';
+
+  @override
+  String get liveUnavailableNotSetUpDo =>
+      'اتمرن على كلام الحصة مع Papo AI لحد ما الحصص تشتغل.';
+
+  @override
+  String get liveUnavailableOfflineTitle => 'مش قادرين نوصل للحصة';
+
+  @override
+  String get liveUnavailableOfflineBody =>
+      'النت فاصل، أو سيرفر الحصص مش بيرد دلوقتي.';
+
+  @override
+  String get liveUnavailableOfflineDo => 'اتأكد من النت وجرّب تاني.';
+
+  @override
+  String get liveUnavailableClosedTitle => 'الغرفة مش مفتوحة ليك دلوقتي';
+
+  @override
+  String get liveUnavailableClosedBody =>
+      'الغرفة بتفتح قبل الحصة بـ 10 دقايق، وللي حاجز الحصة بس.';
+
+  @override
+  String get liveUnavailableClosedDo =>
+      'احجز الحصة من صفحة الحصص، أو ارجع في ميعادها.';
+
+  @override
+  String get liveUnavailableOtherTitle => 'حصلت مشكلة في دخول الحصة';
+
+  @override
+  String get liveWhatToDo => 'تعمل إيه؟';
+
+  @override
+  String get liveTryAgain => 'جرّب تاني';
+
+  @override
+  String get liveBackToClasses => 'ارجع للحصص';
+
+  @override
+  String get liveEndedTitle => 'الحصة خلصت';
+
+  @override
+  String get liveEndedBody =>
+      'شكرًا إنك حضرت! المدرّس هيعلّم على الغلطات اللي محتاجة تمرين، وهتلاقيها في «بعد آخر حصة» في صفحة الحصص.';
+
+  @override
+  String get liveEndedPractice => 'اتمرن مع Papo AI';
+
+  @override
+  String get liveEndedTeacherTitle => 'خلّصت الحصة';
+
+  @override
+  String get liveEndedTeacherBody =>
+      'الغرفة اتقفلت لكل الطلاب. شكرًا على وقتك!';
+
+  @override
+  String get liveEndedTeacherBack => 'ارجع للوحتي';
+
+  @override
+  String get teacherNotSetUpTitle => 'أدوات المدرّسين لسه مش شغالة هنا';
+
+  @override
+  String get teacherPendingTitle => 'مستني الموافقة';
+
+  @override
+  String teacherPendingBody(String name) {
+    return 'طلبك وصل يا $name. فريق Papo بيراجع الطلبات في خلال 3 أيام.';
+  }
+
+  @override
+  String get teacherStepSent => 'قدّمت الطلب';
+
+  @override
+  String get teacherStepReview => 'فريق Papo بيراجع طلبك';
+
+  @override
+  String get teacherStepCall => 'مكالمة 15 دقيقة وحصة تجريبية قصيرة';
+
+  @override
+  String get teacherStepFirst => 'أول حصة ليك على Papo';
+
+  @override
+  String get teacherRefresh => 'حدّث الحالة';
+
+  @override
+  String get teacherRejectedTitle => 'طلبك ما اتقبلش المرة دي';
+
+  @override
+  String teacherRejectedNote(String note) {
+    return 'رسالة فريق Papo: $note';
+  }
+
+  @override
+  String get teacherRejectedAgain => 'تقدر تعدّل طلبك وتقدّم تاني.';
+
+  @override
+  String teacherHello(String name) {
+    return 'أهلاً يا $name';
+  }
+
+  @override
+  String get teacherApprovedLine =>
+      'إنت مدرّس معتمد على Papo. اعمل حصصك، وادخل الغرفة في ميعادها.';
+
+  @override
+  String get teacherNewClass => 'اعمل حصة';
+
+  @override
+  String get teacherMyClasses => 'حصصك الجاية';
+
+  @override
+  String get teacherNoClasses => 'لسه ما عملتش حصص. اعمل أول حصة ليك.';
+
+  @override
+  String get teacherEnterRoom => 'ادخل الغرفة';
+
+  @override
+  String get teacherRoomOpensLater => 'الغرفة بتفتح قبل الحصة بـ 10 دقايق';
+
+  @override
+  String get teacherClassMade => 'اتعملت الحصة، وبقت ظاهرة للطلاب.';
+
+  @override
+  String get newClassTitle => 'حصة جديدة';
+
+  @override
+  String get newClassName => 'عنوان الحصة بالعربي';
+
+  @override
+  String get newClassNameDe => 'العنوان بالألماني (اختياري)';
+
+  @override
+  String get newClassLevel => 'المستوى';
+
+  @override
+  String get newClassKind => 'نوع الحصة';
+
+  @override
+  String get newClassDay => 'اليوم';
+
+  @override
+  String newClassTime(String time) {
+    return 'الساعة $time';
+  }
+
+  @override
+  String get newClassSeats => 'عدد الطلاب';
+
+  @override
+  String get newClassSeatsMore => 'زوّد مكان';
+
+  @override
+  String get newClassSeatsLess => 'قلّل مكان';
+
+  @override
+  String get newClassPrice => 'السعر';
+
+  @override
+  String get newClassPriceNote =>
+      'السعر ثابت وظاهر للطلاب قبل الحجز، والإلغاء قبل الحصة بيرجّع الجواهر كلها. الحصص اللي ببلاش مهمة علشان التعلّم ما يتقفلش.';
+
+  @override
+  String get newClassCreate => 'اعمل الحصة';
+
+  @override
+  String newClassSummary(String day, String time) {
+    return '$day الساعة $time · 45 دقيقة';
+  }
+
+  @override
+  String get adminTitle => 'طلبات المدرّسين';
+
+  @override
+  String get adminOnly => 'الصفحة دي لفريق Papo بس.';
+
+  @override
+  String get adminEmpty => 'مفيش طلبات دلوقتي.';
+
+  @override
+  String get adminPending => 'مستني';
+
+  @override
+  String get adminApproved => 'اتوافق';
+
+  @override
+  String get adminRejected => 'اترفض';
+
+  @override
+  String get adminApprove => 'وافق';
+
+  @override
+  String get adminReject => 'ارفض';
+
+  @override
+  String adminRejectTitle(String name) {
+    return 'ترفض طلب $name؟';
+  }
+
+  @override
+  String get adminRejectNote => 'سبب قصير للمدرّس (اختياري)';
+
+  @override
+  String adminCert(String cert) {
+    return 'الشهادة: $cert';
+  }
+
+  @override
+  String adminApprovedSnack(String name) {
+    return 'اتوافق على $name.';
+  }
+
+  @override
+  String adminRejectedSnack(String name) {
+    return 'اترفض طلب $name.';
+  }
+
+  @override
+  String get adminCancel => 'رجوع';
 }

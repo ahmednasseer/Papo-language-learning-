@@ -4629,6 +4629,654 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مش دلوقتي'**
   String get exSayWordsLater;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمة دي محتاجة سيرفر Papo، ولسه مش متوصّل في النسخة دي.'**
+  String get failureNotSetUp;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنوان للحصة، 3 حروف على الأقل.'**
+  String get classRefusedTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار مستوى من A1 لـ B2.'**
+  String get classRefusedLevel;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الميعاد لازم يكون بعد ربع ساعة على الأقل، وفي خلال شهرين.'**
+  String get classRefusedTime;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأماكن من 1 لـ 6 بس.'**
+  String get classRefusedSeats;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار سعر من الأسعار الثابتة.'**
+  String get classRefusedPrice;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'عندك حصة تانية قريبة من الميعاد ده. اختار ميعاد تاني.'**
+  String get classRefusedOverlap;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'حصة {level} · {title}'**
+  String liveRoomHeader(String level, String title);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'المعرّف: {id}'**
+  String liveRoomId(String id);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلع من الحصة'**
+  String get liveLeave;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'المدرّس'**
+  String get liveTeacherBadge;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان فاضي'**
+  String get liveSeatEmpty;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان مقفول'**
+  String get liveSeatLocked;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'المايك مقفول'**
+  String get liveMicOffLabel;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بيك في Papo لايف!'**
+  String get liveWelcomeTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'دي حصة تعليمية على Papo. اتكلم ألماني براحتك، واحترم المدرّس وزمايلك، وفريق Papo بيتابع الحصص طول الوقت. لو شفت أي حاجة مش مناسبة بلّغ عنها فورًا.'**
+  String get liveWelcomeBody;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاميرا للمدرّس بس. إنت صوت بس، ومحدش بيشوفك.'**
+  String get liveCameraNote;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الكاميرا شغالة عندك بس، والطلاب صوت بس.'**
+  String get liveTeacherCameraNote;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'قول جملة'**
+  String get liveChat;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'جمل جاهزة للحصة'**
+  String get liveChatTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الشات في الحصة جمل جاهزة بس، علشان الحصة آمنة لكل الأعمار.'**
+  String get liveChatNote;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاعل'**
+  String get liveReactions;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاعل مع الحصة'**
+  String get liveReactionsTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفيق'**
+  String get liveReactClap;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'حب'**
+  String get liveReactHeart;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'ضحك'**
+  String get liveReactLaugh;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'تمام'**
+  String get liveReactThumb;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بالجميع'**
+  String get livePhraseHello;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'ممكن تعيدي تاني؟'**
+  String get livePhraseRepeat;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'أبطأ شوية لو سمحت'**
+  String get livePhraseSlower;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'عندي سؤال'**
+  String get livePhraseQuestion;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'فهمت'**
+  String get livePhraseUnderstood;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'شكرًا'**
+  String get livePhraseThanks;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'بلّغ عن إيه؟'**
+  String get liveReportTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'كلام مسيء'**
+  String get liveReportAbuse;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'محتوى مش مناسب'**
+  String get liveReportInappropriate;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'حاجة تانية'**
+  String get liveReportOther;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل بلاغك، وفريق Papo هيراجعه دلوقتي.'**
+  String get liveReportThanks;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'انهي الحصة'**
+  String get liveEndClass;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'تنهي الحصة لكل الطلاب؟ الغرفة هتتقفل.'**
+  String get liveEndConfirm;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'انهي'**
+  String get liveEndYes;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل الحصة'**
+  String get liveKeep;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الحصص اللايف لسه مش شغالة هنا'**
+  String get liveUnavailableNotSetUpTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول الغرفة محتاج سيرفر الحصص والصوت، وده لسه مش متوصّل في النسخة دي.'**
+  String get liveUnavailableNotSetUpBody;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اتمرن على كلام الحصة مع Papo AI لحد ما الحصص تشتغل.'**
+  String get liveUnavailableNotSetUpDo;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'مش قادرين نوصل للحصة'**
+  String get liveUnavailableOfflineTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'النت فاصل، أو سيرفر الحصص مش بيرد دلوقتي.'**
+  String get liveUnavailableOfflineBody;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اتأكد من النت وجرّب تاني.'**
+  String get liveUnavailableOfflineDo;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرفة مش مفتوحة ليك دلوقتي'**
+  String get liveUnavailableClosedTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرفة بتفتح قبل الحصة بـ 10 دقايق، وللي حاجز الحصة بس.'**
+  String get liveUnavailableClosedBody;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز الحصة من صفحة الحصص، أو ارجع في ميعادها.'**
+  String get liveUnavailableClosedDo;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'حصلت مشكلة في دخول الحصة'**
+  String get liveUnavailableOtherTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'تعمل إيه؟'**
+  String get liveWhatToDo;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب تاني'**
+  String get liveTryAgain;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجع للحصص'**
+  String get liveBackToClasses;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الحصة خلصت'**
+  String get liveEndedTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'شكرًا إنك حضرت! المدرّس هيعلّم على الغلطات اللي محتاجة تمرين، وهتلاقيها في «بعد آخر حصة» في صفحة الحصص.'**
+  String get liveEndedBody;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اتمرن مع Papo AI'**
+  String get liveEndedPractice;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'خلّصت الحصة'**
+  String get liveEndedTeacherTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرفة اتقفلت لكل الطلاب. شكرًا على وقتك!'**
+  String get liveEndedTeacherBody;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'ارجع للوحتي'**
+  String get liveEndedTeacherBack;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوات المدرّسين لسه مش شغالة هنا'**
+  String get teacherNotSetUpTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'مستني الموافقة'**
+  String get teacherPendingTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك وصل يا {name}. فريق Papo بيراجع الطلبات في خلال 3 أيام.'**
+  String teacherPendingBody(String name);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'قدّمت الطلب'**
+  String get teacherStepSent;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'فريق Papo بيراجع طلبك'**
+  String get teacherStepReview;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'مكالمة 15 دقيقة وحصة تجريبية قصيرة'**
+  String get teacherStepCall;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'أول حصة ليك على Papo'**
+  String get teacherStepFirst;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّث الحالة'**
+  String get teacherRefresh;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبك ما اتقبلش المرة دي'**
+  String get teacherRejectedTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالة فريق Papo: {note}'**
+  String teacherRejectedNote(String note);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدر تعدّل طلبك وتقدّم تاني.'**
+  String get teacherRejectedAgain;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً يا {name}'**
+  String teacherHello(String name);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'إنت مدرّس معتمد على Papo. اعمل حصصك، وادخل الغرفة في ميعادها.'**
+  String get teacherApprovedLine;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اعمل حصة'**
+  String get teacherNewClass;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'حصصك الجاية'**
+  String get teacherMyClasses;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه ما عملتش حصص. اعمل أول حصة ليك.'**
+  String get teacherNoClasses;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخل الغرفة'**
+  String get teacherEnterRoom;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرفة بتفتح قبل الحصة بـ 10 دقايق'**
+  String get teacherRoomOpensLater;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اتعملت الحصة، وبقت ظاهرة للطلاب.'**
+  String get teacherClassMade;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'حصة جديدة'**
+  String get newClassTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الحصة بالعربي'**
+  String get newClassName;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان بالألماني (اختياري)'**
+  String get newClassNameDe;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى'**
+  String get newClassLevel;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الحصة'**
+  String get newClassKind;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get newClassDay;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة {time}'**
+  String newClassTime(String time);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الطلاب'**
+  String get newClassSeats;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'زوّد مكان'**
+  String get newClassSeatsMore;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'قلّل مكان'**
+  String get newClassSeatsLess;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر'**
+  String get newClassPrice;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر ثابت وظاهر للطلاب قبل الحجز، والإلغاء قبل الحصة بيرجّع الجواهر كلها. الحصص اللي ببلاش مهمة علشان التعلّم ما يتقفلش.'**
+  String get newClassPriceNote;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اعمل الحصة'**
+  String get newClassCreate;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'{day} الساعة {time} · 45 دقيقة'**
+  String newClassSummary(String day, String time);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات المدرّسين'**
+  String get adminTitle;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة دي لفريق Papo بس.'**
+  String get adminOnly;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش طلبات دلوقتي.'**
+  String get adminEmpty;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'مستني'**
+  String get adminPending;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اتوافق'**
+  String get adminApproved;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اترفض'**
+  String get adminRejected;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'وافق'**
+  String get adminApprove;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'ارفض'**
+  String get adminReject;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'ترفض طلب {name}؟'**
+  String adminRejectTitle(String name);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب قصير للمدرّس (اختياري)'**
+  String get adminRejectNote;
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهادة: {cert}'**
+  String adminCert(String cert);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اتوافق على {name}.'**
+  String adminApprovedSnack(String name);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'اترفض طلب {name}.'**
+  String adminRejectedSnack(String name);
+
+  /// Live and teacher journeys («مفيش مسار مقطوع», ADR-0035).
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get adminCancel;
 }
 
 class _AppLocalizationsDelegate

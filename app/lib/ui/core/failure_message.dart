@@ -22,6 +22,15 @@ String failureMessage(AppLocalizations l10n, AppFailure failure) =>
       PurchaseBlockedFailure(reason: PurchaseBlock.monthlyCap) =>
         l10n.failureMonthlyCap,
       NotEnoughGemsFailure() => l10n.failureNotEnoughGems,
+      NotSetUpFailure() => l10n.failureNotSetUp,
+      CreateClassFailure(:final reason) => switch (reason) {
+        CreateClassRefusal.title => l10n.classRefusedTitle,
+        CreateClassRefusal.level => l10n.classRefusedLevel,
+        CreateClassRefusal.time => l10n.classRefusedTime,
+        CreateClassRefusal.seats => l10n.classRefusedSeats,
+        CreateClassRefusal.price => l10n.classRefusedPrice,
+        CreateClassRefusal.overlap => l10n.classRefusedOverlap,
+      },
     };
 
 /// «شكل الأرقام متثبّت»: digits are pinned explicitly. Papo shows Western

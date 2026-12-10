@@ -28,6 +28,8 @@ export interface PapoProps extends StackProps {
   aiGlobalDailyTurns: number;
   androidPackage: string;
   minSupportedBuild: number;
+  /** ADR-0035: Firebase user ids allowed to approve teachers, besides the `admin` custom claim. */
+  adminUids?: string[];
 }
 
 /**
@@ -103,6 +105,7 @@ export class PapoStack extends Stack {
     const packsFn = fn('PacksManifest', 'packsHandler', { CDN_URL: `https://${cdn.distributionDomainName}` });
     const purchasesFn = fn('Purchases', 'purchasesHandler', { ANDROID_PACKAGE: props.androidPackage }, 20);
     const liveFn = fn('Live', 'liveHandler');
+    const adminFn = fn('Admin', 'adminHandler', { ADMIN_UIDS: (props.adminUids ?? []).join(',') });
 
     // Least privilege per function («user ID من التوكن»).
     table.grantReadWriteData(syncFn);
@@ -110,6 +113,7 @@ export class PapoStack extends Stack {
     table.grantReadWriteData(aiFn);
     table.grantReadWriteData(purchasesFn);
     table.grantReadWriteData(liveFn);
+    table.grantReadWriteData(adminFn);
 
     // Secrets in SSM Parameter Store only (ADR-0011): each function reads its own.
     const ssmRead = (f: typeof aiFn, names: string[]) =>
@@ -148,6 +152,7 @@ export class PapoStack extends Stack {
     api.addRoutes({ path: '/v1/packs', methods: [HttpMethod.GET], integration: new HttpLambdaIntegration('PacksI', packsFn) });
     api.addRoutes({ path: '/v1/purchases/{proxy+}', methods: [HttpMethod.POST], integration: new HttpLambdaIntegration('PurchasesI', purchasesFn) });
     api.addRoutes({ path: '/v1/live/{proxy+}', methods: [HttpMethod.POST], integration: new HttpLambdaIntegration('LiveI', liveFn) });
+    api.addRoutes({ path: '/v1/admin/{proxy+}', methods: [HttpMethod.POST], integration: new HttpLambdaIntegration('AdminI', adminFn) });
 
     // «تكلفة الباك إند»: alert at $1 and $5 a month, by email.
     for (const amount of [1, 5]) {

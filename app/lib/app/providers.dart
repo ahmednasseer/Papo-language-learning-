@@ -23,6 +23,7 @@ import 'package:papo/data/repositories/stories_repository.dart';
 import 'package:papo/data/services/ai_service.dart';
 import 'package:papo/data/services/audio_service.dart';
 import 'package:papo/data/services/auth_service.dart';
+import 'package:papo/data/services/admin_service.dart';
 import 'package:papo/data/services/aws_live_service.dart';
 import 'package:papo/data/services/aws_sync_service.dart';
 import 'package:papo/data/services/billing_service.dart';
@@ -296,6 +297,17 @@ final liveServiceProvider = Provider<LiveService>((ref) {
     auth: ref.watch(authServiceProvider),
     logger: ref.watch(loggerProvider),
     engineFactory: ref.watch(zegoEngineFactoryProvider),
+  );
+});
+
+/// Teacher applications for the Papo team (ADR-0035). The server decides
+/// who is an admin.
+final adminServiceProvider = Provider<AdminService>((ref) {
+  if (!AppConfig.hasBackend) return const NoBackendAdminService();
+  return AwsAdminService(
+    baseUrl: Uri.parse(AppConfig.apiBaseUrl),
+    auth: ref.watch(authServiceProvider),
+    logger: ref.watch(loggerProvider),
   );
 });
 
