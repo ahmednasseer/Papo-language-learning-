@@ -6,7 +6,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:papo/app/providers.dart';
+import 'package:papo/data/db/app_database.dart';
+import 'package:papo/ui/lesson/lesson_screen.dart';
+import 'package:papo/ui/return_journey/return_journey_screen.dart';
 
 import '../../testing/fakes.dart';
 import '../../testing/pump_app.dart';
@@ -103,7 +107,7 @@ void main() {
     await _label(t, 'متابعة');
     await _shot(t, 'end', 'first');
     for (var i = 0; i < 6; i++) {
-      final next = find.bySemanticsLabel(RegExp('^(كمّل|متابعة|التالي)\$'));
+      final next = find.bySemanticsLabel(RegExp(r'^(كمّل|متابعة|التالي)$'));
       if (next.evaluate().isEmpty) break;
       await tapVisible(t, next.first);
       await _shot(t, 'end', 'step${i + 2}');
@@ -117,7 +121,42 @@ void main() {
 
   testWidgets('welcome_back', (t) async {
     await _fonts();
-    await pumpPapo(t, location: '/welcome-back', textScale: 1);
+    final widget = FakeHomeWidgetService();
+    final app = await pumpPapo(
+      t,
+      textScale: 1,
+      overrides: [
+        authServiceProvider.overrideWithValue(
+          const FakeAuthService(displayName: 'أحمد نصير'),
+        ),
+        homeWidgetServiceProvider.overrideWithValue(widget),
+      ],
+    );
+    final old = DateTime.now().subtract(const Duration(days: 40));
+    for (final id in ['w-hallo', 'w-danke', 'w-bitte']) {
+      await app.db
+          .into(app.db.knowledgeStates)
+          .insert(
+            KnowledgeStatesCompanion.insert(
+              kcId: id,
+              kind: 'word',
+              difficulty: 5,
+              stability: 1,
+              lastReview: old,
+              reps: 1,
+              lapses: 0,
+              firstLearned: old,
+            ),
+          );
+    }
+    GoRouter.of(t.element(find.byType(Navigator).last)).go('/welcome-back');
+    await t.pumpAndSettle();
+    await t.runAsync(
+      () => precacheImage(
+        const AssetImage('assets/images/papo.png'),
+        t.element(find.byType(ReturnJourneyScreen)),
+      ),
+    );
     await _phone(t);
     await _shot(t, 'return', 'hello');
     await _label(t, 'يلا بينا');
@@ -130,15 +169,63 @@ void main() {
     await _label(t, 'ألتزم بـ 10 دقايق');
     await _shot(t, 'return', 'promise');
     await _label(t, 'ده وعدي');
-    if (find.text('يلا نراجع').evaluate().isNotEmpty) {
-      await _shot(t, 'return', 'review');
-      await _text(t, 'بعدين');
-    }
+    await _shot(t, 'return', 'review');
+    await _label(t, 'يلا نراجع');
+    // The review itself is the lesson flow; here it is marked finished.
+    await app.db
+        .into(app.db.lessonCompletions)
+        .insert(
+          LessonCompletionsCompanion.insert(
+            lessonId: 'review-shot',
+            completedAt: DateTime.now(),
+            xpPending: 10,
+            perfect: true,
+            newWords: 0,
+          ),
+        );
+    GoRouter.of(t.element(find.byType(LessonScreen))).pop();
+    await t.pumpAndSettle();
+    await _shot(t, 'return', 'reward');
+    await _label(t, 'كمّل');
     await _shot(t, 'return', 'streak_goal');
     await _label(t, 'ألتزم بـ 7 أيام');
     await _shot(t, 'return', 'reminder');
     await _text(t, 'بعدين');
+    await _shot(t, 'return', 'widget');
+    await _label(t, 'ضيف الويدجت');
     await _shot(t, 'return', 'ready');
+  });
+
+  testWidgets('widget', (t) async {
+    await _fonts();
+    await pumpPapo(
+      t,
+      location: '/welcome-back',
+      textScale: 1,
+      overrides: [
+        homeWidgetServiceProvider.overrideWithValue(
+          FakeHomeWidgetService(pinSupported: false),
+        ),
+      ],
+    );
+    await _phone(t);
+    await _label(t, 'يلا بينا');
+    await _text(t, 'امتحان Goethe أو DTZ');
+    await _label(t, 'كمّل');
+    await _label(t, 'ألتزم بـ 10 دقايق');
+    await _label(t, 'ده وعدي');
+    await _label(t, 'ألتزم بـ 7 أيام');
+    await _text(t, 'بعدين');
+    await _shot(t, 'widget', 'by_hand');
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          backgroundColor: const Color(0xFF2B2640),
+          body: Center(child: _AndroidWidgetLook()),
+        ),
+      ),
+    );
+    await _shot(t, 'widget', 'home_screen');
   });
 
   testWidgets('ai', (t) async {
@@ -189,4 +276,38 @@ void main() {
       await _shot(t, 'live', 'room');
     }
   });
+}
+
+/// What `res/layout/papo_streak_widget.xml` draws on the home screen, for the
+/// screens reference (Flutter cannot photograph a RemoteViews widget).
+class _AndroidWidgetLook extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 200,
+    height: 200,
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: const Color(0xFFFFEBD6),
+      borderRadius: BorderRadius.circular(28),
+    ),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset('assets/images/papo.png', width: 96, height: 96),
+        const SizedBox(height: 6),
+        const Directionality(
+          textDirection: TextDirection.rtl,
+          child: Text(
+            '7 أيام',
+            style: TextStyle(
+              color: Color(0xFF8E3B1C),
+              fontSize: 26,
+              fontWeight: FontWeight.w800,
+              fontFamily: 'Rubik',
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
