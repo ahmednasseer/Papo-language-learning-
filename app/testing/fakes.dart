@@ -15,7 +15,6 @@ import 'package:papo/data/outbox/outbox_store.dart';
 import 'package:papo/data/repositories/gem_shop_repository.dart';
 import 'package:papo/data/repositories/lesson_repository.dart';
 import 'package:papo/data/repositories/progress_repository.dart';
-import 'package:papo/data/services/admin_service.dart';
 import 'package:papo/data/services/ai_service.dart';
 import 'package:papo/data/services/audio_service.dart';
 import 'package:papo/data/services/billing_service.dart';
@@ -773,56 +772,6 @@ class FakeLiveRoom implements LiveRoomConnection {
 
   @override
   Future<void> leave() async => left = true;
-}
-
-/// The Papo team's side: teacher applications in memory. Approving
-/// changes [live]'s teacher state, so the whole journey runs in one test.
-class FakeAdminService implements AdminService {
-  new({this.admin = true, this.live, List<TeacherApplicationView>? list})
-    : list = list ?? [];
-  final bool admin;
-  final FakeLiveService? live;
-  final List<TeacherApplicationView> list;
-  final List<(String, bool, String)> decisions = [];
-
-  @override
-  Future<bool> isAdmin() async => admin;
-
-  @override
-  Future<Result<List<TeacherApplicationView>>> applications() async =>
-      admin ? Ok(List.of(list)) : const Err(PermissionDeniedFailure());
-
-  @override
-  Future<Result<void>> decide(
-    String userId, {
-    required bool approve,
-    String note = '',
-  }) async {
-    if (!admin) return const Err(PermissionDeniedFailure());
-    decisions.add((userId, approve, note));
-    final i = list.indexWhere((a) => a.userId == userId);
-    if (i >= 0) {
-      final a = list[i];
-      list[i] = TeacherApplicationView(
-        userId: a.userId,
-        name: a.name,
-        levels: a.levels,
-        kinds: a.kinds,
-        certificate: a.certificate,
-        status: approve ? TeacherStatus.approved : TeacherStatus.rejected,
-        appliedAt: a.appliedAt,
-      );
-    }
-    final l = live;
-    if (l != null) {
-      l.teacher = TeacherState(
-        status: approve ? TeacherStatus.approved : TeacherStatus.rejected,
-        name: l.teacher.name,
-        note: note,
-      );
-    }
-    return const Ok(null);
-  }
 }
 
 /// ZEGO engine stand-in: records calls; the test pushes room events.

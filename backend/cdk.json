@@ -1,14 +1,16 @@
 {
-  "app": "npx tsx bin/papo.ts",
+  "app": "node scripts/embed-admin-web.mjs && npx tsx bin/papo.ts",
   "context": {
     "region": "eu-central-1",
     "firebaseProjectId": "papo-7acc7",
     "budgetEmail": "REPLACE_WITH_OWNER_EMAIL",
     "aiEnabled": "true",
     "aiProvider": "groq",
+    "aiModel": "openai/gpt-oss-20b",
     "aiDailyTurns": 20,
     "aiGlobalDailyTurns": 2000,
     "androidPackage": "app.papo",
-    "minSupportedBuild": 1
+    "minSupportedBuild": 1,
+    "useCdn": "false"
   }
 }

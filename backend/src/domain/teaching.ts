@@ -80,16 +80,6 @@ export async function teacherStatus(repo: TeacherRepo, live: LiveRepo, userId: s
   return { status, name: a?.name ?? '', note: status === 'rejected' ? (a?.note ?? '') : '', classes };
 }
 
-/**
- * Admin gate: a Firebase custom claim `admin` set from the Firebase console
- * or Admin SDK, or a user id in the ADMIN_UIDS allow-list. API Gateway
- * passes JWT claims as strings, so `"true"` counts too.
- */
-export function isAdmin(claims: Record<string, unknown> | undefined, userId: string, allowList: readonly string[]): boolean {
-  const c = claims?.['admin'];
-  return c === true || c === 'true' || allowList.includes(userId);
-}
-
 /** The admin list: pending first, oldest first, so nobody waits longest. */
 export async function listApplications(repo: TeacherRepo) {
   const all = await repo.applications();

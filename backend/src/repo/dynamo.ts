@@ -14,6 +14,7 @@ import {
   BatchWriteCommand,
   DeleteCommand,
   UpdateCommand,
+  ScanCommand,
 } from '@aws-sdk/lib-dynamodb';
 import type { AcceptedEvent } from '../domain/events.js';
 import type { LearnerState } from '../domain/progress.js';
@@ -322,5 +323,69 @@ export class DynamoTeacherRepo implements TeacherRepo {
       start = r.LastEvaluatedKey;
     } while (start !== undefined);
     return out;
+  }
+}
+
+/**
+ * The admin dashboard's reads (ADR-0040). A full scan is fine at today's
+ * size and inside the free tier («تكلفة الباك إند»); when the table grows, the
+ * overview moves to counters kept up to date on write.
+ */
+export class DynamoAdminReader {
+  private readonly doc: DynamoDBDocumentClient;
+  constructor(
+    private readonly table: string,
+    client: DynamoDBClient = new DynamoDBClient({}),
+  ) {
+    this.doc = doc(client);
+  }
+
+  /** Every item, without event payload text beyond what the overview counts. */
+  async scanAll(): Promise<Record<string, unknown>[]> {
+    const out: Record<string, unknown>[] = [];
+    let start: Record<string, unknown> | undefined;
+    do {
+      const r = await this.doc.send(
+        new ScanCommand({
+          TableName: this.table,
+          ProjectionExpression: 'pk, sk, #st, #ty, #dy, payload, used, application, #rc',
+          ExpressionAttributeNames: { '#st': 'state', '#ty': 'type', '#dy': 'day', '#rc': 'record' },
+          ExclusiveStartKey: start,
+        }),
+      );
+      out.push(...(r.Items ?? []));
+      start = r.LastEvaluatedKey;
+    } while (start !== undefined);
+    return out;
+  }
+
+  /** One learner's latest events, newest first. */
+  async events(userId: string, limit = 100): Promise<Record<string, unknown>[]> {
+    const items: Record<string, unknown>[] = [];
+    let start: Record<string, unknown> | undefined;
+    do {
+      const r = await this.doc.send(
+        new QueryCommand({
+          TableName: this.table,
+          KeyConditionExpression: 'pk = :p AND begins_with(sk, :e)',
+          ExpressionAttributeValues: { ':p': pk(userId), ':e': 'EVENT#' },
+          ExclusiveStartKey: start,
+        }),
+      );
+      items.push(...(r.Items ?? []));
+      start = r.LastEvaluatedKey;
+    } while (start !== undefined && items.length < 2000);
+    return items
+      .sort((a, b) => String(b['receivedAt'] ?? '').localeCompare(String(a['receivedAt'] ?? '')))
+      .slice(0, limit)
+      .map((e) => ({ type: e['type'], day: e['day'], receivedAt: e['receivedAt'], payload: e['payload'] }));
+  }
+
+  /** Reports from the AI and live rooms, newest first («مسح الحساب»: text only, no user name). */
+  async reports(limit = 100): Promise<Record<string, unknown>[]> {
+    const r = await this.doc.send(
+      new QueryCommand({ TableName: this.table, KeyConditionExpression: 'pk = :p', ExpressionAttributeValues: { ':p': 'REPORTS' }, ScanIndexForward: false, Limit: limit }),
+    );
+    return (r.Items ?? []).map((i) => ({ at: String(i['sk']).split('#')[0], kind: i['kind'], text: i['text'], reason: i['reason'], classId: i['classId'], wrongCorrection: i['wrongCorrection'] }));
   }
 }

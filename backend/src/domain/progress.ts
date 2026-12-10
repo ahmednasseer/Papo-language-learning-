@@ -147,6 +147,16 @@ export function apply(state: LearnerState, events: readonly AcceptedEvent[]): Le
         s.packsByMonth[m] = (s.packsByMonth[m] ?? 0) + 1;
         break;
       }
+      case 'gems_granted': {
+        // ADR-0038: added by the team, not bought, so not in gemsBought or the minors' cap.
+        s.gems += Math.max(0, Number(e.payload['gems'] ?? 0));
+        break;
+      }
+      case 'gems_deducted': {
+        // ADR-0040: the team's correction; the wallet never goes below zero.
+        s.gems = Math.max(0, s.gems - Math.max(0, Number(e.payload['gems'] ?? 0)));
+        break;
+      }
       case 'gift_sent':
       case 'class_booked': {
         // Checked before the event was written; applied again on replay.

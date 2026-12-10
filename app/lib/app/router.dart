@@ -18,7 +18,6 @@ import 'package:papo/ui/live/live_screen.dart';
 import 'package:papo/ui/live/teacher_screen.dart';
 import 'package:papo/ui/live/teacher/new_class_screen.dart';
 import 'package:papo/ui/live/live_end_screen.dart';
-import 'package:papo/ui/admin/admin_screen.dart';
 import 'package:papo/ui/onboarding/onboarding_screen.dart';
 import 'package:papo/ui/onboarding/sign_in_sheet.dart';
 import 'package:papo/ui/practice/challenges_screen.dart';
@@ -173,6 +172,5 @@ GoRouter buildRouter({
       builder: (_, _) => const TeacherScreen(),
       routes: [GoRoute(path: 'new', builder: (_, _) => const NewClassScreen())],
     ),
-    GoRoute(path: '/admin', builder: (_, _) => const AdminScreen()),
   ],
 );

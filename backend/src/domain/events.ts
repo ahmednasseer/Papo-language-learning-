@@ -32,7 +32,11 @@ export type ServerEventType =
   /** «الميزات بالجواهر مش بالأيام» (ADR-0020): one «يوم كلام», paid or the free first day. */
   | 'ai_day_unlocked'
   /** A month of Plus confirmed by the store: gems and Papo AI every day (ADR-0020). */
-  | 'plus_month_granted';
+  | 'plus_month_granted'
+  /** ADR-0038: gems the Papo team adds from the admin dashboard, with a reason; never counted as bought. */
+  | 'gems_granted'
+  /** ADR-0040: gems the team takes back (a mistaken grant, abuse), with a reason; never below zero. */
+  | 'gems_deducted';
 
 export type EventType = ClientEventType | ServerEventType;
 

@@ -18,11 +18,12 @@ for (const envName of ['dev', 'prod'] as const) {
     budgetEmail: process.env['PAPO_BUDGET_EMAIL'] ?? local['budgetEmail'] ?? ctx('budgetEmail'),
     aiEnabled: ctx('aiEnabled') === 'true',
     aiProvider: ctx('aiProvider') || 'bedrock',
+    aiModel: ctx('aiModel'),
     aiDailyTurns: Number(ctx('aiDailyTurns') || '20'),
     aiGlobalDailyTurns: Number(ctx('aiGlobalDailyTurns') || '2000'),
     androidPackage: ctx('androidPackage') || 'app.papo',
     minSupportedBuild: Number(ctx('minSupportedBuild') || '1'),
-    // ADR-0035: admin user ids are owner-only too (git-ignored file or context).
-    adminUids: (local['adminUids'] ?? ctx('adminUids')).split(',').filter(Boolean),
+    // ADR-0036: "false" until AWS lets the account create CloudFront.
+    useCdn: ctx('useCdn') !== 'false',
   });
 }

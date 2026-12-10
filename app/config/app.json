@@ -1,5 +1,5 @@
 {
-  "PAPO_API_URL": "",
-  "PAPO_CDN_URL": "",
+  "PAPO_API_URL": "https://stuo013xp8.execute-api.eu-central-1.amazonaws.com",
+  "PAPO_CDN_URL": "https://papodev-packs8d2756ed-hniwtlehqthj.s3.eu-central-1.amazonaws.com",
   "PAPO_APP_BUILD": 1
 }

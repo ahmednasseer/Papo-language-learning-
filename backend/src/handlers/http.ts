@@ -13,7 +13,7 @@ import { AppStoreVerifier, PlayVerifier, StoreVerifier } from '../adapters/store
 import { book, cancel, joinTicket, publicClass, sendGift } from '../domain/live.js';
 import { LIVE_GIFTS } from '../domain/wallet.js';
 import { grantPlusMonth, LearnerAiWallet } from '../domain/feature_access.js';
-import { apply, createClass, decide, endClass, isAdmin, listApplications, teacherStatus } from '../domain/teaching.js';
+import { apply, createClass, endClass, teacherStatus } from '../domain/teaching.js';
 
 const env = (k: string, d = '') => process.env[k] ?? d;
 const TABLE = env('TABLE_NAME');
@@ -25,8 +25,6 @@ const repo = new DynamoLearnerRepo(TABLE);
 const aiStore = new DynamoAiStore(TABLE);
 const liveRepo = new DynamoLiveRepo(TABLE);
 const teacherRepo = new DynamoTeacherRepo(TABLE);
-/** ADR-0035: admins by Firebase custom claim `admin`, or this comma-separated allow-list. */
-const ADMIN_UIDS = env('ADMIN_UIDS').split(',').map((s) => s.trim()).filter(Boolean);
 const aiWallet = new LearnerAiWallet(repo);
 const ssm = (name: string) => () => secret(`/papo/${ENV_NAME}/${name}`);
 
@@ -78,7 +76,7 @@ function aiProvider(): AiProvider {
   provider =
     env('AI_PROVIDER', 'bedrock') === 'groq'
       ? new OpenAiCompatibleProvider(
-          { id: 'groq', displayName: 'Groq, Inc.', baseUrl: 'https://api.groq.com/openai/v1', chatModel: env('AI_MODEL', 'llama-3.1-8b-instant'), sttModel: 'whisper-large-v3-turbo' },
+          { id: 'groq', displayName: 'Groq, Inc.', baseUrl: 'https://api.groq.com/openai/v1', chatModel: env('AI_MODEL', 'openai/gpt-oss-20b'), sttModel: 'whisper-large-v3-turbo' },
           ssm('ai/groq-key'),
         )
       : new BedrockProvider(env('AI_MODEL', 'eu.amazon.nova-micro-v1:0'));
@@ -222,31 +220,6 @@ export async function liveHandler(e: Event): Promise<APIGatewayProxyResultV2> {
     }
     case 'notes':
       return json(200, { notes: [] });
-    default:
-      return json(404, { error: 'not_found' });
-  }
-}
-
-/** /v1/admin/* — teacher applications, for the Papo team only (ADR-0035). */
-export async function adminHandler(e: Event): Promise<APIGatewayProxyResultV2> {
-  const uid = userId(e);
-  if (uid === null) return json(401, { error: 'unauthenticated' });
-  if (!isAdmin(e.requestContext.authorizer?.jwt?.claims, uid, ADMIN_UIDS)) return json(403, { error: 'not_admin' });
-  const req = body<Record<string, unknown>>(e);
-  if (req === null) return json(400, { error: 'bad_request' });
-  switch (lastSegment(e)) {
-    case 'me':
-      // The app asks once to decide whether to show the admin door.
-      return json(200, { admin: true });
-    case 'applications':
-      return json(200, { applications: await listApplications(teacherRepo) });
-    case 'decide': {
-      const applicant = String(req['userId'] ?? '');
-      if (applicant.length === 0 || applicant.length > 128) return json(400, { error: 'bad_user' });
-      const r = await decide(teacherRepo, uid, applicant, req['approve'] === true, req['note'], new Date());
-      console.info(JSON.stringify({ msg: 'teacher decision', admin: uid.slice(0, 8), ok: r.ok, status: r.ok ? r.status : r.reason }));
-      return json(r.ok ? 200 : 409, r);
-    }
     default:
       return json(404, { error: 'not_found' });
   }

@@ -6,7 +6,6 @@ import 'package:papo/core/result.dart';
 import 'package:papo/data/repositories/settings_repository.dart';
 import 'package:papo/domain/engine/study_plan.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
-import 'package:papo/ui/admin/admin_view_model.dart';
 import 'package:papo/ui/core/failure_message.dart';
 import 'package:papo/ui/core/reminders.dart';
 import 'package:papo/ui/core/settings_controller.dart';
@@ -229,14 +228,6 @@ class SettingsScreen extends ConsumerWidget {
             title: l.settingsPrivacyPolicy,
             onTap: () => launchUrl(privacyPage),
           ),
-          // The admin door shows only when the server says this account
-          // reviews teachers (ADR-0035).
-          if (ref.watch(adminDoorProvider).value ?? false)
-            NavRow(
-              icon: PapoIcons.shield,
-              title: l.adminTitle,
-              onTap: () => context.push('/admin'),
-            ),
           SizedBox(height: m.space3),
           // «مسح الحساب»: delete in 3 taps at most: this, confirm, done.
           TextButton(

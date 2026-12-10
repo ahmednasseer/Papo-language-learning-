@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { book, joinTicket } from '../src/domain/live.js';
-import { apply, createClass, decide, endClass, isAdmin, listApplications, teacherStatus } from '../src/domain/teaching.js';
+import { apply, createClass, decide, endClass, listApplications, teacherStatus } from '../src/domain/teaching.js';
 import { MemoryLiveRepo, MemoryRepo, MemoryTeacherRepo } from './memory.js';
 
 const now = new Date('2026-12-09T12:00:00Z');
@@ -40,14 +40,6 @@ describe('teacher applies («مفيش مسار مقطوع»)', () => {
 });
 
 describe('admin approves teachers (ADR-0035)', () => {
-  it('only a custom claim or the allow-list is an admin', () => {
-    expect(isAdmin({ admin: 'true' }, 'u', [])).toBe(true);
-    expect(isAdmin({ admin: true }, 'u', [])).toBe(true);
-    expect(isAdmin({ admin: 'false' }, 'u', [])).toBe(false);
-    expect(isAdmin(undefined, 'boss', ['boss'])).toBe(true);
-    expect(isAdmin({}, 'u', ['boss'])).toBe(false);
-  });
-
   it('lists pending first; decides once; never on your own application', async () => {
     const teachers = new MemoryTeacherRepo();
     await apply(teachers, 'late', form, new Date('2026-12-09T13:00:00Z'));
