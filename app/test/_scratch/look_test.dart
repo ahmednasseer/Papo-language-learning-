@@ -3,10 +3,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:papo/domain/models/content_pack.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/home/home_view_model.dart';
-import 'package:papo/ui/home/widgets/path_node.dart';
+import 'package:papo/ui/home/widgets/path_rewards.dart';
+import 'package:papo/ui/home/widgets/unit_path.dart';
 
 import '../../testing/pump_app.dart';
 
@@ -54,49 +56,30 @@ void main() {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                LessonPath(
-                  nodes: [
-                    n(1, NodeStatus.done),
-                    n(2, NodeStatus.done),
-                    n(3, NodeStatus.current),
-                    n(4, NodeStatus.locked),
-                  ],
-                  onStart: (_) {},
-                  onLocked: (_) {},
-                  mascot: const SizedBox(
-                    width: 96,
-                    height: 100,
-                    child: ColoredBox(color: Color(0x22000000)),
+                UnitPath(
+                  unit: HomeUnit(
+                    number: 1,
+                    level: 'A1',
+                    titleAr: 'x',
+                    titleDe: 'x',
+                    status: UnitStatus.current,
+                    packId: 'p',
+                    chest: const ChestReward(gems: 20, freezes: 1),
+                    nodes: [
+                      n(1, NodeStatus.done),
+                      n(2, NodeStatus.done),
+                      n(3, NodeStatus.current),
+                      n(4, NodeStatus.locked),
+                    ],
                   ),
-                  chest: ChestNode(
-                    state: ChestState.locked,
-                    gems: 20,
-                    freezes: 1,
-                    done: 2,
-                    total: 4,
-                    onOpen: () {},
+                  chest: ChestState.ready,
+                  xp: 15,
+                  actions: UnitPathActions(
+                    onNode: (_) {},
+                    onStart: (_) {},
+                    onChest: () {},
+                    onTrophy: () {},
                   ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    ChestNode(
-                      state: ChestState.ready,
-                      gems: 20,
-                      freezes: 1,
-                      done: 4,
-                      total: 4,
-                      onOpen: () {},
-                    ),
-                    ChestNode(
-                      state: ChestState.claimed,
-                      gems: 20,
-                      freezes: 1,
-                      done: 4,
-                      total: 4,
-                      onOpen: () {},
-                    ),
-                  ],
                 ),
               ],
             ),

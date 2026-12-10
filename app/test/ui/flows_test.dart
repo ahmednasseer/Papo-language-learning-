@@ -93,6 +93,11 @@ void main() {
     await expectAccessible(tester);
     await tester.tap(find.text('تخطّي'));
     await tester.pump(const Duration(milliseconds: 300));
+    // «ولّع الشعلة»: the first lesson of the day lights the streak flame.
+    await _tapLabel(tester, 'ولّع الشعلة');
+    await tester.pump(const Duration(milliseconds: 1800));
+    await _tapLabel(tester, 'كمّل');
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('بقيت تقدر:'), findsOneWidget);
     expect(_de('Ich kann jetzt einen Kaffee bestellen.'), findsOneWidget);
     expect(find.text('+20 XP'), findsOneWidget, reason: 'a hint is not a miss');

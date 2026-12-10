@@ -3,16 +3,20 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:papo/data/repositories/settings_repository.dart';
 import 'package:papo/domain/engine/feature_schedule.dart';
+import 'package:papo/domain/models/content_pack.dart';
 import 'package:papo/l10n/gen/app_localizations.dart';
 import 'package:papo/ui/core/theme/papo_tokens.dart';
 import 'package:papo/ui/core/widgets/papo_icon.dart';
+import 'package:papo/ui/core/widgets/papo_mascot.dart';
 import 'package:papo/ui/core/widgets/state_message.dart';
 import 'package:papo/ui/core/widgets/svga/svga_movie.dart';
 import 'package:papo/ui/home/home_view_model.dart';
-import 'package:papo/ui/home/widgets/path_node.dart';
+import 'package:papo/ui/home/widgets/path_rewards.dart';
+import 'package:papo/ui/home/widgets/unit_path.dart';
 
 double _lum(Color c) {
   double ch(double v) =>
@@ -183,66 +187,98 @@ void main() {
 
   testWidgets('path: a locked lesson says what to do first; the chest shows '
       'its reward before it opens («الصندوق محتواه باين»)', (tester) async {
-    final locked = <int>[];
+    final tapped = <int>[];
     final started = <int>[];
     var opened = 0;
+    var trophy = 0;
     HomeNode n(int i, NodeStatus s) =>
         HomeNode(number: i, status: s, lessonId: 'l$i', titleAr: 'x');
-    await tester.pumpWidget(
-      MaterialApp(
+    final unit = HomeUnit(
+      number: 1,
+      level: 'A1',
+      titleAr: 'x',
+      titleDe: 'x',
+      status: UnitStatus.current,
+      packId: 'p',
+      chest: const ChestReward(gems: 20, freezes: 1),
+      nodes: [
+        n(1, NodeStatus.done),
+        n(2, NodeStatus.current),
+        n(3, NodeStatus.locked),
+        n(4, NodeStatus.locked),
+      ],
+    );
+    Widget path({int? open}) => ProviderScope(
+      overrides: [
+        mascotRendererProvider.overrideWithValue(MascotRenderer.still),
+      ],
+      child: MaterialApp(
         theme: buildPapoTheme(),
         locale: const Locale('ar'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(
-            child: LessonPath(
-              nodes: [
-                n(1, NodeStatus.done),
-                n(2, NodeStatus.current),
-                n(3, NodeStatus.locked),
-              ],
-              onStart: (x) => started.add(x.number),
-              onLocked: (x) => locked.add(x.number),
-              chest: ChestNode(
-                state: ChestState.locked,
-                gems: 20,
-                freezes: 1,
-                done: 1,
-                total: 3,
-                onOpen: () => opened++,
+            child: UnitPath(
+              unit: unit,
+              chest: ChestState.locked,
+              xp: 15,
+              openNode: open,
+              actions: UnitPathActions(
+                onNode: (x) => tapped.add(x.number),
+                onStart: (x) => started.add(x.number),
+                onChest: () => opened++,
+                onTrophy: () => trophy++,
               ),
             ),
           ),
         ),
       ),
     );
+    await tester.pumpWidget(path());
     await tester.pumpAndSettle();
     expect(find.text('ابدأ'), findsOneWidget);
+    expect(unit.chestAt, 2, reason: 'the chest stands mid-unit');
     expect(find.textContaining('20 جوهرة'), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel(RegExp('درس 3')));
-    await tester.tap(find.bySemanticsLabel(RegExp('درس 2')));
+    await tester.tap(find.bySemanticsLabel(RegExp('^درس 3')));
+    await tester.tap(find.bySemanticsLabel(RegExp('^درس 2')));
     await tester.tap(find.textContaining('20 جوهرة'));
-    expect(locked, [3]);
-    expect(started, [2]);
+    final cup = find.bySemanticsLabel(RegExp('كأس الوحدة 1'));
+    await tester.ensureVisible(cup);
+    await tester.pumpAndSettle();
+    await tester.tap(cup);
+    expect(tapped, [3, 2]);
     expect(opened, 1);
+    expect(trophy, 1);
+    // The current lesson's card: lesson n of total, minutes, and the XP.
+    await tester.pumpWidget(path(open: 2));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('الدرس 2 من 4'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('ابدأ · +15 XP'));
+    expect(started, [2]);
   });
 
   test(
     '«صورة Papo الثابتة شفافة»: the still Papo has no background box',
     () async {
-      final bytes = File('assets/images/papo.png').readAsBytesSync();
-      final codec = await ui.instantiateImageCodec(bytes);
-      final image = (await codec.getNextFrame()).image;
-      final data = (await image.toByteData())!;
-      int alpha(int x, int y) => data.getUint8((y * image.width + x) * 4 + 3);
-      for (final (x, y) in [
-        (0, 0),
-        (image.width - 1, 0),
-        (0, image.height - 1),
-        (image.width - 1, image.height - 1),
-      ]) {
-        expect(alpha(x, y), 0, reason: 'corner ($x, $y) must be transparent');
+      // Every scene's still, before and after its moment (`PapoScene`).
+      final stills = {
+        for (final s in PapoScene.values) ...[s.still, s.endStill],
+      };
+      for (final path in stills) {
+        final bytes = File(path).readAsBytesSync();
+        final codec = await ui.instantiateImageCodec(bytes);
+        final image = (await codec.getNextFrame()).image;
+        final data = (await image.toByteData())!;
+        int alpha(int x, int y) => data.getUint8((y * image.width + x) * 4 + 3);
+        for (final (x, y) in [
+          (0, 0),
+          (image.width - 1, 0),
+          (0, image.height - 1),
+          (image.width - 1, image.height - 1),
+        ]) {
+          expect(alpha(x, y), 0, reason: '$path ($x, $y) must be transparent');
+        }
       }
     },
   );

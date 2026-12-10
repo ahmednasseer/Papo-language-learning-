@@ -103,7 +103,7 @@ void main() {
     await _label(t, 'متابعة');
     await _shot(t, 'end', 'first');
     for (var i = 0; i < 6; i++) {
-      final next = find.bySemanticsLabel(RegExp('^(كمّل|متابعة|التالي)\$'));
+      final next = find.bySemanticsLabel(RegExp(r'^(كمّل|متابعة|التالي)$'));
       if (next.evaluate().isEmpty) break;
       await tapVisible(t, next.first);
       await _shot(t, 'end', 'step${i + 2}');

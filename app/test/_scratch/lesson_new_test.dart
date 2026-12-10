@@ -16,7 +16,7 @@ import '../../testing/pump_app.dart';
 
 /// Lesson 2 cut down to the items being photographed.
 class _Only implements LessonRepository {
-  _Only(this.ids);
+  new(this.ids);
   final List<String> ids;
   final _real = PackLessonRepository(
     source: const FilePackSource(),
