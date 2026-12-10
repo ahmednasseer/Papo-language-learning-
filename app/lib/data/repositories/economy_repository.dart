@@ -1,11 +1,13 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:papo/core/app_failure.dart';
 import 'package:papo/core/clock.dart';
 import 'package:papo/core/logging/app_logger.dart';
 import 'package:papo/core/result.dart';
 import 'package:papo/data/db/app_database.dart';
 import 'package:papo/data/outbox/outbox_store.dart';
+import 'package:papo/domain/engine/return_reward.dart';
 
 /// Streak protection the learner holds («سلسلة بتسامح», «حماية السلسلة»).
 /// Device values are
@@ -61,6 +63,15 @@ abstract interface class EconomyRepository {
     required String packId,
     required int gems,
     required int freezes,
+  });
+
+  /// The welcome-back review reward («رحلة الالتزام»): `Ok(null)` when no
+  /// review finished since [since]; otherwise the gems earned (0 when it was
+  /// already given this week, «الجواهر على تعلّم حقيقي»). Recorded once per
+  /// review as a fact the server grants from.
+  Future<Result<ReturnReward?>> claimReturnReward({
+    required DateTime since,
+    required int words,
   });
 
   /// Spending needs the server to confirm the balance («الجواهر من التعلم أو
@@ -235,6 +246,72 @@ class LocalEconomyRepository implements EconomyRepository {
       ]);
     });
   }, onError: _storage);
+
+  @override
+  Future<Result<ReturnReward?>> claimReturnReward({
+    required DateTime since,
+    required int words,
+  }) => Result.guard(() async {
+    final review =
+        await (_db.select(_db.lessonCompletions)
+              ..where(
+                (t) =>
+                    t.lessonId.like('review-%') &
+                    t.completedAt.isBiggerOrEqualValue(since),
+              )
+              ..orderBy([(t) => OrderingTerm.desc(t.completedAt)])
+              ..limit(1))
+            .getSingleOrNull();
+    if (review == null) return null;
+    final state = await _kv(_returnKey);
+    if (state['reviewId'] == review.lessonId) {
+      return ReturnReward(
+        gems: (state['gems'] as int?) ?? 0,
+        words: (state['words'] as int?) ?? words,
+      );
+    }
+    final lastAt = DateTime.tryParse((state['rewardedAt'] as String?) ?? '');
+    final gems = ReturnRewardPolicy.gemsFor(
+      finishedAt: review.completedAt,
+      lastRewardAt: lastAt,
+    );
+    await _db.transaction(() async {
+      await _db
+          .into(_db.keyValues)
+          .insertOnConflictUpdate(
+            KeyValuesCompanion.insert(
+              key: _returnKey,
+              value: jsonEncode({
+                'reviewId': review.lessonId,
+                'gems': gems,
+                'words': words,
+                'rewardedAt': gems > 0
+                    ? review.completedAt.toIso8601String()
+                    : lastAt?.toIso8601String(),
+              }),
+            ),
+          );
+      if (gems > 0) {
+        // The server grants the gems from this fact («السيرفر بيحسب XP
+        // والسلسلة»).
+        await _outbox.append([
+          NewEvent(
+            eventId: _ids.newId(),
+            type: 'return_review_rewarded',
+            createdAt: _clock.now(),
+            payload: {
+              'reviewId': review.lessonId,
+              'words': words,
+              'gems': gems,
+            },
+          ),
+        ]);
+      }
+    });
+    return ReturnReward(gems: gems, words: words);
+  }, onError: _storage);
+
+  static const String _returnKey = 'return.reward';
 
   @override
   Future<Result<void>> buy(ShopItem item) async {
