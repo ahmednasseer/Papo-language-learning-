@@ -6,8 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:papo/app/providers.dart';
 
 import '../../testing/fakes.dart';
-import '../ui/live_browse_test.dart' as lb;
 import '../../testing/pump_app.dart';
+import '../ui/live_browse_test.dart' as lb;
 
 void main() {
   testWidgets('look ai', (tester) async {

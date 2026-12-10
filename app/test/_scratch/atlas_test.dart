@@ -5,51 +5,25 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:papo/app/providers.dart';
-import 'package:papo/core/app_failure.dart';
-import 'package:papo/core/result.dart';
-import 'package:papo/data/services/auth_service.dart';
 
+import '../../testing/fakes.dart';
 import '../../testing/pump_app.dart';
 
 /// Shows the sign-in page as a learner sees it: Google and Facebook buttons.
-class _SignedOutAuth implements AuthService {
-  @override
-  bool get available => true;
-  @override
-  AuthUser? get currentUser => null;
-  @override
-  Stream<AuthUser?> get changes => const Stream.empty();
-  @override
-  Future<Result<AuthUser>> signInWithGoogle() async =>
-      const Err(OfflineFailure());
-  @override
-  Future<Result<AuthUser>> signInWithFacebook() async =>
-      const Err(OfflineFailure());
-  @override
-  Future<Result<AuthUser>> signInWithApple() async =>
-      const Err(OfflineFailure());
-  @override
-  Future<String?> idToken() async => null;
-  @override
-  Future<void> signOut() async {}
-  @override
-  Future<Result<void>> deleteAccount() async => const Err(OfflineFailure());
-}
-
 Future<void> _fonts() async {
   final l = FontLoader('Rubik');
   for (final f in ['Regular', 'Bold', 'ExtraBold']) {
     l.addFont(rootBundle.load('assets/fonts/Rubik-$f.ttf'));
   }
   await l.load();
-  final ar = FontLoader('Roboto');
-  ar.addFont(
-    Future.value(
-      ByteData.sublistView(
-        File(r'C:\Windows\Fonts\segoeui.ttf').readAsBytesSync(),
+  final ar = FontLoader('Roboto')
+    ..addFont(
+      Future.value(
+        ByteData.sublistView(
+          File(r'C:\Windows\Fonts\segoeui.ttf').readAsBytesSync(),
+        ),
       ),
-    ),
-  );
+    );
   await ar.load();
 }
 
@@ -99,7 +73,7 @@ void main() {
         signedIn: e.key != 'sign_in',
         overrides: [
           if (e.key == 'sign_in')
-            authServiceProvider.overrideWithValue(_SignedOutAuth()),
+            authServiceProvider.overrideWithValue(SignedOutAuth()),
         ],
       );
       tester.view.devicePixelRatio = 1.5;

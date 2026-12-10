@@ -5,8 +5,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:papo/app/providers.dart';
+import 'package:papo/ui/core/settings_controller.dart';
 
 import '../../testing/fakes.dart';
 import '../../testing/pump_app.dart';
@@ -46,6 +48,21 @@ Future<void> _shot(WidgetTester t, String flow, String step) async {
   );
 }
 
+/// A shot with its own name, outside the running count.
+Future<void> _shotAs(WidgetTester t, String name, {int ms = 400}) async {
+  await t.pump(Duration(milliseconds: ms));
+  await expectLater(
+    find.byType(MaterialApp),
+    matchesGoldenFile('journeys/$name.png'),
+  );
+}
+
+/// The next lesson-end screen, its motion finished.
+Future<void> _nextEnd(WidgetTester t) async {
+  await t.tap(find.text('المس في أي حتة علشان تكمّل'));
+  await t.pumpAndSettle();
+}
+
 Finder _de(String w) => find.text(w, findRichText: true);
 Future<void> _label(WidgetTester t, String s) =>
     tapVisible(t, find.bySemanticsLabel(s));
@@ -56,7 +73,13 @@ void main() {
 
   testWidgets('lesson', (t) async {
     await _fonts();
-    await pumpPapo(t, location: '/lesson/a1-u1-l1', textScale: 1);
+    final clock = FakeClock(DateTime(2026, 12, 9, 18));
+    await pumpPapo(
+      t,
+      location: '/lesson/a1-u1-l1',
+      textScale: 1,
+      overrides: [clockProvider.overrideWithValue(clock)],
+    );
     await _phone(t);
     await _shot(t, 'lesson', 'teach');
     await _label(t, 'فهمت، كمّل');
@@ -89,6 +112,7 @@ void main() {
     await _shot(t, 'lesson', 'speak_done');
     await _label(t, 'متابعة');
     await _shot(t, 'lesson', 'match');
+    clock.current = clock.current.add(const Duration(minutes: 2, seconds: 20));
     for (final (ar, de) in const [
       ('أهلاً', 'Hallo'),
       ('شكراً', 'Danke'),
@@ -101,18 +125,105 @@ void main() {
     }
     await t.pump(const Duration(milliseconds: 700));
     await _label(t, 'متابعة');
-    await _shot(t, 'end', 'first');
-    for (var i = 0; i < 6; i++) {
-      final next = find.bySemanticsLabel(RegExp('^(كمّل|متابعة|التالي)\$'));
-      if (next.evaluate().isEmpty) break;
-      await tapVisible(t, next.first);
-      await _shot(t, 'end', 'step${i + 2}');
+    await t.pumpAndSettle();
+    await _shotAs(t, 'end_01_done');
+    await _nextEnd(t);
+    await _shotAs(t, 'end_02_title');
+    await _nextEnd(t);
+    await _shotAs(t, 'end_03_numbers');
+    await _nextEnd(t);
+    await _shotAs(t, 'end_04_can_now');
+    await _nextEnd(t);
+    await _shotAs(t, 'end_05_streak');
+    await _nextEnd(t);
+    await _shotAs(t, 'end_06_summary');
+  });
+
+  testWidgets('lesson_end_more', (t) async {
+    await _fonts();
+    // A joined league, the still «احتفالات قليلة» screen and a timed lesson.
+    final clock = FakeClock(DateTime(2026, 12, 9, 18));
+    await pumpPapo(
+      t,
+      location: '/lesson/a1-u1-l1',
+      textScale: 1,
+      lessons: OnlyItemsLessons('a1-u1-l1', ['a1-u1-l1-e1', 'a1-u1-l1-e5']),
+      overrides: [
+        clockProvider.overrideWithValue(clock),
+        leagueServiceProvider.overrideWithValue(FakeLeagueService()),
+      ],
+    );
+    await _phone(t);
+    await ProviderScope.containerOf(t.element(find.byType(MaterialApp)))
+        .read(settingsControllerProvider.notifier)
+        .change((s) => s.copyWith(leagueOn: true));
+    // Missed twice: the question comes back marked «خطأ سابق».
+    for (var i = 0; i < 2; i++) {
+      await _label(t, 'عيش');
+      await _label(t, 'تحقّق');
+      await _label(t, i == 0 ? 'جرّب تاني' : 'متابعة');
     }
-    if (find.text('تخطّي').evaluate().isNotEmpty) {
-      await t.tap(find.text('تخطّي'));
-      await t.pump(const Duration(milliseconds: 300));
+    for (final (ar, de) in const [
+      ('أهلاً', 'Hallo'),
+      ('شكراً', 'Danke'),
+      ('مع السلامة', 'Tschüss'),
+      ('من فضلك', 'Bitte'),
+      ('أيوه', 'Ja'),
+    ]) {
+      await tapVisible(t, find.text(ar));
+      await tapVisible(t, _de(de));
     }
-    await _shot(t, 'end', 'summary');
+    await t.pump(const Duration(milliseconds: 700));
+    await _label(t, 'متابعة');
+    await _shotAs(t, 'lesson_13_retry_badge');
+    clock.current = clock.current.add(const Duration(minutes: 3, seconds: 5));
+    await _label(t, 'قهوة');
+    // Tap without settling, to catch Papo while he is up.
+    await t.tap(find.bySemanticsLabel('تحقّق'));
+    await t.pump(const Duration(milliseconds: 300));
+    await _shotAs(t, 'lesson_14_fixed_peek', ms: 300);
+    await t.pumpAndSettle();
+    await ProviderScope.containerOf(t.element(find.byType(MaterialApp)))
+        .read(settingsControllerProvider.notifier)
+        .change((s) => s.copyWith(fewerCelebrations: true));
+    await _label(t, 'متابعة');
+    await t.pumpAndSettle();
+    await _shotAs(t, 'end_07_still_with_league');
+  });
+
+  testWidgets('listen_match', (t) async {
+    await _fonts();
+    await pumpPapo(
+      t,
+      location: '/lesson/a1-u1-l3',
+      textScale: 1,
+      lessons: OnlyItemsLessons('a1-u1-l3', ['a1-u1-l3-e6']),
+    );
+    await _phone(t);
+    await _shotAs(t, 'lesson_15_listen_match');
+    for (var i = 1; i <= 5; i++) {
+      await tapVisible(t, find.text('2'));
+      await tapVisible(t, find.bySemanticsLabel('اسمع الكلمة $i'));
+      await t.pump(const Duration(milliseconds: 700));
+      if (_de('zwei').evaluate().isNotEmpty) break;
+    }
+    await _shotAs(t, 'lesson_16_listen_match_one');
+  });
+
+  testWidgets('sign_in', (t) async {
+    await _fonts();
+    await pumpPapo(
+      t,
+      location: '/sign-in',
+      textScale: 1,
+      signedIn: false,
+      overrides: [authServiceProvider.overrideWithValue(SignedOutAuth())],
+    );
+    await _phone(t);
+    // Let the still Papo image decode before the shot.
+    await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+    await t.pumpAndSettle();
+    await _shotAs(t, 'lesson_00_sign_in_papo');
   });
 
   testWidgets('welcome_back', (t) async {
